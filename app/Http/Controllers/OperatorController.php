@@ -1,0 +1,217 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\DrawLog;
+use App\Models\Participant;
+use App\Models\Prize;
+use App\Models\Winner;
+use App\Services\DrawService;
+use App\Services\ParticipantImportService;
+use Exception;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Inertia\Inertia;
+use Inertia\Response;
+
+class OperatorController extends Controller
+{
+    public function __construct(
+        protected DrawService $drawService,
+        protected ParticipantImportService $importService
+    ) {}
+
+    /**
+     * Display Operator Dashboard (Monitor 1).
+     */
+    public function index(): Response
+    {
+        $prizes = Prize::orderBy('order_num')->get();
+        $totalParticipants = Participant::count();
+        $eligibleCount = Participant::where('is_winner', false)->count();
+        $winnerCount = Participant::where('is_winner', true)->count();
+        $recentWinners = Winner::with('prize')->latest('drawn_at')->get();
+        $recentLogs = DrawLog::latest('created_at')->take(15)->get();
+
+        return Inertia::render('Operator', [
+            'prizes' => $prizes,
+            'stats' => [
+                'total_participants' => $totalParticipants,
+                'eligible_count' => $eligibleCount,
+                'winner_count' => $winnerCount,
+            ],
+            'recentWinners' => $recentWinners,
+            'recentLogs' => $recentLogs,
+        ]);
+    }
+
+    /**
+     * Perform CSPRNG Draw for a Prize.
+     */
+    public function draw(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'prize_id' => 'required|exists:prizes,id',
+        ]);
+
+        try {
+            $result = $this->drawService->drawCandidate((int) $validated['prize_id']);
+            return response()->json([
+                'success' => true,
+                'data' => $result,
+            ]);
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage(),
+            ], 422);
+        }
+    }
+
+    /**
+     * Officially confirm and lock a winner.
+     */
+    public function confirm(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'prize_id' => 'required|exists:prizes,id',
+            'participant_id' => 'required|exists:participants,id',
+            'notes' => 'nullable|string|max:500',
+        ]);
+
+        try {
+            $winner = $this->drawService->confirmWinner(
+                (int) $validated['prize_id'],
+                (int) $validated['participant_id'],
+                $validated['notes'] ?? null
+            );
+
+            return response()->json([
+                'success' => true,
+                'winner' => $winner->load('prize'),
+                'message' => 'Pemenang berhasil disahkan dan dikunci!',
+            ]);
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage(),
+            ], 422);
+        }
+    }
+
+    /**
+     * Cancel an already confirmed winner.
+     */
+    public function cancelWinner(Request $request, Winner $winner): JsonResponse
+    {
+        $validated = $request->validate([
+            'reason' => 'required|string|max:500',
+        ]);
+
+        try {
+            $this->drawService->cancelWinner($winner->id, $validated['reason']);
+            return response()->json([
+                'success' => true,
+                'message' => 'Pemenang berhasil dibatalkan dan status peserta dikembalikan.',
+            ]);
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage(),
+            ], 422);
+        }
+    }
+
+    /**
+     * Upload & import Excel participants.
+     */
+    public function import(Request $request): JsonResponse
+    {
+        $request->validate([
+            'file' => 'required|file|mimes:xlsx,xls,csv|max:51200', // up to 50MB
+            'truncate' => 'nullable|boolean',
+        ]);
+
+        $file = $request->file('file');
+        $truncate = filter_var($request->input('truncate', false), FILTER_VALIDATE_BOOLEAN);
+
+        $tempPath = $file->storeAs('imports', 'import_' . time() . '.' . $file->getClientOriginalExtension());
+        $fullPath = storage_path('app/' . $tempPath);
+
+        try {
+            $stats = $this->importService->import($fullPath, $truncate);
+            @unlink($fullPath);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Data Wajib Pajak berhasil diimpor!',
+                'stats' => $stats,
+            ]);
+        } catch (Exception $e) {
+            @unlink($fullPath);
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal mengimpor file: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
+    /**
+     * Update prize configuration (toggle active, change quantity).
+     */
+    public function updatePrize(Request $request, Prize $prize): JsonResponse
+    {
+        $validated = $request->validate([
+            'name' => 'sometimes|required|string|max:255',
+            'unit' => 'sometimes|required|string|max:50',
+            'total_quantity' => 'sometimes|required|integer|min:1',
+            'is_active' => 'sometimes|required|boolean',
+        ]);
+
+        if (isset($validated['total_quantity'])) {
+            $existingWon = $prize->winners()->count();
+            if ($validated['total_quantity'] < $existingWon) {
+                return response()->json([
+                    'success' => false,
+                    'message' => "Jumlah total tidak boleh lebih kecil dari pemenang yang sudah sah ({$existingWon}).",
+                ], 422);
+            }
+            $validated['remaining_quantity'] = $validated['total_quantity'] - $existingWon;
+        }
+
+        $prize->update($validated);
+
+        return response()->json([
+            'success' => true,
+            'prize' => $prize,
+            'message' => 'Pengaturan hadiah berhasil diperbarui.',
+        ]);
+    }
+
+    /**
+     * Reset all winners and restore prize quantities without deleting participants.
+     */
+    public function resetWinners(Request $request): JsonResponse
+    {
+        Winner::truncate();
+        Participant::query()->update(['is_winner' => false]);
+        
+        $prizes = Prize::all();
+        foreach ($prizes as $prize) {
+            $prize->update(['remaining_quantity' => $prize->total_quantity]);
+        }
+
+        DrawLog::create([
+            'action' => 'reset_all_winners',
+            'payload' => ['triggered_by' => 'operator'],
+            'ip_address' => $request->ip() ?? '127.0.0.1',
+            'user_agent' => $request->userAgent() ?? 'CLI/System',
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Semua data pemenang telah direset. Kuota hadiah dikembalikan penuh.',
+        ]);
+    }
+}
