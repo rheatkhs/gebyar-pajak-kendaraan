@@ -25,6 +25,7 @@ class UserResource extends Resource
     protected static ?string $navigationLabel = 'Manajemen Pengguna';
 
     protected static ?string $navigationGroup = 'Pengaturan';
+
     protected static int $navigationSort = 1;
 
     protected static ?string $label = 'Pengguna';
@@ -35,6 +36,7 @@ class UserResource extends Resource
     {
         return 'Manajemen Pengguna';
     }
+
     public static function form(Schema $schema): Schema
     {
         return UserForm::configure($schema);

@@ -25,6 +25,7 @@ class ParticipantResource extends Resource
     protected static ?string $navigationGroup = 'Data Wajib Pajak';
 
     protected static int $navigationSort = 1;
+
     protected static ?string $label = 'Wajib Pajak';
 
     protected static ?string $pluralLabel = 'Data Wajib Pajak';
