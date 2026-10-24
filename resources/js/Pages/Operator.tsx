@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Head, Link } from '@inertiajs/react';
+import React, { useState, useEffect } from 'react';
+import { Head } from '@inertiajs/react';
 import axios from 'axios';
 import { 
     Trophy, 
@@ -19,8 +19,10 @@ import {
     VolumeX,
     Trash2,
     RefreshCw,
-    Info,
-    Edit3
+    LayoutDashboard,
+    Layers,
+    Clock,
+    Sparkles
 } from 'lucide-react';
 import type { 
     OperatorPageProps, 
@@ -33,7 +35,7 @@ import type {
 import { sync } from '@/utils/sync';
 import { sound } from '@/utils/audio';
 
-export default function Operator({ prizes: initialPrizes, stats: initialStats, recentWinners: initialWinners, recentLogs: initialLogs }: OperatorPageProps) {
+export default function Operator({ prizes: initialPrizes = [], stats: initialStats = { total_participants: 0, eligible_count: 0, winner_count: 0 }, recentWinners: initialWinners = [], recentLogs: initialLogs = [] }: OperatorPageProps) {
     const [prizes, setPrizes] = useState<Prize[]>(initialPrizes);
     const [stats, setStats] = useState(initialStats);
     const [recentWinners, setRecentWinners] = useState<Winner[]>(initialWinners);
@@ -67,9 +69,15 @@ export default function Operator({ prizes: initialPrizes, stats: initialStats, r
 
     // Keep sync with stage
     useEffect(() => {
+        let pongTimeout: number | null = null;
+
         const unsubscribe = sync.subscribe((msg: BroadcastMessage) => {
             if (msg.type === 'STAGE_PONG') {
                 setStageConnected(true);
+                clearTimeout(pongTimeout);
+                pongTimeout = window.setTimeout(() => {
+                    setStageConnected(false);
+                }, 6000);
             }
         });
 
@@ -78,9 +86,13 @@ export default function Operator({ prizes: initialPrizes, stats: initialStats, r
             sync.send({ type: 'STAGE_PING', payload: { timestamp: Date.now() } });
         }, 3000);
 
+        // Initial ping
+        sync.send({ type: 'STAGE_PING', payload: { timestamp: Date.now() } });
+
         return () => {
             unsubscribe();
             clearInterval(pingInterval);
+            clearTimeout(pongTimeout);
         };
     }, []);
 
@@ -359,32 +371,34 @@ export default function Operator({ prizes: initialPrizes, stats: initialStats, r
     };
 
     return (
-        <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
+        <div className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-primary selection:text-primary-foreground">
             <Head title="Control Panel Operator - Gebyar Pajak Kendaraan" />
 
-            {/* Top Navigation Bar */}
-            <header className="bg-slate-900/90 border-b border-slate-800 backdrop-blur-md sticky top-0 z-40 px-6 py-3.5 flex items-center justify-between shadow-lg">
-                <div className="flex items-center gap-4">
-                    <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center shadow-md shadow-amber-500/20 text-slate-950 font-black">
-                        <Trophy className="h-5 w-5" />
+            {/* Top Navigation Bar in Laravilt style */}
+            <header className="bg-card/90 border-b border-border backdrop-blur-md sticky top-0 z-40 px-6 py-3.5 flex items-center justify-between shadow-xs">
+                <div className="flex items-center gap-3.5">
+                    <div className="h-9 w-9 rounded-lg bg-primary flex items-center justify-center text-primary-foreground font-black shadow-xs">
+                        <Trophy className="h-4 w-4" />
                     </div>
                     <div>
-                        <h1 className="text-lg font-black tracking-tight text-white flex items-center gap-2">
-                            PANEL OPERATOR UNDIAN
-                            <span className="text-xs bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-full font-mono font-bold">
-                                MONITOR 1
+                        <div className="flex items-center gap-2">
+                            <h1 className="text-base font-bold tracking-tight text-foreground">
+                                Panel Operator Undian
+                            </h1>
+                            <span className="text-[10px] bg-primary/10 text-primary border border-primary/20 px-2 py-0.5 rounded-md font-mono font-bold uppercase tracking-wider">
+                                Monitor 1
                             </span>
-                        </h1>
-                        <p className="text-xs text-slate-400">Gebyar Hadiah Pajak Kendaraan Bermotor Kota Pekalongan</p>
+                        </div>
+                        <p className="text-xs text-muted-foreground">Gebyar Pajak Kendaraan Bermotor Kota Pekalongan</p>
                     </div>
                 </div>
 
-                <div className="flex items-center gap-3">
-                    {/* Stage status */}
-                    <div className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs font-semibold ${
+                <div className="flex items-center gap-2.5">
+                    {/* Stage status indicator */}
+                    <div className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors ${
                         stageConnected 
-                            ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' 
-                            : 'bg-amber-500/10 border-amber-500/30 text-amber-400'
+                            ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-400' 
+                            : 'bg-amber-500/10 border-amber-500/25 text-amber-400'
                     }`}>
                         <Radio className={`h-3.5 w-3.5 ${stageConnected ? 'animate-pulse text-emerald-400' : 'text-amber-400'}`} />
                         <span>{stageConnected ? 'Layar Panggung Terhubung' : 'Layar Panggung Standby'}</span>
@@ -396,10 +410,10 @@ export default function Operator({ prizes: initialPrizes, stats: initialStats, r
                             const muted = sound.toggleMute();
                             setIsMuted(muted);
                         }}
-                        className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors"
-                        title={isMuted ? 'Unmute Audio' : 'Mute Audio'}
+                        className="p-2 rounded-lg bg-secondary text-secondary-foreground hover:bg-accent hover:text-accent-foreground border border-border transition-colors cursor-pointer"
+                        title={isMuted ? 'Nyalakan Audio' : 'Bisukan Audio'}
                     >
-                        {isMuted ? <VolumeX className="h-4 w-4 text-rose-400" /> : <Volume2 className="h-4 w-4 text-emerald-400" />}
+                        {isMuted ? <VolumeX className="h-4 w-4 text-destructive" /> : <Volume2 className="h-4 w-4 text-emerald-400" />}
                     </button>
 
                     {/* Stage link */}
@@ -407,10 +421,21 @@ export default function Operator({ prizes: initialPrizes, stats: initialStats, r
                         href="/stage"
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-md transition-all active:scale-95"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-xs shadow-xs transition-all active:scale-95 cursor-pointer"
                     >
                         <ExternalLink className="h-3.5 w-3.5" />
-                        Buka Layar Panggung (Monitor 2)
+                        Layar Panggung (Monitor 2)
+                    </a>
+
+                    {/* Laravilt Admin Panel link */}
+                    <a
+                        href="/admin"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary hover:bg-accent text-secondary-foreground font-semibold text-xs border border-border transition-all cursor-pointer"
+                    >
+                        <LayoutDashboard className="h-3.5 w-3.5 text-primary" />
+                        Panel Admin Laravilt
                     </a>
 
                     {/* Berita acara */}
@@ -418,32 +443,22 @@ export default function Operator({ prizes: initialPrizes, stats: initialStats, r
                         href="/berita-acara"
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs border border-slate-700 transition-all"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary hover:bg-accent text-secondary-foreground font-medium text-xs border border-border transition-all cursor-pointer"
                     >
                         <FileText className="h-3.5 w-3.5 text-blue-400" />
                         Berita Acara
-                    </a>
-                    {/* Laravilt Admin Panel */}
-                    <a
-                        href="/admin"
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs shadow-md transition-all"
-                    >
-                        <ShieldCheck className="h-3.5 w-3.5 text-indigo-200" />
-                        Laravilt Admin Panel
                     </a>
                 </div>
             </header>
 
             {/* Notification Toast */}
             {statusMessage && (
-                <div className={`fixed top-16 right-6 z-50 px-4 py-3 rounded-xl shadow-2xl border text-sm font-semibold flex items-center gap-2 animate-bounce ${
+                <div className={`fixed top-16 right-6 z-50 px-4 py-3 rounded-xl shadow-xl border text-sm font-medium flex items-center gap-2 animate-bounce ${
                     statusMessage.type === 'error'
-                        ? 'bg-rose-950 border-rose-800 text-rose-200'
-                        : 'bg-emerald-950 border-emerald-800 text-emerald-200'
+                        ? 'bg-destructive/15 border-destructive/30 text-destructive'
+                        : 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
                 }`}>
-                    {statusMessage.type === 'error' ? <AlertTriangle className="h-4 w-4 text-rose-400" /> : <CheckCircle2 className="h-4 w-4 text-emerald-400" />}
+                    {statusMessage.type === 'error' ? <AlertTriangle className="h-4 w-4 text-destructive" /> : <CheckCircle2 className="h-4 w-4 text-emerald-400" />}
                     <span>{statusMessage.text}</span>
                 </div>
             )}
@@ -451,51 +466,51 @@ export default function Operator({ prizes: initialPrizes, stats: initialStats, r
             {/* Main Content Layout */}
             <main className="flex-1 p-6 grid grid-cols-12 gap-6 max-w-7xl mx-auto w-full">
                 
-                {/* Left Column: Stats & Prize Selector (4 cols) */}
+                {/* Left Column: Stats Widget & Prize Allocation (4 cols) */}
                 <div className="col-span-12 lg:col-span-4 flex flex-col gap-6">
-                    {/* Stats Widget */}
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+                    {/* Stats Widget (Laravilt Dashboard Style) */}
+                    <div className="bg-card border border-border rounded-xl p-5 shadow-xs">
                         <div className="flex items-center justify-between mb-4">
-                            <h2 className="text-sm font-black uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                                <Users className="h-4 w-4 text-amber-500" />
+                            <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
+                                <Users className="h-3.5 w-3.5 text-primary" />
                                 Ringkasan Data Kupon
                             </h2>
                             <button
                                 onClick={() => setShowImportModal(true)}
-                                className="inline-flex items-center gap-1 text-xs bg-slate-800 hover:bg-slate-700 text-amber-400 font-semibold px-2.5 py-1 rounded-lg border border-slate-700 transition-colors"
+                                className="inline-flex items-center gap-1 text-xs bg-secondary hover:bg-accent text-foreground font-semibold px-2.5 py-1 rounded-md border border-border transition-colors cursor-pointer"
                             >
-                                <Upload className="h-3 w-3" />
+                                <Upload className="h-3 w-3 text-primary" />
                                 Impor Excel
                             </button>
                         </div>
 
                         <div className="grid grid-cols-3 gap-3">
-                            <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-800/80">
-                                <div className="text-xs text-slate-400">Total Kupon</div>
-                                <div className="text-xl font-black text-white mt-1 font-mono">{stats.total_participants.toLocaleString('id-ID')}</div>
+                            <div className="bg-background/80 p-3 rounded-lg border border-border">
+                                <div className="text-[11px] text-muted-foreground">Total Kupon</div>
+                                <div className="text-lg font-black text-foreground mt-1 font-mono">{stats.total_participants.toLocaleString('id-ID')}</div>
                             </div>
-                            <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-800/80">
-                                <div className="text-xs text-emerald-400">Tersedia</div>
-                                <div className="text-xl font-black text-emerald-400 mt-1 font-mono">{stats.eligible_count.toLocaleString('id-ID')}</div>
+                            <div className="bg-background/80 p-3 rounded-lg border border-border">
+                                <div className="text-[11px] text-emerald-400">Tersedia</div>
+                                <div className="text-lg font-black text-emerald-400 mt-1 font-mono">{stats.eligible_count.toLocaleString('id-ID')}</div>
                             </div>
-                            <div className="bg-slate-950/60 p-3 rounded-xl border border-slate-800/80">
-                                <div className="text-xs text-amber-400">Pemenang</div>
-                                <div className="text-xl font-black text-amber-400 mt-1 font-mono">{stats.winner_count.toLocaleString('id-ID')}</div>
+                            <div className="bg-background/80 p-3 rounded-lg border border-border">
+                                <div className="text-[11px] text-amber-400">Pemenang</div>
+                                <div className="text-lg font-black text-amber-400 mt-1 font-mono">{stats.winner_count.toLocaleString('id-ID')}</div>
                             </div>
                         </div>
                     </div>
 
                     {/* Prize List Widget */}
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex-1 flex flex-col">
-                        <div className="flex items-center justify-between mb-3">
-                            <h2 className="text-sm font-black uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                                <Trophy className="h-4 w-4 text-amber-500" />
+                    <div className="bg-card border border-border rounded-xl p-5 shadow-xs flex-1 flex flex-col">
+                        <div className="flex items-center justify-between mb-3 border-b border-border/70 pb-3">
+                            <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
+                                <Trophy className="h-3.5 w-3.5 text-primary" />
                                 Alokasi Hadiah
                             </h2>
-                            <span className="text-xs text-slate-500 font-mono">Pilih untuk diundi</span>
+                            <span className="text-[11px] text-muted-foreground font-mono">Pilih untuk diundi</span>
                         </div>
 
-                        <div className="space-y-2.5 overflow-y-auto max-h-[500px] pr-1">
+                        <div className="space-y-2 overflow-y-auto max-h-[480px] pr-1">
                             {prizes.map((prize) => {
                                 const isSelected = selectedPrize?.id === prize.id;
                                 const isExhausted = prize.remaining_quantity <= 0;
@@ -504,45 +519,45 @@ export default function Operator({ prizes: initialPrizes, stats: initialStats, r
                                     <div
                                         key={prize.id}
                                         onClick={() => !isExhausted && handleSelectPrize(prize)}
-                                        className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
+                                        className={`p-3 rounded-lg border transition-all cursor-pointer flex items-center justify-between ${
                                             isSelected 
-                                                ? 'bg-amber-500/10 border-amber-500 text-white shadow-lg shadow-amber-500/10 ring-1 ring-amber-500' 
+                                                ? 'bg-primary/10 border-primary text-foreground shadow-xs ring-1 ring-primary' 
                                                 : isExhausted
-                                                ? 'bg-slate-950/40 border-slate-800/60 text-slate-500 opacity-60 cursor-not-allowed'
-                                                : 'bg-slate-950/70 border-slate-800 hover:border-slate-700 text-slate-200'
+                                                ? 'bg-muted/15 border-border/50 text-muted-foreground opacity-50 cursor-not-allowed'
+                                                : 'bg-card hover:bg-accent/40 border-border text-card-foreground'
                                         }`}
                                     >
                                         <div className="flex items-center gap-3">
-                                            <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs ${
+                                            <div className={`w-7 h-7 rounded-md flex items-center justify-center font-bold text-xs ${
                                                 prize.category === 'utama'
-                                                    ? 'bg-gradient-to-br from-amber-500 to-amber-700 text-slate-950 font-black'
-                                                    : 'bg-slate-800 text-slate-300'
+                                                    ? 'bg-primary text-primary-foreground font-black'
+                                                    : 'bg-secondary text-secondary-foreground border border-border'
                                             }`}>
                                                 {prize.order_num}
                                             </div>
                                             <div>
-                                                <div className="font-bold text-sm flex items-center gap-2">
+                                                <div className="font-semibold text-sm flex items-center gap-2">
                                                     {prize.name}
                                                     {prize.category === 'utama' && (
-                                                        <span className="text-[10px] bg-amber-500/20 text-amber-300 px-1.5 py-0.2 rounded font-black tracking-wide uppercase">
+                                                        <span className="text-[9px] bg-primary/20 text-primary border border-primary/30 px-1.5 py-0.2 rounded font-black tracking-wide uppercase">
                                                             UTAMA
                                                         </span>
                                                     )}
                                                 </div>
-                                                <div className="text-xs text-slate-400">
+                                                <div className="text-[11px] text-muted-foreground">
                                                     Total: {prize.total_quantity} {prize.unit}
                                                 </div>
                                             </div>
                                         </div>
 
                                         <div className="text-right">
-                                            <div className={`text-sm font-black font-mono ${
-                                                isExhausted ? 'text-rose-400' : 'text-emerald-400'
+                                            <div className={`text-xs font-bold font-mono ${
+                                                isExhausted ? 'text-destructive' : 'text-emerald-400'
                                             }`}>
                                                 Sisa: {prize.remaining_quantity}
                                             </div>
-                                            <div className="text-[10px] text-slate-500">
-                                                {isExhausted ? 'Habis Terundi' : 'Tersedia'}
+                                            <div className="text-[10px] text-muted-foreground">
+                                                {isExhausted ? 'Habis' : 'Tersedia'}
                                             </div>
                                         </div>
                                     </div>
@@ -556,19 +571,16 @@ export default function Operator({ prizes: initialPrizes, stats: initialStats, r
                 <div className="col-span-12 lg:col-span-8 flex flex-col gap-6">
                     
                     {/* Active Draw Stage Card */}
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl relative overflow-hidden">
-                        {/* Background decorative glow */}
-                        <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
-
-                        <div className="flex items-center justify-between border-b border-slate-800/80 pb-4 mb-6">
+                    <div className="bg-card border border-border rounded-xl p-6 shadow-xs relative overflow-hidden">
+                        <div className="flex items-center justify-between border-b border-border/70 pb-4 mb-5">
                             <div>
-                                <span className="text-xs font-bold text-amber-400 uppercase tracking-widest">
+                                <span className="text-[11px] font-bold text-primary uppercase tracking-wider">
                                     Target Hadiah Saat Ini
                                 </span>
-                                <h3 className="text-2xl font-black text-white flex items-center gap-3 mt-0.5">
+                                <h3 className="text-2xl font-bold text-foreground flex items-center gap-3 mt-0.5">
                                     {selectedPrize?.name || 'Belum Ada Hadiah Dipilih'}
                                     {selectedPrize?.category === 'utama' && (
-                                        <span className="text-xs bg-amber-500 text-slate-950 px-2 py-0.5 rounded font-black">
+                                        <span className="text-xs bg-primary text-primary-foreground px-2 py-0.5 rounded font-black">
                                             HADIAH UTAMA
                                         </span>
                                     )}
@@ -576,137 +588,137 @@ export default function Operator({ prizes: initialPrizes, stats: initialStats, r
                             </div>
 
                             <div className="text-right">
-                                <span className="text-xs text-slate-400">Sisa Kuota Hadiah</span>
+                                <span className="text-xs text-muted-foreground">Sisa Kuota Hadiah</span>
                                 <div className="text-2xl font-black text-emerald-400 font-mono">
-                                    {selectedPrize?.remaining_quantity ?? 0} <span className="text-sm font-normal text-slate-400">{selectedPrize?.unit}</span>
+                                    {selectedPrize?.remaining_quantity ?? 0} <span className="text-xs font-normal text-muted-foreground">{selectedPrize?.unit}</span>
                                 </div>
                             </div>
                         </div>
 
                         {/* Interactive Candidate Display Box */}
-                        <div className="bg-slate-950 border border-slate-800 rounded-xl p-6 mb-6 text-center relative">
+                        <div className="bg-background/90 border border-border rounded-xl p-6 mb-5 text-center relative">
                             {isRolling ? (
                                 <div className="py-8">
-                                    <div className="inline-block animate-spin text-amber-500 mb-3">
-                                        <RefreshCw className="h-10 w-10" />
+                                    <div className="inline-block animate-spin text-primary mb-3">
+                                        <RefreshCw className="h-8 w-8" />
                                     </div>
-                                    <div className="text-xl font-black text-amber-400 uppercase tracking-wider animate-pulse">
+                                    <div className="text-lg font-black text-primary uppercase tracking-wider animate-pulse">
                                         SEDANG MENGACAK DI LAYAR PANGGUNG...
                                     </div>
-                                    <p className="text-xs text-slate-400 mt-2">
+                                    <p className="text-xs text-muted-foreground mt-2">
                                         Algoritma CSPRNG backend sedang menjalankan animasi slot machine di Monitor 2.
                                     </p>
                                 </div>
                             ) : currentCandidate ? (
                                 <div className="py-2 animate-fadeIn">
-                                    <div className="inline-block px-3 py-1 bg-amber-500/20 text-amber-400 text-xs font-bold rounded-full mb-3 border border-amber-500/30">
+                                    <div className="inline-block px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full mb-3 border border-primary/25">
                                         KANDIDAT TERKUNCI (MENUNGGU VERIFIKASI SAKSI)
                                     </div>
-                                    <div className="text-4xl md:text-5xl font-black text-white font-mono tracking-wider text-amber-400">
+                                    <div className="text-4xl md:text-5xl font-black text-primary font-mono tracking-widest">
                                         {currentCandidate.tnkb}
                                     </div>
-                                    <div className="text-2xl font-bold text-slate-100 mt-2">
+                                    <div className="text-2xl font-bold text-foreground mt-2">
                                         {currentCandidate.nama_pemilik}
                                     </div>
-                                    <div className="text-sm text-slate-400 mt-1 max-w-lg mx-auto">
+                                    <div className="text-sm text-muted-foreground mt-1 max-w-lg mx-auto">
                                         {currentCandidate.alamat}
                                     </div>
 
                                     {currentAuditSignature && (
-                                        <div className="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-center gap-2 text-[11px] text-slate-500 font-mono">
+                                        <div className="mt-4 pt-3 border-t border-border/70 flex items-center justify-center gap-2 text-[11px] text-muted-foreground font-mono">
                                             <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
                                             <span>HMAC SHA-256 Audit: {currentAuditSignature.substring(0, 24)}...</span>
                                         </div>
                                     )}
                                 </div>
                             ) : (
-                                <div className="py-10 text-slate-500">
-                                    <Car className="h-12 w-12 mx-auto mb-2 opacity-30 text-amber-500" />
-                                    <p className="font-semibold text-slate-400">Siap untuk melakukan pengundian</p>
-                                    <p className="text-xs text-slate-500 mt-1">Tekan tombol <span className="text-amber-400 font-bold">Mulai Roll</span> di bawah untuk memulai visualisasi panggung.</p>
+                                <div className="py-10 text-muted-foreground">
+                                    <Car className="h-10 w-10 mx-auto mb-2 opacity-30 text-primary" />
+                                    <p className="font-semibold text-foreground text-sm">Siap untuk melakukan pengundian</p>
+                                    <p className="text-xs text-muted-foreground mt-1">Tekan tombol <span className="text-primary font-bold">Mulai Roll</span> di bawah untuk memulai visualisasi panggung.</p>
                                 </div>
                             )}
                         </div>
 
-                        {/* Action Buttons */}
+                        {/* Action Buttons styled like Laravilt */}
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                             <button
                                 onClick={handleStartRoll}
                                 disabled={isRolling || loadingDraw || (selectedPrize?.remaining_quantity ?? 0) <= 0}
-                                className="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-sm shadow-lg shadow-amber-500/20 disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-95"
+                                className="flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-xs shadow-xs disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-95 cursor-pointer"
                             >
-                                <Play className="h-4 w-4 fill-slate-950" />
+                                <Play className="h-3.5 w-3.5 fill-primary-foreground" />
                                 {loadingDraw ? 'Mengundi...' : 'Mulai Roll'}
                             </button>
 
                             <button
                                 onClick={handleStopRoll}
                                 disabled={!isRolling}
-                                className="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-black text-sm shadow-lg shadow-rose-600/20 disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-95"
+                                className="flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs shadow-xs disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-95 cursor-pointer"
                             >
-                                <Square className="h-4 w-4 fill-white" />
+                                <Square className="h-3.5 w-3.5 fill-white" />
                                 Stop / Kunci
                             </button>
 
                             <button
                                 onClick={handleConfirmWinner}
                                 disabled={!currentCandidate || isRolling || confirmingWinner}
-                                className="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm shadow-lg shadow-emerald-600/20 disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-95"
+                                className="flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-xs disabled:opacity-40 disabled:cursor-not-allowed transition-all active:scale-95 cursor-pointer"
                             >
-                                <CheckCircle2 className="h-4 w-4" />
+                                <CheckCircle2 className="h-3.5 w-3.5" />
                                 {confirmingWinner ? 'Mengesahkan...' : 'Sahkan Pemenang'}
                             </button>
 
                             <button
                                 onClick={handleCancelRoll}
                                 disabled={!currentCandidate && !isRolling}
-                                className="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-sm border border-slate-700 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                                className="flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-secondary hover:bg-accent text-secondary-foreground font-semibold text-xs border border-border disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
                             >
-                                <RotateCcw className="h-4 w-4" />
+                                <RotateCcw className="h-3.5 w-3.5" />
                                 Batalkan / Ulang
                             </button>
                         </div>
                     </div>
 
                     {/* Witness Verification Panel */}
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
-                        <div className="flex items-center justify-between mb-3 border-b border-slate-800 pb-2">
-                            <h3 className="text-xs font-black uppercase tracking-wider text-slate-400 flex items-center gap-2">
-                                <ShieldCheck className="h-4 w-4 text-emerald-400" />
+                    <div className="bg-card border border-border rounded-xl p-5 shadow-xs">
+                        <div className="flex items-center justify-between mb-3 border-b border-border/70 pb-2">
+                            <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
+                                <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
                                 Panel Verifikasi Saksi & Notaris
                             </h3>
-                            <span className="text-[11px] text-slate-500">Keterangan resmi berita acara</span>
+                            <span className="text-[11px] text-muted-foreground">Keterangan resmi berita acara</span>
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
-                            <label className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 cursor-pointer select-none">
+                            <label className="flex items-center gap-2.5 p-3 rounded-lg bg-background/80 border border-border cursor-pointer select-none">
                                 <input
                                     type="checkbox"
                                     checked={witnessNotaris}
                                     onChange={(e) => setWitnessNotaris(e.target.checked)}
-                                    className="w-4 h-4 rounded text-amber-500 focus:ring-amber-500 bg-slate-800 border-slate-700"
+                                    className="w-4 h-4 rounded text-primary focus:ring-primary bg-background border-border"
                                 />
-                                <span className="text-xs font-semibold text-slate-200">Saksi Notaris</span>
+                                <span className="text-xs font-medium text-foreground">Saksi Notaris</span>
                             </label>
 
-                            <label className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 cursor-pointer select-none">
+                            <label className="flex items-center gap-2.5 p-3 rounded-lg bg-background/80 border border-border cursor-pointer select-none">
                                 <input
                                     type="checkbox"
                                     checked={witnessPolisi}
                                     onChange={(e) => setWitnessPolisi(e.target.checked)}
-                                    className="w-4 h-4 rounded text-amber-500 focus:ring-amber-500 bg-slate-800 border-slate-700"
+                                    className="w-4 h-4 rounded text-primary focus:ring-primary bg-background border-border"
                                 />
-                                <span className="text-xs font-semibold text-slate-200">Saksi Kepolisian</span>
+                                <span className="text-xs font-medium text-foreground">Saksi Kepolisian</span>
                             </label>
 
-                            <label className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950/70 border border-slate-800 cursor-pointer select-none">
+                            <label className="flex items-center gap-2.5 p-3 rounded-lg bg-background/80 border border-border cursor-pointer select-none">
                                 <input
                                     type="checkbox"
                                     checked={witnessDinsos}
                                     onChange={(e) => setWitnessDinsos(e.target.checked)}
-                                    className="w-4 h-4 rounded text-amber-500 focus:ring-amber-500 bg-slate-800 border-slate-700"
+                                    className="w-4 h-4 rounded text-primary focus:ring-primary bg-background border-border"
                                 />
-                                <span className="text-xs font-semibold text-slate-200">Saksi Dinas Sosial</span>
+                                <span className="text-xs font-medium text-foreground">Saksi Dinas Sosial</span>
                             </label>
                         </div>
 
@@ -716,34 +728,34 @@ export default function Operator({ prizes: initialPrizes, stats: initialStats, r
                                 value={verificationNotes}
                                 onChange={(e) => setVerificationNotes(e.target.value)}
                                 placeholder="Catatan opsional verifikasi berkas atau kondisi fisik KTP/STNK..."
-                                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-200 placeholder:text-slate-600 focus:outline-none focus:border-amber-500"
+                                className="w-full bg-background border border-border rounded-lg px-3.5 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary"
                             />
                         </div>
                     </div>
 
                     {/* Confirmed Winners History Table */}
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex-1">
-                        <div className="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
+                    <div className="bg-card border border-border rounded-xl p-5 shadow-xs flex-1">
+                        <div className="flex items-center justify-between mb-4 border-b border-border/70 pb-3">
                             <div>
-                                <h3 className="text-sm font-black uppercase tracking-wider text-slate-300 flex items-center gap-2">
-                                    <Trophy className="h-4 w-4 text-amber-400" />
+                                <h3 className="text-sm font-bold uppercase tracking-wider text-foreground flex items-center gap-2">
+                                    <Trophy className="h-4 w-4 text-primary" />
                                     Daftar Pemenang Sah ({recentWinners.length})
                                 </h3>
-                                <p className="text-xs text-slate-500">Tercatat resmi dalam Berita Acara Notaris</p>
+                                <p className="text-xs text-muted-foreground">Tercatat resmi dalam Berita Acara Notaris</p>
                             </div>
 
                             <div className="flex items-center gap-2">
                                 <button
                                     onClick={() => setShowResetModal(true)}
-                                    className="text-xs text-rose-400 hover:text-rose-300 font-semibold px-2.5 py-1 rounded bg-rose-950/40 border border-rose-900/50 transition-colors"
+                                    className="text-xs text-destructive hover:bg-destructive/15 font-medium px-2.5 py-1.5 rounded-lg border border-destructive/30 transition-colors cursor-pointer"
                                 >
                                     Reset Pemenang
                                 </button>
                                 <a
                                     href="/berita-acara/pdf"
-                                    className="text-xs bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1"
+                                    className="text-xs bg-secondary hover:bg-accent text-secondary-foreground font-semibold px-3 py-1.5 rounded-lg border border-border transition-colors inline-flex items-center gap-1 cursor-pointer"
                                 >
-                                    <FileText className="h-3 w-3" />
+                                    <FileText className="h-3 w-3 text-blue-400" />
                                     Cetak PDF
                                 </a>
                             </div>
@@ -751,12 +763,12 @@ export default function Operator({ prizes: initialPrizes, stats: initialStats, r
 
                         <div className="overflow-x-auto max-h-80 overflow-y-auto pr-1">
                             {recentWinners.length === 0 ? (
-                                <div className="text-center py-10 text-slate-500 text-xs">
+                                <div className="text-center py-10 text-muted-foreground text-xs">
                                     Belum ada pemenang yang disahkan.
                                 </div>
                             ) : (
                                 <table className="w-full text-left text-xs">
-                                    <thead className="bg-slate-950/60 text-slate-400 uppercase tracking-wider font-mono">
+                                    <thead className="bg-muted/40 text-muted-foreground uppercase tracking-wider font-mono border-b border-border">
                                         <tr>
                                             <th className="py-2.5 px-3">No</th>
                                             <th className="py-2.5 px-3">Hadiah</th>
@@ -766,26 +778,26 @@ export default function Operator({ prizes: initialPrizes, stats: initialStats, r
                                             <th className="py-2.5 px-3 text-right">Aksi</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-slate-800/60 font-sans">
+                                    <tbody className="divide-y divide-border/60">
                                         {recentWinners.map((winner, idx) => (
-                                            <tr key={winner.id} className="hover:bg-slate-800/30 transition-colors">
-                                                <td className="py-2.5 px-3 font-mono text-slate-500">{idx + 1}</td>
-                                                <td className="py-2.5 px-3 font-semibold text-amber-300">
+                                            <tr key={winner.id} className="hover:bg-accent/40 transition-colors">
+                                                <td className="py-2.5 px-3 font-mono text-muted-foreground">{idx + 1}</td>
+                                                <td className="py-2.5 px-3 font-semibold text-primary">
                                                     {winner.prize_name}
                                                 </td>
-                                                <td className="py-2.5 px-3 font-mono font-bold text-white tracking-wider">
+                                                <td className="py-2.5 px-3 font-mono font-bold text-foreground tracking-wider">
                                                     {winner.tnkb}
                                                 </td>
-                                                <td className="py-2.5 px-3 font-medium text-slate-200">
+                                                <td className="py-2.5 px-3 font-medium text-foreground">
                                                     {winner.nama_pemilik}
                                                 </td>
-                                                <td className="py-2.5 px-3 text-slate-400 max-w-xs truncate">
+                                                <td className="py-2.5 px-3 text-muted-foreground max-w-xs truncate">
                                                     {winner.alamat}
                                                 </td>
                                                 <td className="py-2.5 px-3 text-right">
                                                     <button
                                                         onClick={() => handleCancelConfirmedWinner(winner)}
-                                                        className="p-1 rounded hover:bg-rose-950 text-slate-500 hover:text-rose-400 transition-colors"
+                                                        className="p-1 rounded hover:bg-destructive/20 text-muted-foreground hover:text-destructive transition-colors cursor-pointer"
                                                         title="Batalkan Pemenang"
                                                     >
                                                         <Trash2 className="h-3.5 w-3.5" />
@@ -804,16 +816,16 @@ export default function Operator({ prizes: initialPrizes, stats: initialStats, r
 
             {/* Import Excel Modal */}
             {showImportModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-fadeIn">
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
-                        <div className="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
-                            <h3 className="font-black text-white text-base flex items-center gap-2">
-                                <Upload className="h-5 w-5 text-amber-500" />
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-fadeIn">
+                    <div className="bg-card border border-border rounded-xl max-w-md w-full p-6 shadow-2xl">
+                        <div className="flex items-center justify-between mb-4 border-b border-border/70 pb-3">
+                            <h3 className="font-bold text-foreground text-base flex items-center gap-2">
+                                <Upload className="h-4 w-4 text-primary" />
                                 Impor Data Wajib Pajak
                             </h3>
                             <button
                                 onClick={() => setShowImportModal(false)}
-                                className="text-slate-400 hover:text-white"
+                                className="text-muted-foreground hover:text-foreground cursor-pointer"
                             >
                                 ✕
                             </button>
@@ -821,45 +833,45 @@ export default function Operator({ prizes: initialPrizes, stats: initialStats, r
 
                         <form onSubmit={handleUploadExcel} className="space-y-4">
                             <div>
-                                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                                <label className="block text-xs font-semibold text-foreground mb-1">
                                     Pilih File Excel (.xlsx, .xls, .csv)
                                 </label>
                                 <input
                                     type="file"
                                     accept=".xlsx,.xls,.csv"
                                     onChange={(e) => setImportFile(e.target.files?.[0] || null)}
-                                    className="w-full text-xs text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-500 file:text-slate-950 hover:file:bg-amber-400 cursor-pointer bg-slate-950 p-2 rounded-xl border border-slate-800"
+                                    className="w-full text-xs text-muted-foreground file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-primary file:text-primary-foreground hover:file:bg-primary/90 cursor-pointer bg-background p-2 rounded-lg border border-border"
                                 />
-                                <p className="text-[11px] text-slate-500 mt-1">
-                                    Struktur kolom: <span className="font-mono text-amber-400">TNKB</span>, <span className="font-mono text-amber-400">NAMA PEMILIK</span>, <span className="font-mono text-amber-400">ALAMAT</span>.
+                                <p className="text-[11px] text-muted-foreground mt-1">
+                                    Struktur kolom: <span className="font-mono text-primary font-bold">TNKB</span>, <span className="font-mono text-primary font-bold">NAMA PEMILIK</span>, <span className="font-mono text-primary font-bold">ALAMAT</span>.
                                 </p>
                             </div>
 
-                            <label className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer select-none">
+                            <label className="flex items-center gap-2.5 p-3 rounded-lg bg-background border border-border cursor-pointer select-none">
                                 <input
                                     type="checkbox"
                                     checked={truncateOnImport}
                                     onChange={(e) => setTruncateOnImport(e.target.checked)}
-                                    className="w-4 h-4 rounded text-rose-500 focus:ring-rose-500 bg-slate-800 border-slate-700"
+                                    className="w-4 h-4 rounded text-destructive focus:ring-destructive bg-background border-border"
                                 />
                                 <div className="text-xs">
-                                    <div className="font-bold text-rose-400">Kosongkan Data Lama (Reset)</div>
-                                    <div className="text-slate-500 text-[10px]">Hapus peserta & pemenang lama sebelum mengimpor</div>
+                                    <div className="font-bold text-destructive">Kosongkan Data Lama (Reset)</div>
+                                    <div className="text-muted-foreground text-[10px]">Hapus peserta & pemenang lama sebelum mengimpor</div>
                                 </div>
                             </label>
 
-                            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+                            <div className="flex items-center justify-end gap-2 pt-2 border-t border-border">
                                 <button
                                     type="button"
                                     onClick={() => setShowImportModal(false)}
-                                    className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition-colors"
+                                    className="px-3.5 py-1.5 rounded-lg bg-secondary hover:bg-accent text-xs font-semibold text-secondary-foreground border border-border transition-colors cursor-pointer"
                                 >
                                     Batal
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={importLoading || !importFile}
-                                    className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black transition-colors disabled:opacity-50"
+                                    className="px-4 py-1.5 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
                                 >
                                     {importLoading ? 'Memproses File...' : 'Mulai Impor'}
                                 </button>
@@ -871,26 +883,26 @@ export default function Operator({ prizes: initialPrizes, stats: initialStats, r
 
             {/* Reset Confirmation Modal */}
             {showResetModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-fadeIn">
-                    <div className="bg-slate-900 border border-rose-900/60 rounded-2xl max-w-md w-full p-6 shadow-2xl">
-                        <div className="flex items-center gap-3 text-rose-400 mb-3">
-                            <AlertTriangle className="h-6 w-6" />
-                            <h3 className="font-black text-white text-base">Konfirmasi Reset Pemenang</h3>
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-fadeIn">
+                    <div className="bg-card border border-destructive/40 rounded-xl max-w-md w-full p-6 shadow-2xl">
+                        <div className="flex items-center gap-2.5 text-destructive mb-3">
+                            <AlertTriangle className="h-5 w-5" />
+                            <h3 className="font-bold text-foreground text-base">Konfirmasi Reset Pemenang</h3>
                         </div>
-                        <p className="text-xs text-slate-300 mb-4 leading-relaxed">
+                        <p className="text-xs text-muted-foreground mb-4 leading-relaxed">
                             Apakah Anda yakin ingin menghapus seluruh data pemenang yang sudah sah?
                             Seluruh kuota hadiah akan dikembalikan ke jumlah awal, dan peserta yang pernah menang akan kembali memenuhi syarat undian.
                         </p>
-                        <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+                        <div className="flex items-center justify-end gap-2 pt-2 border-t border-border">
                             <button
                                 onClick={() => setShowResetModal(false)}
-                                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition-colors"
+                                className="px-3.5 py-1.5 rounded-lg bg-secondary hover:bg-accent text-xs font-semibold text-secondary-foreground border border-border transition-colors cursor-pointer"
                             >
                                 Batal
                             </button>
                             <button
                                 onClick={handleResetAllWinners}
-                                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-black transition-colors"
+                                className="px-4 py-1.5 rounded-lg bg-destructive hover:bg-destructive/90 text-destructive-foreground text-xs font-bold transition-colors cursor-pointer"
                             >
                                 Ya, Reset Seluruh Pemenang
                             </button>
