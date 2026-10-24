@@ -1,5 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
-import { resolveIcon } from '@laravilt/support/lib/icons';
+import { resolveIcon } from '@/lib/icons';
 import type { LucideIcon } from 'lucide-react';
 import { BookOpen, FolderGit2, House, LayoutGrid } from 'lucide-react';
 import AppLogo from '@/components/app-logo';

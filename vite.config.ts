@@ -50,27 +50,29 @@ function laraviltResolver() {
 }
 
 export default defineConfig({
-    plugins: lazyPlugins(() => [
+    plugins: [
         laraviltResolver(),
-        laravel({
-            input: ['resources/css/app.css', 'resources/js/app.tsx'],
-            refresh: true,
-            fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
-                }),
-            ],
-        }),
-        inertia(),
-        react(),
-        babel({
-            presets: [reactCompilerPreset()],
-        }),
-        tailwindcss(),
-        wayfinder({
-            formVariants: true,
-        }),
-    ]),
+        ...lazyPlugins(() => [
+            laravel({
+                input: ['resources/css/app.css', 'resources/js/app.tsx'],
+                refresh: true,
+                fonts: [
+                    bunny('Instrument Sans', {
+                        weights: [400, 500, 600],
+                    }),
+                ],
+            }),
+            inertia(),
+            react(),
+            babel({
+                presets: [reactCompilerPreset()],
+            }),
+            tailwindcss(),
+            wayfinder({
+                formVariants: true,
+            }),
+        ]),
+    ],
     resolve: {
         alias: {
             '@': resolve(__dirname, 'resources/js'),

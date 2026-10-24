@@ -1,6 +1,6 @@
 import { Link, router, usePage } from '@inertiajs/react';
-import { useLocalization } from '@laravilt/support/composables/useLocalization';
-import { resolveIcon } from '@laravilt/support/lib/icons';
+import { useLocalization } from '@/hooks/use-localization';
+import { resolveIcon } from '@/lib/icons';
 import { Check, Monitor, Moon, Palette, Sun } from 'lucide-react';
 import { Fragment } from 'react';
 import {

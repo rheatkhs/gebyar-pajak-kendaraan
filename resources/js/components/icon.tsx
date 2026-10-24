@@ -1,4 +1,4 @@
-import { resolveIcon } from '@laravilt/support/lib/icons';
+import { resolveIcon } from '@/lib/icons';
 import type { LucideProps } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
