@@ -155,6 +155,45 @@ home.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
+ * @see routes/web.php:16
+ * @route '/welcome'
+ */
+export const welcome = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: welcome.url(options),
+    method: 'get',
+})
+
+welcome.definition = {
+    methods: ["get","head"],
+    url: '/welcome',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+ * @see routes/web.php:16
+ * @route '/welcome'
+ */
+welcome.url = (options?: RouteQueryOptions) => {
+    return welcome.definition.url + queryParams(options)
+}
+
+/**
+ * @see routes/web.php:16
+ * @route '/welcome'
+ */
+welcome.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: welcome.url(options),
+    method: 'get',
+})
+/**
+ * @see routes/web.php:16
+ * @route '/welcome'
+ */
+welcome.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: welcome.url(options),
+    method: 'head',
+})
+
+/**
 * @see \App\Http\Controllers\OperatorController::operator
  * @see app/Http/Controllers/OperatorController.php:28
  * @route '/operator'

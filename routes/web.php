@@ -6,8 +6,16 @@ use App\Http\Controllers\StageController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return Inertia\Inertia::render('welcome');
+    if (auth()->check()) {
+        return redirect()->route('admin.dashboard');
+    }
+
+    return redirect()->route('admin.login');
 })->name('home');
+
+Route::get('/welcome', function () {
+    return Inertia\Inertia::render('welcome');
+})->name('welcome');
 
 Route::prefix('operator')->group(function () {
     Route::get('/', [OperatorController::class, 'index'])->name('operator');

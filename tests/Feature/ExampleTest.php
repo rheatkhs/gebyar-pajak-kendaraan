@@ -18,7 +18,10 @@ class ExampleTest extends TestCase
         $this->seed(PrizeSeeder::class);
 
         $response = $this->get('/');
-        $response->assertStatus(200);
+        $response->assertRedirect(route('admin.login'));
+
+        $loginResponse = $this->get('/admin/login');
+        $loginResponse->assertStatus(200);
 
         $operatorResponse = $this->get('/operator');
         $operatorResponse->assertStatus(200);
