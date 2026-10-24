@@ -1,7 +1,6 @@
 import { usePage } from '@inertiajs/react';
 import GlobalSearch from '@laravilt/ai/components/GlobalSearch';
 import NotificationCenter from '@laravilt/notifications/components/NotificationCenter';
-import LanguageSwitcher from '@laravilt/panel/components/LanguageSwitcher';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import type { BreadcrumbItem as BreadcrumbItemType } from '@/types';
@@ -14,7 +13,6 @@ export function AppSidebarHeader({
     const { panel } = usePage().props;
 
     const hasDatabaseNotifications = panel?.hasDatabaseNotifications || false;
-    const hasLanguageSwitcher = (panel?.availableLocales?.length || 0) > 1;
     const hasGlobalSearch = panel?.hasGlobalSearch ?? true;
 
     return (
@@ -27,7 +25,6 @@ export function AppSidebarHeader({
             </div>
             <div className="flex items-center gap-2">
                 {hasGlobalSearch && <GlobalSearch />}
-                {hasLanguageSwitcher && <LanguageSwitcher />}
                 {hasDatabaseNotifications && <NotificationCenter />}
             </div>
         </header>
