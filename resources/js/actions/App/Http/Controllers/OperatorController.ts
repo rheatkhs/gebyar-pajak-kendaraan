@@ -1,0 +1,298 @@
+import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../wayfinder'
+/**
+* @see \App\Http\Controllers\OperatorController::index
+ * @see app/Http/Controllers/OperatorController.php:28
+ * @route '/operator'
+ */
+export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: index.url(options),
+    method: 'get',
+})
+
+index.definition = {
+    methods: ["get","head"],
+    url: '/operator',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\OperatorController::index
+ * @see app/Http/Controllers/OperatorController.php:28
+ * @route '/operator'
+ */
+index.url = (options?: RouteQueryOptions) => {
+    return index.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\OperatorController::index
+ * @see app/Http/Controllers/OperatorController.php:28
+ * @route '/operator'
+ */
+index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: index.url(options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\OperatorController::index
+ * @see app/Http/Controllers/OperatorController.php:28
+ * @route '/operator'
+ */
+index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: index.url(options),
+    method: 'head',
+})
+
+/**
+* @see \App\Http\Controllers\OperatorController::draw
+ * @see app/Http/Controllers/OperatorController.php:52
+ * @route '/operator/draw'
+ */
+export const draw = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: draw.url(options),
+    method: 'post',
+})
+
+draw.definition = {
+    methods: ["post"],
+    url: '/operator/draw',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\OperatorController::draw
+ * @see app/Http/Controllers/OperatorController.php:52
+ * @route '/operator/draw'
+ */
+draw.url = (options?: RouteQueryOptions) => {
+    return draw.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\OperatorController::draw
+ * @see app/Http/Controllers/OperatorController.php:52
+ * @route '/operator/draw'
+ */
+draw.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: draw.url(options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\OperatorController::confirm
+ * @see app/Http/Controllers/OperatorController.php:76
+ * @route '/operator/confirm'
+ */
+export const confirm = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: confirm.url(options),
+    method: 'post',
+})
+
+confirm.definition = {
+    methods: ["post"],
+    url: '/operator/confirm',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\OperatorController::confirm
+ * @see app/Http/Controllers/OperatorController.php:76
+ * @route '/operator/confirm'
+ */
+confirm.url = (options?: RouteQueryOptions) => {
+    return confirm.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\OperatorController::confirm
+ * @see app/Http/Controllers/OperatorController.php:76
+ * @route '/operator/confirm'
+ */
+confirm.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: confirm.url(options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\OperatorController::cancelWinner
+ * @see app/Http/Controllers/OperatorController.php:107
+ * @route '/operator/cancel/{winner}'
+ */
+export const cancelWinner = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: cancelWinner.url(args, options),
+    method: 'post',
+})
+
+cancelWinner.definition = {
+    methods: ["post"],
+    url: '/operator/cancel/{winner}',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\OperatorController::cancelWinner
+ * @see app/Http/Controllers/OperatorController.php:107
+ * @route '/operator/cancel/{winner}'
+ */
+cancelWinner.url = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { winner: args }
+    }
+
+            if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+            args = { winner: args.id }
+        }
+    
+    if (Array.isArray(args)) {
+        args = {
+                    winner: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        winner: typeof args.winner === 'object'
+                ? args.winner.id
+                : args.winner,
+                }
+
+    return cancelWinner.definition.url
+            .replace('{winner}', parsedArgs.winner.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\OperatorController::cancelWinner
+ * @see app/Http/Controllers/OperatorController.php:107
+ * @route '/operator/cancel/{winner}'
+ */
+cancelWinner.post = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: cancelWinner.url(args, options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\OperatorController::importMethod
+ * @see app/Http/Controllers/OperatorController.php:131
+ * @route '/operator/import'
+ */
+export const importMethod = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: importMethod.url(options),
+    method: 'post',
+})
+
+importMethod.definition = {
+    methods: ["post"],
+    url: '/operator/import',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\OperatorController::importMethod
+ * @see app/Http/Controllers/OperatorController.php:131
+ * @route '/operator/import'
+ */
+importMethod.url = (options?: RouteQueryOptions) => {
+    return importMethod.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\OperatorController::importMethod
+ * @see app/Http/Controllers/OperatorController.php:131
+ * @route '/operator/import'
+ */
+importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: importMethod.url(options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\OperatorController::updatePrize
+ * @see app/Http/Controllers/OperatorController.php:166
+ * @route '/operator/prizes/{prize}'
+ */
+export const updatePrize = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+    url: updatePrize.url(args, options),
+    method: 'patch',
+})
+
+updatePrize.definition = {
+    methods: ["patch"],
+    url: '/operator/prizes/{prize}',
+} satisfies RouteDefinition<["patch"]>
+
+/**
+* @see \App\Http\Controllers\OperatorController::updatePrize
+ * @see app/Http/Controllers/OperatorController.php:166
+ * @route '/operator/prizes/{prize}'
+ */
+updatePrize.url = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { prize: args }
+    }
+
+            if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+            args = { prize: args.id }
+        }
+    
+    if (Array.isArray(args)) {
+        args = {
+                    prize: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        prize: typeof args.prize === 'object'
+                ? args.prize.id
+                : args.prize,
+                }
+
+    return updatePrize.definition.url
+            .replace('{prize}', parsedArgs.prize.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\OperatorController::updatePrize
+ * @see app/Http/Controllers/OperatorController.php:166
+ * @route '/operator/prizes/{prize}'
+ */
+updatePrize.patch = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+    url: updatePrize.url(args, options),
+    method: 'patch',
+})
+
+/**
+* @see \App\Http\Controllers\OperatorController::resetWinners
+ * @see app/Http/Controllers/OperatorController.php:198
+ * @route '/operator/reset-winners'
+ */
+export const resetWinners = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: resetWinners.url(options),
+    method: 'post',
+})
+
+resetWinners.definition = {
+    methods: ["post"],
+    url: '/operator/reset-winners',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\OperatorController::resetWinners
+ * @see app/Http/Controllers/OperatorController.php:198
+ * @route '/operator/reset-winners'
+ */
+resetWinners.url = (options?: RouteQueryOptions) => {
+    return resetWinners.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\OperatorController::resetWinners
+ * @see app/Http/Controllers/OperatorController.php:198
+ * @route '/operator/reset-winners'
+ */
+resetWinners.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: resetWinners.url(options),
+    method: 'post',
+})
+const OperatorController = { index, draw, confirm, cancelWinner, importMethod, updatePrize, resetWinners, import: importMethod }
+
+export default OperatorController

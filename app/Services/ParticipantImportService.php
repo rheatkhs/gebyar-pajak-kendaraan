@@ -2,20 +2,17 @@
 
 namespace App\Services;
 
-use App\Models\Participant;
 use App\Models\DrawLog;
+use App\Models\Participant;
 use Illuminate\Support\Facades\DB;
-use OpenSpout\Reader\XLSX\Reader as XLSXReader;
+use Illuminate\Support\Facades\Schema;
 use OpenSpout\Reader\CSV\Reader as CSVReader;
+use OpenSpout\Reader\XLSX\Reader as XLSXReader;
 
 class ParticipantImportService
 {
     /**
      * Import participants from an uploaded file (XLSX, XLS, CSV).
-     *
-     * @param string $filePath
-     * @param bool $truncateExisting
-     * @return array
      */
     public function import(string $filePath, bool $truncateExisting = false): array
     {
@@ -23,10 +20,10 @@ class ParticipantImportService
         set_time_limit(300);
 
         if ($truncateExisting) {
-            DB::statement('SET FOREIGN_KEY_CHECKS=0;');
+            Schema::disableForeignKeyConstraints();
             DB::table('winners')->truncate();
             DB::table('participants')->truncate();
-            DB::statement('SET FOREIGN_KEY_CHECKS=1;');
+            Schema::enableForeignKeyConstraints();
 
             // Reset prize remaining quantities
             DB::table('prizes')->update([
@@ -35,7 +32,7 @@ class ParticipantImportService
         }
 
         $extension = strtolower(pathinfo($filePath, PATHINFO_EXTENSION));
-        $reader = ($extension === 'csv') ? new CSVReader() : new XLSXReader();
+        $reader = ($extension === 'csv') ? new CSVReader : new XLSXReader;
 
         $reader->open($filePath);
 
@@ -71,6 +68,7 @@ class ParticipantImportService
                     if ($tnkbCol !== null && $namaCol !== null) {
                         $headerFound = true;
                     }
+
                     continue;
                 }
 
@@ -89,6 +87,7 @@ class ParticipantImportService
                 // Validation: TNKB must have length >= 3 and Nama not empty
                 if (strlen($cleanTnkb) < 3 || empty($cleanNama)) {
                     $totalSkipped++;
+
                     continue;
                 }
 
@@ -96,6 +95,7 @@ class ParticipantImportService
                 $compactKey = str_replace(' ', '', $cleanTnkb);
                 if (isset($seenTnkb[$compactKey])) {
                     $totalSkipped++;
+
                     continue;
                 }
                 $seenTnkb[$compactKey] = true;

@@ -14,8 +14,6 @@ class DrawService
     /**
      * Pick a random candidate using CSPRNG (random_int) from eligible participants.
      *
-     * @param int $prizeId
-     * @return array
      * @throws Exception
      */
     public function drawCandidate(int $prizeId): array
@@ -34,7 +32,7 @@ class DrawService
         $totalEligible = $eligibleQuery->count();
 
         if ($totalEligible === 0) {
-            throw new Exception("Tidak ada peserta Wajib Pajak yang memenuhi syarat untuk diundi.");
+            throw new Exception('Tidak ada peserta Wajib Pajak yang memenuhi syarat untuk diundi.');
         }
 
         // Cryptographically Secure Pseudo-Random Number Generator (CSPRNG)
@@ -45,7 +43,7 @@ class DrawService
         $winner = (clone $eligibleQuery)->skip($randomIndex)->first();
 
         if (! $winner) {
-            throw new Exception("Gagal mengundi peserta secara acak. Silakan coba kembali.");
+            throw new Exception('Gagal mengundi peserta secara acak. Silakan coba kembali.');
         }
 
         // Fetch a random sample of 25 eligible participants for the stage slot machine rolling effect
@@ -96,10 +94,6 @@ class DrawService
     /**
      * Lock and officially confirm the winner.
      *
-     * @param int $prizeId
-     * @param int $participantId
-     * @param string|null $notes
-     * @return Winner
      * @throws Exception
      */
     public function confirmWinner(int $prizeId, int $participantId, ?string $notes = null): Winner
@@ -162,9 +156,6 @@ class DrawService
     /**
      * Cancel an already confirmed winner (e.g. failed verification by Notary/Social Service).
      *
-     * @param int $winnerId
-     * @param string $reason
-     * @return void
      * @throws Exception
      */
     public function cancelWinner(int $winnerId, string $reason): void

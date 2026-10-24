@@ -423,6 +423,16 @@ export default function Operator({ prizes: initialPrizes, stats: initialStats, r
                         <FileText className="h-3.5 w-3.5 text-blue-400" />
                         Berita Acara
                     </a>
+                    {/* Laravilt Admin Panel */}
+                    <a
+                        href="/admin"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs shadow-md transition-all"
+                    >
+                        <ShieldCheck className="h-3.5 w-3.5 text-indigo-200" />
+                        Laravilt Admin Panel
+                    </a>
                 </div>
             </header>
 

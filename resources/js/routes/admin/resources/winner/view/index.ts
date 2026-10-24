@@ -1,0 +1,55 @@
+import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../../wayfinder'
+/**
+ * @see vendor/laravilt/panel/src/PanelServiceProvider.php:1421
+ * @route '/admin/winner/{record}'
+ */
+export const store = (args: { record: string | number } | [record: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: store.url(args, options),
+    method: 'post',
+})
+
+store.definition = {
+    methods: ["post"],
+    url: '/admin/winner/{record}',
+} satisfies RouteDefinition<["post"]>
+
+/**
+ * @see vendor/laravilt/panel/src/PanelServiceProvider.php:1421
+ * @route '/admin/winner/{record}'
+ */
+store.url = (args: { record: string | number } | [record: string | number ] | string | number, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { record: args }
+    }
+
+    
+    if (Array.isArray(args)) {
+        args = {
+                    record: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        record: args.record,
+                }
+
+    return store.definition.url
+            .replace('{record}', parsedArgs.record.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+ * @see vendor/laravilt/panel/src/PanelServiceProvider.php:1421
+ * @route '/admin/winner/{record}'
+ */
+store.post = (args: { record: string | number } | [record: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: store.url(args, options),
+    method: 'post',
+})
+const view = {
+    store: Object.assign(store, store),
+}
+
+export default view

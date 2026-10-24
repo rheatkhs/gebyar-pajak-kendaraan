@@ -1,0 +1,37 @@
+import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../../wayfinder'
+/**
+* @see \Laravilt\Panel\Http\Controllers\LocaleController::update
+ * @see vendor/laravilt/panel/src/Http/Controllers/LocaleController.php:13
+ * @route '/admin/locale'
+ */
+export const update = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: update.url(options),
+    method: 'post',
+})
+
+update.definition = {
+    methods: ["post"],
+    url: '/admin/locale',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \Laravilt\Panel\Http\Controllers\LocaleController::update
+ * @see vendor/laravilt/panel/src/Http/Controllers/LocaleController.php:13
+ * @route '/admin/locale'
+ */
+update.url = (options?: RouteQueryOptions) => {
+    return update.definition.url + queryParams(options)
+}
+
+/**
+* @see \Laravilt\Panel\Http\Controllers\LocaleController::update
+ * @see vendor/laravilt/panel/src/Http/Controllers/LocaleController.php:13
+ * @route '/admin/locale'
+ */
+update.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: update.url(options),
+    method: 'post',
+})
+const LocaleController = { update }
+
+export default LocaleController

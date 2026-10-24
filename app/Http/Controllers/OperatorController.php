@@ -10,8 +10,8 @@ use App\Services\DrawService;
 use App\Services\ParticipantImportService;
 use Exception;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -57,6 +57,7 @@ class OperatorController extends Controller
 
         try {
             $result = $this->drawService->drawCandidate((int) $validated['prize_id']);
+
             return response()->json([
                 'success' => true,
                 'data' => $result,
@@ -111,6 +112,7 @@ class OperatorController extends Controller
 
         try {
             $this->drawService->cancelWinner($winner->id, $validated['reason']);
+
             return response()->json([
                 'success' => true,
                 'message' => 'Pemenang berhasil dibatalkan dan status peserta dikembalikan.',
@@ -136,8 +138,8 @@ class OperatorController extends Controller
         $file = $request->file('file');
         $truncate = filter_var($request->input('truncate', false), FILTER_VALIDATE_BOOLEAN);
 
-        $tempPath = $file->storeAs('imports', 'import_' . time() . '.' . $file->getClientOriginalExtension());
-        $fullPath = storage_path('app/' . $tempPath);
+        $tempPath = $file->storeAs('imports', 'import_'.time().'.'.$file->getClientOriginalExtension());
+        $fullPath = storage_path('app/'.$tempPath);
 
         try {
             $stats = $this->importService->import($fullPath, $truncate);
@@ -150,9 +152,10 @@ class OperatorController extends Controller
             ]);
         } catch (Exception $e) {
             @unlink($fullPath);
+
             return response()->json([
                 'success' => false,
-                'message' => 'Gagal mengimpor file: ' . $e->getMessage(),
+                'message' => 'Gagal mengimpor file: '.$e->getMessage(),
             ], 500);
         }
     }
@@ -194,9 +197,11 @@ class OperatorController extends Controller
      */
     public function resetWinners(Request $request): JsonResponse
     {
+        Schema::disableForeignKeyConstraints();
         Winner::truncate();
+        Schema::enableForeignKeyConstraints();
         Participant::query()->update(['is_winner' => false]);
-        
+
         $prizes = Prize::all();
         foreach ($prizes as $prize) {
             $prize->update(['remaining_quantity' => $prize->total_quantity]);

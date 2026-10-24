@@ -55,6 +55,6 @@ class BeritaAcaraController extends Controller
             'printedAt' => now()->format('d/m/Y H:i:s'),
         ])->setPaper('a4', 'portrait');
 
-        return $pdf->download('Berita_Acara_Undian_Pajak_Kendaraan_Pekalongan_' . date('Ymd_His') . '.pdf');
+        return $pdf->download('Berita_Acara_Undian_Pajak_Kendaraan_Pekalongan_'.date('Ymd_His').'.pdf');
     }
 }
