@@ -20,7 +20,7 @@ class DrawLogResource extends Resource
 
     protected static ?string $table = 'draw_logs';
 
-    protected static ?string $navigationIcon = 'FileText';
+    protected static ?string $navigationIcon = 'ShieldCheck';
 
     protected static ?string $navigationGroup = 'Audit Trail';
 

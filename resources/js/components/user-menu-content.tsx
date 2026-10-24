@@ -92,9 +92,9 @@ export function UserMenuContent({ user }: Props) {
             {/* Appearance submenu */}
             <DropdownMenuGroup>
                 <DropdownMenuSub>
-                    <DropdownMenuSubTrigger>
-                        <Palette className="h-4 w-4" />
-                        {trans('laravilt-panel::panel.appearance.title')}
+                    <DropdownMenuSubTrigger className="flex items-center gap-2">
+                        <Palette className="h-4 w-4 shrink-0" />
+                        <span>{trans('laravilt-panel::panel.appearance.title')}</span>
                     </DropdownMenuSubTrigger>
                     <DropdownMenuSubContent>
                         {appearanceOptions.map((option) => (

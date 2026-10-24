@@ -3,9 +3,9 @@
 /**
  * Patch Laravilt package.json exports and cross-package relative imports for React 19 bundler compatibility.
  */
-$vendorDir = dirname(__DIR__) . '/vendor/laravilt';
+$vendorDir = dirname(__DIR__).'/vendor/laravilt';
 
-if (!is_dir($vendorDir)) {
+if (! is_dir($vendorDir)) {
     return;
 }
 
@@ -37,16 +37,16 @@ foreach ($pkgJsonFiles as $file) {
 // 2. Convert internal @laravilt/* imports inside vendor/laravilt to exact relative paths
 $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($vendorDir));
 foreach ($iterator as $file) {
-    if (!$file->isFile()) {
+    if (! $file->isFile()) {
         continue;
     }
     $ext = $file->getExtension();
-    if (!in_array($ext, ['ts', 'tsx'])) {
+    if (! in_array($ext, ['ts', 'tsx'])) {
         continue;
     }
 
     $path = str_replace('\\', '/', $file->getPathname());
-    if (!preg_match('#vendor/laravilt/([^/]+)/resources/react/(.*)$#', $path, $m)) {
+    if (! preg_match('#vendor/laravilt/([^/]+)/resources/react/(.*)$#', $path, $m)) {
         continue;
     }
 
@@ -59,8 +59,9 @@ foreach ($iterator as $file) {
         "#[\x27\x22]@laravilt/([^/\x27\x22]+)(?:/([^\x27\x22]+))?[\x27\x22]#",
         function ($matches) use ($dots) {
             $targetPkg = $matches[1];
-            $targetSub = isset($matches[2]) ? '/' . $matches[2] : '';
-            return '"' . $dots . $targetPkg . '/resources/react' . $targetSub . '"';
+            $targetSub = isset($matches[2]) ? '/'.$matches[2] : '';
+
+            return '"'.$dots.$targetPkg.'/resources/react'.$targetSub.'"';
         },
         $content
     );

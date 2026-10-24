@@ -58,6 +58,38 @@ const heroiconMap: Record<string, string> = {
     'heroicon-o-shopping-cart': 'ShoppingCart',
 };
 
+const groupIconMap: Record<string, string> = {
+    'Undian Pajak': 'Sparkles',
+    'Pelaksanaan Undian': 'Sparkles',
+    'Sistem Undian': 'Trophy',
+    'Data Wajib Pajak': 'Users',
+    'Audit Trail': 'ShieldCheck',
+    'Pengaturan': 'Settings',
+};
+
+const itemIconMap: Record<string, string> = {
+    'Ruang Operator': 'PlayCircle',
+    'Layar Panggung': 'Tv',
+    'Layar Panggung (LED)': 'Tv',
+    'Berita Acara': 'FileText',
+    'Berita Acara Undian': 'FileText',
+    'Audit & Riwayat Undian': 'ShieldCheck',
+    'Wajib Pajak (Peserta)': 'Car',
+    'Alokasi Hadiah': 'Trophy',
+    'Pemenang Sah': 'Award',
+    'User': 'UserCog',
+    'Manajemen Pengguna': 'UserCog',
+};
+
+const groupOrder: Record<string, number> = {
+    'Undian Pajak': 1,
+    'Pelaksanaan Undian': 1,
+    'Sistem Undian': 2,
+    'Data Wajib Pajak': 3,
+    'Audit Trail': 4,
+    'Pengaturan': 5,
+};
+
 // Get Lucide icon component from icon name
 const getIconComponent = (iconName: string | null | undefined): LucideIcon => {
     if (!iconName) {
@@ -71,29 +103,78 @@ const getIconComponent = (iconName: string | null | undefined): LucideIcon => {
     return resolveIcon(iconName) ?? House;
 };
 
-const toNavItem = (item: any): NavItem => ({
-    title: item.title,
-    href: item.url,
-    url: item.url,
-    icon: getIconComponent(item.icon),
-    badge: item.badge || item.navigationBadge,
-    badgeCount: item.badgeCount || item.navigationBadgeCount,
-    badgeColor: item.badgeColor || item.navigationBadgeColor,
-});
+const resolveItemIconName = (iconName: string | null | undefined, title: string): string => {
+    if (iconName && iconName !== 'LayoutGrid' && iconName !== 'File') {
+        return iconName;
+    }
+    if (title.includes('Audit') || title.includes('Riwayat') || title.includes('Log')) {
+        return 'ShieldCheck';
+    }
+    if (title.includes('Operator')) {
+        return 'PlayCircle';
+    }
+    if (title.includes('Panggung') || title.includes('Stage')) {
+        return 'Tv';
+    }
+    if (title.includes('Berita') || title.includes('Acara')) {
+        return 'FileText';
+    }
+    if (title.includes('Hadiah') || title.includes('Prize')) {
+        return 'Trophy';
+    }
+    if (title.includes('Pemenang') || title.includes('Winner')) {
+        return 'Award';
+    }
+    if (title.includes('Wajib') || title.includes('Pajak') || title.includes('Peserta') || title.includes('Participant')) {
+        return 'Users';
+    }
+    if (title.includes('User') || title.includes('Pengguna')) {
+        return 'UserCog';
+    }
+    return itemIconMap[title] || iconName || 'LayoutGrid';
+};
+
+const toNavItem = (item: any): NavItem => {
+    const isGroup = item.type === 'group' || (item.items && Array.isArray(item.items));
+    let iconName = item.icon;
+    if (!iconName || iconName === 'LayoutGrid') {
+        iconName = isGroup ? (groupIconMap[item.title] || 'LayoutGrid') : resolveItemIconName(item.icon, item.title);
+    }
+    return {
+        type: item.type,
+        title: item.title,
+        href: item.url,
+        url: item.url,
+        icon: getIconComponent(iconName),
+        badge: item.badge || item.navigationBadge,
+        badgeCount: item.badgeCount || item.navigationBadgeCount,
+        badgeColor: item.badgeColor || item.navigationBadgeColor,
+        items: item.items?.map((sub: any) => {
+            const subIcon = resolveItemIconName(sub.icon, sub.title);
+            return {
+                type: sub.type,
+                title: sub.title,
+                href: sub.url,
+                url: sub.url,
+                icon: getIconComponent(subIcon),
+                badge: sub.badge,
+                badgeCount: sub.badgeCount,
+                badgeColor: sub.badgeColor,
+            };
+        }),
+    };
+};
 
 export function AppSidebar() {
     // Get panel data from Inertia shared props
     const panel = usePage().props.panel as any;
 
-    // Convert panel navigation to NavItem format (groups are flattened into their items)
-    const mainNavItems: NavItem[] =
-        panel?.navigation && Array.isArray(panel.navigation)
-            ? panel.navigation.flatMap((navItem: any) =>
-                  navItem.items && Array.isArray(navItem.items)
-                      ? navItem.items.map(toNavItem)
-                      : [toNavItem(navItem)],
-              )
-            : defaultMainNavItems;
+    const rawNav: any[] = panel?.navigation && Array.isArray(panel.navigation) ? panel.navigation : [];
+    const mainNavItems: NavItem[] = (rawNav.length > 0 ? rawNav.map(toNavItem) : defaultMainNavItems).sort((a, b) => {
+        const orderA = a.type === 'group' ? (groupOrder[a.title] ?? 99) : 0;
+        const orderB = b.type === 'group' ? (groupOrder[b.title] ?? 99) : 0;
+        return orderA - orderB;
+    });
 
     // Dashboard URL - use panel path if available
     const dashboardHref = panel?.path
