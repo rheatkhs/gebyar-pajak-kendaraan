@@ -17,37 +17,39 @@ class WinnerTable
     {
         return $table
             ->columns([
-                TextColumn::make('id')->sortable()
+                TextColumn::make('id')->label('ID')->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('prize.name')
-                    ->label('Prize')->sortable(),
+                    ->label('Hadiah')->sortable(),
 
-                TextColumn::make('participant.tnkb')
-                    ->label('Participant')->sortable(),
+                TextColumn::make('tnkb')
+                    ->label('Plat Nomor (TNKB)')->sortable(),
 
-                TextColumn::make('tnkb')->sortable(),
+                TextColumn::make('nama_pemilik')
+                    ->label('Nama Pemenang')->sortable(),
 
-                TextColumn::make('nama_pemilik')->sortable(),
+                TextColumn::make('alamat')
+                    ->label('Alamat')->sortable(),
 
-                TextColumn::make('alamat')->sortable(),
+                TextColumn::make('prize_category')
+                    ->label('Kategori')->sortable(),
 
-                TextColumn::make('prize_name')->sortable(),
-
-                TextColumn::make('prize_category')->sortable(),
-
-                TextColumn::make('drawn_at')->sortable()
+                TextColumn::make('drawn_at')
+                    ->label('Waktu Pengundian')->sortable()
                     ->dateTime(),
 
-                ToggleColumn::make('is_confirmed'),
+                ToggleColumn::make('is_confirmed')
+                    ->label('Disahkan / Sah'),
 
-                TextColumn::make('notes')->sortable(),
+                TextColumn::make('notes')
+                    ->label('Catatan Saksi')->sortable(),
 
-                TextColumn::make('created_at')->sortable()
+                TextColumn::make('created_at')->label('Dibuat')->sortable()
                     ->dateTime()
                     ->toggleable(isToggledHiddenByDefault: true),
 
-                TextColumn::make('updated_at')->sortable()
+                TextColumn::make('updated_at')->label('Diperbarui')->sortable()
                     ->dateTime()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

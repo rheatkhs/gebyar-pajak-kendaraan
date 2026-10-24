@@ -25,6 +25,9 @@ class DrawLogResource extends Resource
     protected static ?string $navigationGroup = 'Audit Trail';
 
     protected static int $navigationSort = 1;
+    protected static ?string $label = 'Log Undian';
+
+    protected static ?string $pluralLabel = 'Audit & Riwayat Undian';
 
     public static function getNavigationLabel(): string
     {

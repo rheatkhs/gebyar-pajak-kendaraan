@@ -25,6 +25,9 @@ class WinnerResource extends Resource
     protected static ?string $navigationGroup = 'Sistem Undian';
 
     protected static int $navigationSort = 2;
+    protected static ?string $label = 'Pemenang';
+
+    protected static ?string $pluralLabel = 'Pemenang Sah';
 
     public static function getNavigationLabel(): string
     {

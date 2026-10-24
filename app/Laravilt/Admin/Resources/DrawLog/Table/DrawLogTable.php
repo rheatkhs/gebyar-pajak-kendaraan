@@ -16,22 +16,22 @@ class DrawLogTable
     {
         return $table
             ->columns([
-                TextColumn::make('id')->sortable()
+                TextColumn::make('id')->label('ID')->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
 
-                TextColumn::make('action')->sortable(),
+                TextColumn::make('action')->label('Aksi / Aktivitas')->searchable()->sortable(),
 
-                TextColumn::make('payload')->sortable(),
+                TextColumn::make('payload')->label('Data Payload')->sortable(),
 
-                TextColumn::make('ip_address')->sortable(),
+                TextColumn::make('ip_address')->label('Alamat IP')->sortable(),
 
-                TextColumn::make('user_agent')->sortable(),
+                TextColumn::make('user_agent')->label('Perangkat / Browser')->sortable(),
 
-                TextColumn::make('created_at')->sortable()
+                TextColumn::make('created_at')->label('Waktu Kejadian')->sortable()
                     ->dateTime()
-                    ->toggleable(isToggledHiddenByDefault: true),
+                    ->toggleable(isToggledHiddenByDefault: false),
 
-                TextColumn::make('updated_at')->sortable()
+                TextColumn::make('updated_at')->label('Diperbarui')->sortable()
                     ->dateTime()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

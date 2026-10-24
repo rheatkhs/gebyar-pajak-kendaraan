@@ -25,6 +25,9 @@ class PrizeResource extends Resource
     protected static ?string $navigationGroup = 'Sistem Undian';
 
     protected static int $navigationSort = 1;
+    protected static ?string $label = 'Hadiah';
+
+    protected static ?string $pluralLabel = 'Alokasi Hadiah';
 
     public static function getNavigationLabel(): string
     {

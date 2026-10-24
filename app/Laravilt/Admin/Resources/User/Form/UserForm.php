@@ -16,58 +16,46 @@ class UserForm
     {
         return $form
             ->schema([
-                Section::make('Basic Information')
-                    ->icon('info')
+                Section::make('Informasi Pengguna')
+                    ->icon('User')
                     ->collapsible()
                     ->schema([
                         Grid::make(2)
                             ->columns(2)
                             ->schema([
                                 TextInput::make('name')
+                                    ->label('Nama Lengkap')
                                     ->required()
                                     ->maxLength(255),
 
                                 TextInput::make('email')
+                                    ->label('Alamat Email')
                                     ->email()
                                     ->required()
                                     ->maxLength(255),
 
                                 TextInput::make('locale')
+                                    ->label('Bahasa')
+                                    ->default('id')
                                     ->maxLength(255),
 
-                                TextInput::make('two_factor_method')
+                                TextInput::make('timezone')
+                                    ->label('Zona Waktu')
+                                    ->default('Asia/Jakarta')
                                     ->maxLength(255),
-
-                                KeyValue::make('permissions')
-                                    ->keyLabel('Key')
-                                    ->valueLabel('Value')
-                                    ->columnSpanFull(),
                             ]),
                     ]),
 
-                Section::make('Dates & Time')
-                    ->icon('Calendar')
-                    ->collapsible()
-                    ->schema([
-                        Grid::make(2)
-                            ->columns(2)
-                            ->schema([
-                                Select::make('timezone')
-                                    ->options([
-                                        // Add options here
-                                    ]),
-                            ]),
-                    ]),
-
-                Section::make('Options')
-                    ->icon('ToggleLeft')
+                Section::make('Keamanan & Otentikasi')
+                    ->icon('Shield')
                     ->collapsible()
                     ->schema([
                         Grid::make(2)
                             ->columns(2)
                             ->schema([
                                 Toggle::make('two_factor_enabled')
-                                    ->default(true),
+                                    ->label('Otentikasi Dua Faktor (2FA)')
+                                    ->default(false),
                             ]),
                     ]),
             ]);

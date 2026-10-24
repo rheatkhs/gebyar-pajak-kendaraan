@@ -17,27 +17,27 @@ class UserTable
     {
         return $table
             ->columns([
-                TextColumn::make('id')->sortable()
+                TextColumn::make('id')->label('ID')->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
 
-                TextColumn::make('name')->searchable()->sortable(),
+                TextColumn::make('name')->label('Nama Lengkap')->searchable()->sortable(),
 
-                TextColumn::make('email')->searchable()->sortable(),
+                TextColumn::make('email')->label('Email')->searchable()->sortable(),
 
-                TextColumn::make('locale')->sortable(),
+                TextColumn::make('locale')->label('Bahasa')->sortable(),
 
-                TextColumn::make('timezone')->sortable(),
+                TextColumn::make('timezone')->label('Zona Waktu')->sortable(),
 
-                TextColumn::make('email_verified_at')->sortable()
+                TextColumn::make('email_verified_at')->label('Waktu Verifikasi')->sortable()
                     ->dateTime(),
 
-                ToggleColumn::make('two_factor_enabled'),
+                ToggleColumn::make('two_factor_enabled')->label('2FA Aktif'),
 
-                TextColumn::make('created_at')->sortable()
+                TextColumn::make('created_at')->label('Didaftarkan')->sortable()
                     ->dateTime()
                     ->toggleable(isToggledHiddenByDefault: true),
 
-                TextColumn::make('updated_at')->sortable()
+                TextColumn::make('updated_at')->label('Diperbarui')->sortable()
                     ->dateTime()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

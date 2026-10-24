@@ -17,28 +17,28 @@ class PrizeTable
     {
         return $table
             ->columns([
-                TextColumn::make('id')->sortable()
+                TextColumn::make('id')->label('ID')->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
 
-                TextColumn::make('category')->sortable(),
+                TextColumn::make('category')->label('Kategori')->sortable(),
 
-                TextColumn::make('name')->searchable()->sortable(),
+                TextColumn::make('name')->label('Nama Hadiah')->searchable()->sortable(),
 
-                TextColumn::make('unit')->sortable(),
+                TextColumn::make('unit')->label('Satuan')->sortable(),
 
-                TextColumn::make('total_quantity')->sortable(),
+                TextColumn::make('total_quantity')->label('Total Kuota')->sortable(),
 
-                TextColumn::make('remaining_quantity')->sortable(),
+                TextColumn::make('remaining_quantity')->label('Sisa Kuota')->sortable(),
 
-                TextColumn::make('order_num')->sortable(),
+                TextColumn::make('order_num')->label('Urutan')->sortable(),
 
-                ToggleColumn::make('is_active'),
+                ToggleColumn::make('is_active')->label('Status Aktif'),
 
-                TextColumn::make('created_at')->sortable()
+                TextColumn::make('created_at')->label('Dibuat')->sortable()
                     ->dateTime()
                     ->toggleable(isToggledHiddenByDefault: true),
 
-                TextColumn::make('updated_at')->sortable()
+                TextColumn::make('updated_at')->label('Diperbarui')->sortable()
                     ->dateTime()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

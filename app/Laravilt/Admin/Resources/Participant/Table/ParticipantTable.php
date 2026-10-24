@@ -17,22 +17,22 @@ class ParticipantTable
     {
         return $table
             ->columns([
-                TextColumn::make('id')->sortable()
+                TextColumn::make('id')->label('ID')->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
 
-                TextColumn::make('tnkb')->sortable(),
+                TextColumn::make('tnkb')->label('Plat Nomor (TNKB)')->searchable()->sortable(),
 
-                TextColumn::make('nama_pemilik')->sortable(),
+                TextColumn::make('nama_pemilik')->label('Nama Pemilik')->searchable()->sortable(),
 
-                TextColumn::make('alamat')->sortable(),
+                TextColumn::make('alamat')->label('Alamat')->searchable()->sortable(),
 
-                ToggleColumn::make('is_winner'),
+                ToggleColumn::make('is_winner')->label('Status Pemenang'),
 
-                TextColumn::make('created_at')->sortable()
+                TextColumn::make('created_at')->label('Didaftarkan')->sortable()
                     ->dateTime()
                     ->toggleable(isToggledHiddenByDefault: true),
 
-                TextColumn::make('updated_at')->sortable()
+                TextColumn::make('updated_at')->label('Diperbarui')->sortable()
                     ->dateTime()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])

@@ -17,75 +17,56 @@ class WinnerForm
     {
         return $form
             ->schema([
-                Section::make('Basic Information')
-                    ->icon('info')
+                Section::make('Informasi Pemenang')
+                    ->icon('Award')
                     ->collapsible()
                     ->schema([
                         Grid::make(2)
                             ->columns(2)
                             ->schema([
                                 Select::make('prize_id')
+                                    ->label('Hadiah')
                                     ->relationship('prize', 'name')
                                     ->searchable()
                                     ->preload()
                                     ->required(),
 
-                                Select::make('participant_id')
-                                    ->relationship('participant', 'tnkb')
-                                    ->searchable()
-                                    ->preload()
-                                    ->required(),
+                                Select::make('prize_category')
+                                    ->label('Kategori Hadiah')
+                                    ->required()
+                                    ->options([
+                                        'utama' => 'Hadiah Utama',
+                                        'hiburan' => 'Hadiah Hiburan',
+                                    ]),
 
                                 TextInput::make('tnkb')
+                                    ->label('Plat Nomor (TNKB)')
                                     ->required()
                                     ->maxLength(255),
 
                                 TextInput::make('nama_pemilik')
+                                    ->label('Nama Pemilik')
                                     ->required()
                                     ->maxLength(255),
 
                                 Textarea::make('alamat')
+                                    ->label('Alamat Lengkap')
                                     ->required()
                                     ->rows(3)
                                     ->columnSpanFull(),
 
-                                TextInput::make('prize_name')
-                                    ->required()
-                                    ->maxLength(255),
-
                                 DateTimePicker::make('drawn_at')
+                                    ->label('Waktu Pengundian')
                                     ->required(),
 
                                 Toggle::make('is_confirmed')
-                                    ->default(false),
-                            ]),
-                    ]),
+                                    ->label('Disahkan / Sah')
+                                    ->default(true),
 
-                Section::make('Content')
-                    ->icon('FileText')
-                    ->collapsible()
-                    ->schema([
-                        Grid::make(2)
-                            ->columns(2)
-                            ->schema([
                                 Textarea::make('notes')
+                                    ->label('Catatan Verifikasi Saksi & Notaris')
                                     ->rows(3)
                                     ->columnSpanFull(),
-                            ]),
-                    ]),
-
-                Section::make('Status & Classification')
-                    ->icon('Tag')
-                    ->collapsible()
-                    ->schema([
-                        Grid::make(2)
-                            ->columns(2)
-                            ->schema([
-                                Select::make('prize_category')
-                                    ->required()
-                                    ->options([
-                                        // Add options here
-                                    ]),
                             ]),
                     ]),
             ]);
