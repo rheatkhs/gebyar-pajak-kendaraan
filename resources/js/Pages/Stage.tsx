@@ -18,16 +18,41 @@ import { sync } from '@/utils/sync';
 import { sound } from '@/utils/audio';
 import { Badge } from '@/components/ui/badge';
 
-function formatTnkb(tnkb: string): string {
-    if (!tnkb) return '';
-    const cleaned = tnkb.trim().replace(/\s+/g, '');
-    const match = cleaned.match(/^([A-Z]{1,2})(\d+)([A-Z]+)$/i);
-    if (match) {
-        return `${match[1].toUpperCase()} ${match[2]} ${match[3].toUpperCase()}`;
-    }
-    return tnkb;
+interface ParsedPlate {
+    prefix: string;
+    number: string;
+    suffix: string;
 }
 
+function parseTnkb(raw: string): ParsedPlate {
+    if (!raw || raw.trim() === '' || raw.includes('----')) {
+        return { prefix: 'G', number: '----', suffix: '--' };
+    }
+    const cleaned = raw.trim().replace(/\s+/g, '');
+    const match = cleaned.match(/^([A-Z]{1,2})(\d+)([A-Z]+)$/i);
+    if (match) {
+        return {
+            prefix: match[1].toUpperCase(),
+            number: match[2],
+            suffix: match[3].toUpperCase(),
+        };
+    }
+    const parts = raw.trim().split(/\s+/);
+    if (parts.length >= 3) {
+        return {
+            prefix: parts[0].toUpperCase(),
+            number: parts[1],
+            suffix: parts.slice(2).join('').toUpperCase(),
+        };
+    }
+    return { prefix: 'G', number: raw, suffix: '' };
+}
+
+function formatTnkb(tnkb: string): string {
+    const p = parseTnkb(tnkb);
+    if (p.number === '----') return 'G ---- --';
+    return `${p.prefix} ${p.number} ${p.suffix}`.trim();
+}
 export default function Stage({ prizes: initialPrizes = [], confirmedWinners: initialWinners = [] }: StagePageProps) {
     const [prizes, setPrizes] = useState<Prize[]>(initialPrizes);
     const [winners, setWinners] = useState<Winner[]>(initialWinners);
@@ -45,6 +70,9 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
     const [lockedCandidate, setLockedCandidate] = useState<Participant | null>(null);
     const [confirmedWinner, setConfirmedWinner] = useState<Winner | null>(null);
     const [showCelebration, setShowCelebration] = useState<boolean>(false);
+
+    const parsedPlate = parseTnkb(displayedTnkb);
+    const winPlate = confirmedWinner ? parseTnkb(confirmedWinner.tnkb) : { prefix: 'G', number: '----', suffix: '--' };
 
     // Slot machine internal animation ref
     const rollIntervalRef = useRef<number | null>(null);
@@ -123,8 +151,11 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                 const randomPick = samplePoolRef.current[Math.floor(Math.random() * poolSize)];
                 const randomDigit = Math.floor(1000 + Math.random() * 9000);
                 const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-                const randSuffix = letters[Math.floor(Math.random() * 26)] + letters[Math.floor(Math.random() * 26)];
-                
+                const randSuffixLen = Math.random() > 0.3 ? 2 : (Math.random() > 0.5 ? 3 : 1);
+                let randSuffix = '';
+                for (let i = 0; i < randSuffixLen; i++) {
+                    randSuffix += letters[Math.floor(Math.random() * 26)];
+                }
                 setDisplayedTnkb(tickCounter % 3 === 0 ? formatTnkb(randomPick.tnkb) : `G ${randomDigit} ${randSuffix}`);
                 setDisplayedNama(randomPick.nama_pemilik);
                 setDisplayedAlamat(randomPick.alamat);
@@ -260,9 +291,23 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                             ? 'bg-slate-950 border-emerald-500 shadow-emerald-500/20 ring-8 ring-emerald-500/20 text-emerald-400 scale-[1.01]'
                             : 'bg-slate-950 border-slate-800 shadow-xl text-white'
                     }`}>
-                        <span className="font-mono text-6xl md:text-8xl lg:text-9xl font-black tracking-widest drop-shadow-md">
-                            {displayedTnkb}
-                        </span>
+                        {/* Authentic 3-Slot Plate Layout (Fixed columns: Prefix, Number, Suffix) */}
+                        <div className="flex items-center justify-center gap-3 md:gap-6 font-mono text-5xl md:text-7xl lg:text-8xl font-black tabular-nums tracking-wider drop-shadow-md w-full">
+                            {/* 1. Regional Prefix Slot (e.g. G) - Fixed Width */}
+                            <span className="w-16 md:w-24 text-center shrink-0">
+                                {parsedPlate.prefix}
+                            </span>
+
+                            {/* 2. Registration Number Slot (e.g. 8731) - Fixed Width */}
+                            <span className="w-44 md:w-64 lg:w-72 text-center shrink-0 tabular-nums tracking-widest">
+                                {parsedPlate.number}
+                            </span>
+
+                            {/* 3. Series Suffix Slot (e.g. ML, ABC, A) - Fixed Width */}
+                            <span className="w-28 md:w-44 lg:w-48 text-center shrink-0 tracking-wider">
+                                {parsedPlate.suffix}
+                            </span>
+                        </div>
                     </div>
 
                     {/* Winner Details with Fixed Height Containers to prevent vertical jitter */}
@@ -359,8 +404,17 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                                 NOMOR PLAT KENDARAAN PEMENANG
                             </div>
 
-                            <div className="font-mono text-6xl md:text-8xl lg:text-9xl font-black tracking-widest text-amber-300 drop-shadow-lg">
-                                {formatTnkb(confirmedWinner.tnkb)}
+                            {/* 3-Slot Plate Layout for Winner */}
+                            <div className="flex items-center justify-center gap-4 md:gap-8 font-mono text-5xl md:text-7xl lg:text-8xl font-black tabular-nums tracking-wider text-amber-300 drop-shadow-lg w-full">
+                                <span className="w-16 md:w-24 text-center shrink-0">
+                                    {winPlate.prefix}
+                                </span>
+                                <span className="w-48 md:w-72 lg:w-80 text-center shrink-0 tabular-nums tracking-widest">
+                                    {winPlate.number}
+                                </span>
+                                <span className="w-28 md:w-48 lg:w-56 text-center shrink-0 tracking-wider">
+                                    {winPlate.suffix}
+                                </span>
                             </div>
                         </div>
 
