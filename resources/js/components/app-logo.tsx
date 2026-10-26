@@ -8,7 +8,7 @@ export default function AppLogo() {
             </div>
             <div className="ms-1 grid flex-1 text-start text-sm">
                 <span className="mb-0.5 truncate leading-tight font-semibold">
-                    Laravilt
+                    Gebyar Pajak Kendaraan
                 </span>
             </div>
         </>

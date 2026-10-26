@@ -62,6 +62,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
 
     // Roll state
     const [isRolling, setIsRolling] = useState<boolean>(false);
+    const [isDecelerating, setIsDecelerating] = useState<boolean>(false);
     const [displayedTnkb, setDisplayedTnkb] = useState<string>('G ---- --');
     const [displayedNama, setDisplayedNama] = useState<string>('SIAP PENGUNDIAN');
     const [displayedAlamat, setDisplayedAlamat] = useState<string>('KOTA PEKALONGAN');
@@ -76,6 +77,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
 
     // Slot machine internal animation ref
     const rollIntervalRef = useRef<number | null>(null);
+    const decelTimeoutRef = useRef<number | null>(null);
     const targetCandidateRef = useRef<Participant | null>(null);
     const samplePoolRef = useRef<Participant[]>([]);
 
@@ -137,9 +139,12 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
         targetCandidateRef.current = target;
         samplePoolRef.current = pool;
         setIsRolling(true);
+        setIsDecelerating(false);
+        if (decelTimeoutRef.current) {
+            clearTimeout(decelTimeoutRef.current);
+            decelTimeoutRef.current = null;
+        }
         setLockedCandidate(null);
-        setConfirmedWinner(null);
-        setShowCelebration(false);
 
         let tickCounter = 0;
         clearInterval(rollIntervalRef.current ?? undefined);
@@ -157,10 +162,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                     randSuffix += letters[Math.floor(Math.random() * 26)];
                 }
                 setDisplayedTnkb(tickCounter % 3 === 0 ? formatTnkb(randomPick.tnkb) : `G ${randomDigit} ${randSuffix}`);
-                setDisplayedNama(randomPick.nama_pemilik);
-                setDisplayedAlamat(randomPick.alamat);
             }
-
             if (tickCounter % 2 === 0) {
                 sound.playTick(1.0 + (tickCounter % 5) * 0.1);
             }
@@ -171,14 +173,69 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
         clearInterval(rollIntervalRef.current ?? undefined);
         rollIntervalRef.current = null;
 
-        setIsRolling(false);
-        setDisplayedTnkb(formatTnkb(finalCandidate.tnkb));
-        setDisplayedNama(finalCandidate.nama_pemilik);
-        setDisplayedAlamat(finalCandidate.alamat);
-        setLockedCandidate(finalCandidate);
+        if (decelTimeoutRef.current) {
+            clearTimeout(decelTimeoutRef.current);
+            decelTimeoutRef.current = null;
+        }
 
-        sound.stopDrumroll();
-        sound.playLockChime();
+        setIsRolling(false);
+        setIsDecelerating(true);
+        setLockedCandidate(null);
+
+        const targetParsed = parseTnkb(finalCandidate.tnkb);
+        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const delays = [50, 52, 58, 68, 82, 102, 128, 160, 200, 250, 310, 380, 460];
+        const totalSteps = delays.length;
+
+        const executeStep = (stepIndex: number) => {
+            if (stepIndex >= totalSteps) {
+                setDisplayedTnkb(formatTnkb(finalCandidate.tnkb));
+                setDisplayedNama(finalCandidate.nama_pemilik);
+                setDisplayedAlamat(finalCandidate.alamat);
+                setLockedCandidate(finalCandidate);
+                setIsDecelerating(false);
+
+                sound.stopDrumroll();
+                sound.playLockChime();
+                decelTimeoutRef.current = null;
+                return;
+            }
+
+            const pitchMultiplier = Math.max(0.65, 1.25 - (stepIndex / totalSteps) * 0.55);
+            sound.playTick(pitchMultiplier);
+
+            const pool = samplePoolRef.current;
+            const randomPick = pool.length > 0 ? pool[Math.floor(Math.random() * pool.length)] : null;
+            const randDigit = Math.floor(1000 + Math.random() * 9000);
+
+            let intermediateTnkb = '';
+
+            if (stepIndex < 7) {
+                const randSuffixLen = Math.random() > 0.4 ? 2 : (Math.random() > 0.5 ? 3 : 1);
+                let randSuffix = '';
+                for (let i = 0; i < randSuffixLen; i++) {
+                    randSuffix += letters[Math.floor(Math.random() * 26)];
+                }
+                intermediateTnkb = `${targetParsed.prefix} ${randDigit} ${randSuffix}`;
+            } else if (stepIndex < 9) {
+                const lead2 = targetParsed.number.slice(0, 2);
+                const tail2 = Math.floor(10 + Math.random() * 90);
+                const randSuffix = letters[Math.floor(Math.random() * 26)] + letters[Math.floor(Math.random() * 26)];
+                intermediateTnkb = `${targetParsed.prefix} ${lead2}${tail2} ${randSuffix}`;
+            } else if (stepIndex < 11) {
+                const randSuffix = letters[Math.floor(Math.random() * 26)] + letters[Math.floor(Math.random() * 26)];
+                intermediateTnkb = `${targetParsed.prefix} ${targetParsed.number} ${randSuffix}`;
+            } else {
+                intermediateTnkb = `${targetParsed.prefix} ${targetParsed.number} ${targetParsed.suffix}`;
+            }
+            setDisplayedTnkb(intermediateTnkb);
+
+            decelTimeoutRef.current = window.setTimeout(() => {
+                executeStep(stepIndex + 1);
+            }, delays[stepIndex]);
+        };
+
+        executeStep(0);
     };
 
     useEffect(() => {
@@ -213,7 +270,12 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
             } else if (msg.type === 'RESET_DISPLAY') {
                 clearInterval(rollIntervalRef.current ?? undefined);
                 rollIntervalRef.current = null;
+                if (decelTimeoutRef.current) {
+                    clearTimeout(decelTimeoutRef.current);
+                    decelTimeoutRef.current = null;
+                }
                 setIsRolling(false);
+                setIsDecelerating(false);
                 setLockedCandidate(null);
                 setConfirmedWinner(null);
                 setShowCelebration(false);
@@ -229,9 +291,11 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
         return () => {
             unsubscribe();
             clearInterval(rollIntervalRef.current ?? undefined);
+            if (decelTimeoutRef.current) {
+                clearTimeout(decelTimeoutRef.current);
+            }
         };
     }, []);
-
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
             if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
@@ -256,110 +320,82 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
             <main className="relative z-10 flex-1 flex flex-col items-center justify-center my-auto max-w-5xl mx-auto w-full">
                 
                 {/* Active Prize Category & Name */}
-                <div className="mb-6 text-center space-y-2">
-                    <Badge 
-                        variant="outline" 
-                        className={`text-sm md:text-base uppercase tracking-widest px-6 py-1.5 font-black rounded-full shadow-xs ${
-                            activePrize?.category === 'utama'
-                                ? 'bg-red-600 text-white border-red-700 shadow-red-500/20'
-                                : 'bg-amber-500 text-white border-amber-600 shadow-amber-500/20'
-                        }`}
-                    >
-                        <Sparkle size={16} weight="fill" className="mr-2 inline-block" />
-                        {activePrize?.category === 'utama' ? '★ PENGUNDIAN HADIAH UTAMA ★' : '★ PENGUNDIAN HADIAH HIBURAN ★'}
-                    </Badge>
-
-                    <h2 className="text-4xl md:text-6xl lg:text-7xl font-black text-slate-950 uppercase tracking-tight drop-shadow-xs">
+                {/* Active Prize Name */}
+                <div className="mb-6 text-center">
+                    <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-slate-950 uppercase tracking-tight drop-shadow-xs">
                         {activePrize ? activePrize.name : 'SIAP PENGUNDIAN'}
-                    </h2>
+                    </h1>
                 </div>
 
-                {/* Main Plate Showcase Container Card */}
-                {/* Main Plate Showcase Container Card with Fixed Stable Height */}
-                <div className="w-full rounded-[2.5rem] border-2 border-slate-200/90 bg-white/95 p-8 md:p-12 text-center shadow-2xl shadow-slate-200/80 backdrop-blur-md relative overflow-hidden flex flex-col justify-between min-h-[580px] md:min-h-[640px]">
+                {/* Authentic Stage Centerpiece: The Physical Vehicle Plate Plaque */}
+                <div className="w-full max-w-4xl flex flex-col items-center justify-center space-y-10 my-auto">
                     
-                    <div className="flex items-center justify-between px-3 text-xs md:text-sm font-bold tracking-wider uppercase text-slate-500 h-6">
-                        <span>TANDA NOMOR KENDARAAN BERMOTOR (TNKB)</span>
-                        <span className="text-slate-400 font-mono text-xs">KOTA PEKALONGAN</span>
-                    </div>
-
-                    {/* Authentic Indonesian License Plate (TNKB) with Fixed Height */}
-                    <div className={`h-28 md:h-36 px-6 md:px-14 rounded-2xl md:rounded-3xl border-4 transition-all duration-200 flex items-center justify-center relative shadow-2xl my-auto ${
-                        isRolling 
-                            ? 'bg-slate-950 border-primary shadow-primary/20 ring-8 ring-primary/20 text-amber-300 scale-[1.01]' 
-                            : lockedCandidate
-                            ? 'bg-slate-950 border-emerald-500 shadow-emerald-500/20 ring-8 ring-emerald-500/20 text-emerald-400 scale-[1.01]'
-                            : 'bg-slate-950 border-slate-800 shadow-xl text-white'
-                    }`}>
-                        {/* Authentic 3-Slot Plate Layout (Fixed columns: Prefix, Number, Suffix) */}
-                        <div className="flex items-center justify-center gap-3 md:gap-6 font-mono text-5xl md:text-7xl lg:text-8xl font-black tabular-nums tracking-wider drop-shadow-md w-full">
-                            {/* 1. Regional Prefix Slot (e.g. G) - Fixed Width */}
-                            <span className="w-16 md:w-24 text-center shrink-0">
-                                {parsedPlate.prefix}
-                            </span>
-
-                            {/* 2. Registration Number Slot (e.g. 8731) - Fixed Width */}
-                            <span className="w-44 md:w-64 lg:w-72 text-center shrink-0 tabular-nums tracking-widest">
-                                {parsedPlate.number}
-                            </span>
-
-                            {/* 3. Series Suffix Slot (e.g. ML, ABC, A) - Fixed Width */}
-                            <span className="w-28 md:w-44 lg:w-48 text-center shrink-0 tracking-wider">
-                                {parsedPlate.suffix}
-                            </span>
+                    {/* The Authentic Indonesian License Plate (TNKB) */}
+                    <div className="w-full max-w-3xl relative">
+                        <div 
+                            className={`w-full py-6 sm:py-8 md:py-10 px-4 sm:px-8 md:px-12 rounded-2xl md:rounded-3xl border-3 md:border-4 transition-all duration-300 relative shadow-2xl flex items-center justify-center overflow-hidden ${
+                                isRolling 
+                                    ? 'bg-[#0A0D14] border-primary ring-4 md:ring-8 ring-primary/20 text-amber-300 scale-[1.01]' 
+                                    : isDecelerating
+                                    ? 'bg-[#0A0D14] border-amber-400 ring-4 md:ring-8 ring-amber-400/30 text-amber-300 scale-[1.01]'
+                                    : lockedCandidate
+                                    ? 'bg-[#0A0D14] border-emerald-500 ring-4 md:ring-8 ring-emerald-500/25 text-white scale-[1.01]'
+                                    : 'bg-[#0A0D14] border-slate-700/80 text-white shadow-xl'
+                            }`}
+                        >
+                            {/* 3-Slot Plate Layout (Fixed Columns: Prefix, Number, Suffix) */}
+                            <div className="flex items-center justify-center gap-3 sm:gap-6 md:gap-10 font-mono text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tabular-nums whitespace-nowrap select-none py-1">
+                                <span className="w-[1.4ch] text-center shrink-0">
+                                    {parsedPlate.prefix}
+                                </span>
+                                <span className="w-[4.6ch] text-center shrink-0 tabular-nums tracking-widest">
+                                    {parsedPlate.number}
+                                </span>
+                                <span className="w-[3.4ch] text-center shrink-0 tracking-wider">
+                                    {parsedPlate.suffix}
+                                </span>
+                            </div>
                         </div>
                     </div>
 
-                    {/* Winner Details with Fixed Height Containers to prevent vertical jitter */}
-                    <div className="border-t border-slate-100 pt-5 space-y-3">
-                        <div>
-                            <div className="text-xs md:text-sm font-bold uppercase tracking-wider text-slate-400">
-                                NAMA WAJIB PAJAK
-                            </div>
-                            <div className="h-16 md:h-20 flex items-center justify-center px-4">
-                                <div className="text-3xl md:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight truncate max-w-full">
-                                    {displayedNama}
+                    {/* Winner Details & Stage Status (No repetitive bureaucratic labels) */}
+                    <div className="w-full max-w-3xl flex flex-col items-center justify-center text-center space-y-3 min-h-[160px]">
+                        {lockedCandidate ? (
+                            <div className="space-y-2 animate-fadeIn w-full">
+                                <div className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight leading-snug max-w-2xl mx-auto px-4 line-clamp-2">
+                                    {lockedCandidate.nama_pemilik}
+                                </div>
+                                <div className="text-sm sm:text-base md:text-lg font-medium text-slate-600 max-w-2xl mx-auto uppercase line-clamp-2 px-4 mt-1">
+                                    {lockedCandidate.alamat}
+                                </div>
+                                <div className="pt-3">
+                                    <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs sm:text-sm font-extrabold shadow-2xs">
+                                        <CheckCircle size={18} weight="fill" className="text-emerald-600" />
+                                        <span>Disahkan Resmi oleh Notaris, Kepolisian & Dinas Sosial</span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-
-                        <div>
-                            <div className="text-[11px] md:text-xs font-bold uppercase tracking-wider text-slate-400">
-                                ALAMAT TERCATAT
-                            </div>
-                            <div className="h-14 md:h-16 flex items-center justify-center max-w-2xl mx-auto px-4">
-                                <div className="text-sm md:text-lg text-slate-600 font-semibold line-clamp-2 uppercase text-center leading-snug">
-                                    {displayedAlamat}
+                        ) : (isRolling || isDecelerating) ? (
+                            <div className="space-y-2 w-full">
+                                <div className="text-2xl sm:text-4xl md:text-5xl font-black text-primary tracking-tight uppercase animate-pulse">
+                                    Pengundian Sedang Berlangsung...
                                 </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Verification Status Pill with Fixed Height Container */}
-                    <div className="h-12 flex items-center justify-center">
-                        {isRolling ? (
-                            <div className="inline-flex items-center gap-2.5 px-6 py-2 rounded-full bg-primary/10 text-primary border border-primary/30 text-xs md:text-sm font-black animate-pulse shadow-xs">
-                                <span className="size-2.5 rounded-full bg-primary animate-ping" />
-                                <span>SEDANG MENGACAK PEMENANG (CSPRNG)...</span>
-                            </div>
-                        ) : lockedCandidate && !confirmedWinner ? (
-                            <div className="inline-flex items-center gap-2.5 px-6 py-2 rounded-full bg-amber-50 text-amber-700 border-2 border-amber-300 text-xs md:text-sm font-black shadow-xs">
-                                <ShieldCheck size={20} weight="fill" className="text-amber-600" />
-                                <span>SEDANG DIVERIFIKASI OLEH NOTARIS, POLISI & DINAS SOSIAL</span>
-                            </div>
-                        ) : confirmedWinner ? (
-                            <div className="inline-flex items-center gap-3 px-7 py-2.5 rounded-full bg-emerald-50 text-emerald-700 border-2 border-emerald-400 text-sm md:text-base font-black shadow-md animate-bounce">
-                                <CheckCircle size={22} weight="fill" className="text-emerald-600" />
-                                <span>PEMENANG RESMI & SAH</span>
+                                <div className="text-xs sm:text-sm font-bold tracking-widest uppercase text-slate-400">
+                                    Kota Pekalongan · Tahun 2026
+                                </div>
                             </div>
                         ) : (
-                            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-slate-100 text-slate-500 border border-slate-200 text-xs font-bold">
-                                <span>SIAP DIUNDI OLEH OPERATOR</span>
+                            <div className="space-y-2 w-full">
+                                <div className="text-2xl sm:text-3xl font-extrabold text-slate-300 tracking-wider uppercase">
+                                    Siap Memulai Pengundian
+                                </div>
+                                <div className="text-xs sm:text-sm font-bold tracking-widest uppercase text-slate-400">
+                                    Pemerintah Kota Pekalongan
+                                </div>
                             </div>
                         )}
                     </div>
                 </div>
-
             </main>
 
             {/* Fullscreen Celebration Modal */}
@@ -375,11 +411,6 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
 
                     {/* Top Section: Event Ribbon & Prize Announcement */}
                     <div className="relative z-10 text-center space-y-3 pt-2">
-                        <div className="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-white/90 border border-amber-200 shadow-xs text-xs md:text-sm font-extrabold uppercase tracking-wider text-slate-800">
-                            <Sparkle size={18} weight="fill" className="text-amber-500 animate-spin" />
-                            <span>GEBYAR PAJAK KENDARAAN BERMOTOR 2026 · KOTA PEKALONGAN</span>
-                        </div>
-
                         <div>
                             <div className="inline-block bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 text-white text-sm md:text-lg font-black uppercase tracking-widest px-8 py-2 rounded-full shadow-lg">
                                 ★ SELAMAT KEPADA PEMENANG SAH ★
@@ -393,26 +424,16 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                     {/* Center Section: Grand Plate & Winner Showcase */}
                     <div className="relative z-10 w-full max-w-4xl my-auto text-center space-y-6">
                         {/* Authentic Indonesian License Plate (TNKB) */}
-                        <div className="bg-slate-950 text-white rounded-[2rem] md:rounded-[2.5rem] py-8 md:py-12 px-8 md:px-16 border-4 md:border-[6px] border-amber-400 shadow-2xl ring-8 md:ring-[12px] ring-amber-400/25 relative overflow-hidden transition-all">
-                            {/* Decorative Corner Screws */}
-                            <div className="absolute top-4 left-4 size-3 md:size-4 rounded-full bg-slate-800 border-2 border-slate-600" />
-                            <div className="absolute top-4 right-4 size-3 md:size-4 rounded-full bg-slate-800 border-2 border-slate-600" />
-                            <div className="absolute bottom-4 left-4 size-3 md:size-4 rounded-full bg-slate-800 border-2 border-slate-600" />
-                            <div className="absolute bottom-4 right-4 size-3 md:size-4 rounded-full bg-slate-800 border-2 border-slate-600" />
-
-                            <div className="text-xs md:text-sm font-bold uppercase tracking-widest text-slate-400 mb-2 font-mono">
-                                NOMOR PLAT KENDARAAN PEMENANG
-                            </div>
-
+                        <div className="bg-slate-950 text-white rounded-2xl md:rounded-3xl py-6 sm:py-8 md:py-10 px-4 sm:px-8 md:px-12 border-3 md:border-4 border-amber-400 shadow-2xl ring-4 md:ring-8 ring-amber-400/25 relative overflow-hidden transition-all">
                             {/* 3-Slot Plate Layout for Winner */}
-                            <div className="flex items-center justify-center gap-4 md:gap-8 font-mono text-5xl md:text-7xl lg:text-8xl font-black tabular-nums tracking-wider text-amber-300 drop-shadow-lg w-full">
-                                <span className="w-16 md:w-24 text-center shrink-0">
+                            <div className="flex items-center justify-center gap-3 sm:gap-6 md:gap-10 font-mono text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tabular-nums text-amber-300 whitespace-nowrap select-none">
+                                <span className="w-[1.4ch] text-center shrink-0">
                                     {winPlate.prefix}
                                 </span>
-                                <span className="w-48 md:w-72 lg:w-80 text-center shrink-0 tabular-nums tracking-widest">
+                                <span className="w-[4.6ch] text-center shrink-0 tabular-nums tracking-widest">
                                     {winPlate.number}
                                 </span>
-                                <span className="w-28 md:w-48 lg:w-56 text-center shrink-0 tracking-wider">
+                                <span className="w-[3.4ch] text-center shrink-0 tracking-wider">
                                     {winPlate.suffix}
                                 </span>
                             </div>
@@ -423,10 +444,10 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                             <div className="text-xs md:text-sm font-extrabold uppercase tracking-widest text-slate-400">
                                 WAJIB PAJAK PEMENANG
                             </div>
-                            <div className="text-4xl md:text-6xl lg:text-7xl font-black text-slate-900 tracking-tight">
+                            <div className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight max-w-2xl mx-auto px-4 line-clamp-2">
                                 {confirmedWinner.nama_pemilik}
                             </div>
-                            <div className="text-lg md:text-2xl font-bold text-slate-600 max-w-2xl mx-auto uppercase">
+                            <div className="text-base md:text-xl font-medium text-slate-600 max-w-2xl mx-auto uppercase mt-1">
                                 {confirmedWinner.alamat}
                             </div>
                         </div>
