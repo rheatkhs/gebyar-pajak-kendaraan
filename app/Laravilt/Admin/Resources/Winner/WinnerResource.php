@@ -20,7 +20,7 @@ class WinnerResource extends Resource
 
     protected static ?string $table = 'winners';
 
-    protected static ?string $navigationIcon = 'Award';
+    protected static ?string $navigationIcon = 'Trophy';
 
     protected static ?string $navigationGroup = 'Sistem Undian';
 

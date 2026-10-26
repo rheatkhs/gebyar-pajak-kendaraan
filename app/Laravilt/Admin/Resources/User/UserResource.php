@@ -20,7 +20,7 @@ class UserResource extends Resource
 
     protected static ?string $table = 'users';
 
-    protected static ?string $navigationIcon = 'UserCog';
+    protected static ?string $navigationIcon = 'Users';
 
     protected static ?string $navigationLabel = 'Manajemen Pengguna';
 

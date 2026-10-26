@@ -1,4 +1,4 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../../wayfinder'
+import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../../../../wayfinder'
 /**
 * @see \Laravilt\Panel\Http\Controllers\SelectOptionsController::search
  * @see vendor/laravilt/panel/src/Http/Controllers/SelectOptionsController.php:179
@@ -42,6 +42,41 @@ search.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     method: 'head',
 })
 
+    /**
+* @see \Laravilt\Panel\Http\Controllers\SelectOptionsController::search
+ * @see vendor/laravilt/panel/src/Http/Controllers/SelectOptionsController.php:179
+ * @route '/admin/_select/search'
+ */
+    const searchForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: search.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \Laravilt\Panel\Http\Controllers\SelectOptionsController::search
+ * @see vendor/laravilt/panel/src/Http/Controllers/SelectOptionsController.php:179
+ * @route '/admin/_select/search'
+ */
+        searchForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: search.url(options),
+            method: 'get',
+        })
+            /**
+* @see \Laravilt\Panel\Http\Controllers\SelectOptionsController::search
+ * @see vendor/laravilt/panel/src/Http/Controllers/SelectOptionsController.php:179
+ * @route '/admin/_select/search'
+ */
+        searchForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: search.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    search.form = searchForm
 /**
 * @see \Laravilt\Panel\Http\Controllers\SelectOptionsController::getOptions
  * @see vendor/laravilt/panel/src/Http/Controllers/SelectOptionsController.php:279
@@ -84,6 +119,42 @@ getOptions.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: getOptions.url(options),
     method: 'head',
 })
+
+    /**
+* @see \Laravilt\Panel\Http\Controllers\SelectOptionsController::getOptions
+ * @see vendor/laravilt/panel/src/Http/Controllers/SelectOptionsController.php:279
+ * @route '/admin/_select/options'
+ */
+    const getOptionsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: getOptions.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \Laravilt\Panel\Http\Controllers\SelectOptionsController::getOptions
+ * @see vendor/laravilt/panel/src/Http/Controllers/SelectOptionsController.php:279
+ * @route '/admin/_select/options'
+ */
+        getOptionsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: getOptions.url(options),
+            method: 'get',
+        })
+            /**
+* @see \Laravilt\Panel\Http\Controllers\SelectOptionsController::getOptions
+ * @see vendor/laravilt/panel/src/Http/Controllers/SelectOptionsController.php:279
+ * @route '/admin/_select/options'
+ */
+        getOptionsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: getOptions.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    getOptions.form = getOptionsForm
 const SelectOptionsController = { search, getOptions }
 
 export default SelectOptionsController

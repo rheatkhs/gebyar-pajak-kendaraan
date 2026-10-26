@@ -1,4 +1,4 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../wayfinder'
+import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \Laravilt\Notifications\Http\Controllers\NotificationController::index
  * @see vendor/laravilt/notifications/src/Http/Controllers/NotificationController.php:16
@@ -42,6 +42,41 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     method: 'head',
 })
 
+    /**
+* @see \Laravilt\Notifications\Http\Controllers\NotificationController::index
+ * @see vendor/laravilt/notifications/src/Http/Controllers/NotificationController.php:16
+ * @route '/admin/notifications'
+ */
+    const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: index.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \Laravilt\Notifications\Http\Controllers\NotificationController::index
+ * @see vendor/laravilt/notifications/src/Http/Controllers/NotificationController.php:16
+ * @route '/admin/notifications'
+ */
+        indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: index.url(options),
+            method: 'get',
+        })
+            /**
+* @see \Laravilt\Notifications\Http\Controllers\NotificationController::index
+ * @see vendor/laravilt/notifications/src/Http/Controllers/NotificationController.php:16
+ * @route '/admin/notifications'
+ */
+        indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: index.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    index.form = indexForm
 /**
 * @see \Laravilt\Notifications\Http\Controllers\NotificationController::unread
  * @see vendor/laravilt/notifications/src/Http/Controllers/NotificationController.php:41
@@ -85,6 +120,41 @@ unread.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     method: 'head',
 })
 
+    /**
+* @see \Laravilt\Notifications\Http\Controllers\NotificationController::unread
+ * @see vendor/laravilt/notifications/src/Http/Controllers/NotificationController.php:41
+ * @route '/admin/notifications/unread'
+ */
+    const unreadForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: unread.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \Laravilt\Notifications\Http\Controllers\NotificationController::unread
+ * @see vendor/laravilt/notifications/src/Http/Controllers/NotificationController.php:41
+ * @route '/admin/notifications/unread'
+ */
+        unreadForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: unread.url(options),
+            method: 'get',
+        })
+            /**
+* @see \Laravilt\Notifications\Http\Controllers\NotificationController::unread
+ * @see vendor/laravilt/notifications/src/Http/Controllers/NotificationController.php:41
+ * @route '/admin/notifications/unread'
+ */
+        unreadForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: unread.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    unread.form = unreadForm
 /**
 * @see \Laravilt\Notifications\Http\Controllers\NotificationController::markAsRead
  * @see vendor/laravilt/notifications/src/Http/Controllers/NotificationController.php:64
@@ -138,6 +208,27 @@ markAsRead.post = (args: { id: string | number } | [id: string | number ] | stri
     method: 'post',
 })
 
+    /**
+* @see \Laravilt\Notifications\Http\Controllers\NotificationController::markAsRead
+ * @see vendor/laravilt/notifications/src/Http/Controllers/NotificationController.php:64
+ * @route '/admin/notifications/{id}/read'
+ */
+    const markAsReadForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: markAsRead.url(args, options),
+        method: 'post',
+    })
+
+            /**
+* @see \Laravilt\Notifications\Http\Controllers\NotificationController::markAsRead
+ * @see vendor/laravilt/notifications/src/Http/Controllers/NotificationController.php:64
+ * @route '/admin/notifications/{id}/read'
+ */
+        markAsReadForm.post = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: markAsRead.url(args, options),
+            method: 'post',
+        })
+    
+    markAsRead.form = markAsReadForm
 /**
 * @see \Laravilt\Notifications\Http\Controllers\NotificationController::markAllAsRead
  * @see vendor/laravilt/notifications/src/Http/Controllers/NotificationController.php:84
@@ -172,6 +263,27 @@ markAllAsRead.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => (
     method: 'post',
 })
 
+    /**
+* @see \Laravilt\Notifications\Http\Controllers\NotificationController::markAllAsRead
+ * @see vendor/laravilt/notifications/src/Http/Controllers/NotificationController.php:84
+ * @route '/admin/notifications/read-all'
+ */
+    const markAllAsReadForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: markAllAsRead.url(options),
+        method: 'post',
+    })
+
+            /**
+* @see \Laravilt\Notifications\Http\Controllers\NotificationController::markAllAsRead
+ * @see vendor/laravilt/notifications/src/Http/Controllers/NotificationController.php:84
+ * @route '/admin/notifications/read-all'
+ */
+        markAllAsReadForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: markAllAsRead.url(options),
+            method: 'post',
+        })
+    
+    markAllAsRead.form = markAllAsReadForm
 /**
 * @see \Laravilt\Notifications\Http\Controllers\NotificationController::destroy
  * @see vendor/laravilt/notifications/src/Http/Controllers/NotificationController.php:100
@@ -225,6 +337,37 @@ destroy.delete = (args: { id: string | number } | [id: string | number ] | strin
     method: 'delete',
 })
 
+    /**
+* @see \Laravilt\Notifications\Http\Controllers\NotificationController::destroy
+ * @see vendor/laravilt/notifications/src/Http/Controllers/NotificationController.php:100
+ * @route '/admin/notifications/{id}'
+ */
+    const destroyForm = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: destroy.url(args, {
+                    [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                        _method: 'DELETE',
+                        ...(options?.query ?? options?.mergeQuery ?? {}),
+                    }
+                }),
+        method: 'post',
+    })
+
+            /**
+* @see \Laravilt\Notifications\Http\Controllers\NotificationController::destroy
+ * @see vendor/laravilt/notifications/src/Http/Controllers/NotificationController.php:100
+ * @route '/admin/notifications/{id}'
+ */
+        destroyForm.delete = (args: { id: string | number } | [id: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: destroy.url(args, {
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'DELETE',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'post',
+        })
+    
+    destroy.form = destroyForm
 /**
 * @see \Laravilt\Notifications\Http\Controllers\NotificationController::destroyAll
  * @see vendor/laravilt/notifications/src/Http/Controllers/NotificationController.php:120
@@ -258,6 +401,38 @@ destroyAll.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> => 
     url: destroyAll.url(options),
     method: 'delete',
 })
+
+    /**
+* @see \Laravilt\Notifications\Http\Controllers\NotificationController::destroyAll
+ * @see vendor/laravilt/notifications/src/Http/Controllers/NotificationController.php:120
+ * @route '/admin/notifications'
+ */
+    const destroyAllForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: destroyAll.url({
+                    [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                        _method: 'DELETE',
+                        ...(options?.query ?? options?.mergeQuery ?? {}),
+                    }
+                }),
+        method: 'post',
+    })
+
+            /**
+* @see \Laravilt\Notifications\Http\Controllers\NotificationController::destroyAll
+ * @see vendor/laravilt/notifications/src/Http/Controllers/NotificationController.php:120
+ * @route '/admin/notifications'
+ */
+        destroyAllForm.delete = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: destroyAll.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'DELETE',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'post',
+        })
+    
+    destroyAll.form = destroyAllForm
 const notifications = {
     index: Object.assign(index, index),
 unread: Object.assign(unread, unread),

@@ -1,4 +1,4 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../wayfinder'
+import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\BeritaAcaraController::view
  * @see app/Http/Controllers/BeritaAcaraController.php:16
@@ -42,6 +42,41 @@ view.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     method: 'head',
 })
 
+    /**
+* @see \App\Http\Controllers\BeritaAcaraController::view
+ * @see app/Http/Controllers/BeritaAcaraController.php:16
+ * @route '/berita-acara'
+ */
+    const viewForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: view.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \App\Http\Controllers\BeritaAcaraController::view
+ * @see app/Http/Controllers/BeritaAcaraController.php:16
+ * @route '/berita-acara'
+ */
+        viewForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: view.url(options),
+            method: 'get',
+        })
+            /**
+* @see \App\Http\Controllers\BeritaAcaraController::view
+ * @see app/Http/Controllers/BeritaAcaraController.php:16
+ * @route '/berita-acara'
+ */
+        viewForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: view.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    view.form = viewForm
 /**
 * @see \App\Http\Controllers\BeritaAcaraController::downloadPdf
  * @see app/Http/Controllers/BeritaAcaraController.php:39
@@ -84,6 +119,42 @@ downloadPdf.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: downloadPdf.url(options),
     method: 'head',
 })
+
+    /**
+* @see \App\Http\Controllers\BeritaAcaraController::downloadPdf
+ * @see app/Http/Controllers/BeritaAcaraController.php:39
+ * @route '/berita-acara/pdf'
+ */
+    const downloadPdfForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: downloadPdf.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \App\Http\Controllers\BeritaAcaraController::downloadPdf
+ * @see app/Http/Controllers/BeritaAcaraController.php:39
+ * @route '/berita-acara/pdf'
+ */
+        downloadPdfForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: downloadPdf.url(options),
+            method: 'get',
+        })
+            /**
+* @see \App\Http\Controllers\BeritaAcaraController::downloadPdf
+ * @see app/Http/Controllers/BeritaAcaraController.php:39
+ * @route '/berita-acara/pdf'
+ */
+        downloadPdfForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: downloadPdf.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    downloadPdf.form = downloadPdfForm
 const BeritaAcaraController = { view, downloadPdf }
 
 export default BeritaAcaraController

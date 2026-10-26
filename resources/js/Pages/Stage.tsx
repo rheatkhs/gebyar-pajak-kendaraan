@@ -27,7 +27,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
     const [prizes, setPrizes] = useState<Prize[]>(initialPrizes);
     const [winners, setWinners] = useState<Winner[]>(initialWinners);
     const [activePrize, setActivePrize] = useState<Prize | null>(
-        initialPrizes.find(p => p.remaining_quantity > 0 && p.is_active) || initialPrizes[0] || null
+        initialPrizes.find((p: Prize) => p.remaining_quantity > 0 && p.is_active) || initialPrizes[0] || null
     );
 
     // Roll state

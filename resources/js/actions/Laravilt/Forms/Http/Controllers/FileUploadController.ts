@@ -1,4 +1,4 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../../wayfinder'
+import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../../../../wayfinder'
 /**
 * @see \Laravilt\Forms\Http\Controllers\FileUploadController::upload
  * @see vendor/laravilt/forms/src/Http/Controllers/FileUploadController.php:19
@@ -33,6 +33,27 @@ upload.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     method: 'post',
 })
 
+    /**
+* @see \Laravilt\Forms\Http\Controllers\FileUploadController::upload
+ * @see vendor/laravilt/forms/src/Http/Controllers/FileUploadController.php:19
+ * @route '/uploads'
+ */
+    const uploadForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: upload.url(options),
+        method: 'post',
+    })
+
+            /**
+* @see \Laravilt\Forms\Http\Controllers\FileUploadController::upload
+ * @see vendor/laravilt/forms/src/Http/Controllers/FileUploadController.php:19
+ * @route '/uploads'
+ */
+        uploadForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: upload.url(options),
+            method: 'post',
+        })
+    
+    upload.form = uploadForm
 /**
 * @see \Laravilt\Forms\Http\Controllers\FileUploadController::deleteMethod
  * @see vendor/laravilt/forms/src/Http/Controllers/FileUploadController.php:103
@@ -67,6 +88,37 @@ deleteMethod.delete = (options?: RouteQueryOptions): RouteDefinition<'delete'> =
     method: 'delete',
 })
 
+    /**
+* @see \Laravilt\Forms\Http\Controllers\FileUploadController::deleteMethod
+ * @see vendor/laravilt/forms/src/Http/Controllers/FileUploadController.php:103
+ * @route '/uploads'
+ */
+    const deleteMethodForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: deleteMethod.url({
+                    [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                        _method: 'DELETE',
+                        ...(options?.query ?? options?.mergeQuery ?? {}),
+                    }
+                }),
+        method: 'post',
+    })
+
+            /**
+* @see \Laravilt\Forms\Http\Controllers\FileUploadController::deleteMethod
+ * @see vendor/laravilt/forms/src/Http/Controllers/FileUploadController.php:103
+ * @route '/uploads'
+ */
+        deleteMethodForm.delete = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: deleteMethod.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'DELETE',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'post',
+        })
+    
+    deleteMethod.form = deleteMethodForm
 /**
 * @see \Laravilt\Forms\Http\Controllers\FileUploadController::temporaryUrl
  * @see vendor/laravilt/forms/src/Http/Controllers/FileUploadController.php:125
@@ -101,6 +153,27 @@ temporaryUrl.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     method: 'post',
 })
 
+    /**
+* @see \Laravilt\Forms\Http\Controllers\FileUploadController::temporaryUrl
+ * @see vendor/laravilt/forms/src/Http/Controllers/FileUploadController.php:125
+ * @route '/uploads/temporary-url'
+ */
+    const temporaryUrlForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: temporaryUrl.url(options),
+        method: 'post',
+    })
+
+            /**
+* @see \Laravilt\Forms\Http\Controllers\FileUploadController::temporaryUrl
+ * @see vendor/laravilt/forms/src/Http/Controllers/FileUploadController.php:125
+ * @route '/uploads/temporary-url'
+ */
+        temporaryUrlForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: temporaryUrl.url(options),
+            method: 'post',
+        })
+    
+    temporaryUrl.form = temporaryUrlForm
 /**
 * @see \Laravilt\Forms\Http\Controllers\FileUploadController::servePrivate
  * @see vendor/laravilt/forms/src/Http/Controllers/FileUploadController.php:152
@@ -143,6 +216,42 @@ servePrivate.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: servePrivate.url(options),
     method: 'head',
 })
+
+    /**
+* @see \Laravilt\Forms\Http\Controllers\FileUploadController::servePrivate
+ * @see vendor/laravilt/forms/src/Http/Controllers/FileUploadController.php:152
+ * @route '/uploads/private'
+ */
+    const servePrivateForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: servePrivate.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \Laravilt\Forms\Http\Controllers\FileUploadController::servePrivate
+ * @see vendor/laravilt/forms/src/Http/Controllers/FileUploadController.php:152
+ * @route '/uploads/private'
+ */
+        servePrivateForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: servePrivate.url(options),
+            method: 'get',
+        })
+            /**
+* @see \Laravilt\Forms\Http\Controllers\FileUploadController::servePrivate
+ * @see vendor/laravilt/forms/src/Http/Controllers/FileUploadController.php:152
+ * @route '/uploads/private'
+ */
+        servePrivateForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: servePrivate.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    servePrivate.form = servePrivateForm
 const FileUploadController = { upload, deleteMethod, temporaryUrl, servePrivate, delete: deleteMethod }
 
 export default FileUploadController

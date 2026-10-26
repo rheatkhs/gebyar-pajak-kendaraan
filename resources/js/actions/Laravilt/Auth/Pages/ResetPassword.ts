@@ -1,4 +1,4 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../wayfinder'
+import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \Laravilt\Auth\Pages\ResetPassword::create
  * @see vendor/laravilt/auth/src/Pages/ResetPassword.php:403
@@ -61,6 +61,41 @@ create.head = (args: { token: string | number } | [token: string | number ] | st
     method: 'head',
 })
 
+    /**
+* @see \Laravilt\Auth\Pages\ResetPassword::create
+ * @see vendor/laravilt/auth/src/Pages/ResetPassword.php:403
+ * @route '/admin/reset-password/{token}'
+ */
+    const createForm = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: create.url(args, options),
+        method: 'get',
+    })
+
+            /**
+* @see \Laravilt\Auth\Pages\ResetPassword::create
+ * @see vendor/laravilt/auth/src/Pages/ResetPassword.php:403
+ * @route '/admin/reset-password/{token}'
+ */
+        createForm.get = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: create.url(args, options),
+            method: 'get',
+        })
+            /**
+* @see \Laravilt\Auth\Pages\ResetPassword::create
+ * @see vendor/laravilt/auth/src/Pages/ResetPassword.php:403
+ * @route '/admin/reset-password/{token}'
+ */
+        createForm.head = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: create.url(args, {
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    create.form = createForm
 /**
 * @see \Laravilt\Auth\Pages\ResetPassword::store
  * @see vendor/laravilt/auth/src/Pages/ResetPassword.php:45
@@ -94,6 +129,28 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: store.url(options),
     method: 'post',
 })
+
+    /**
+* @see \Laravilt\Auth\Pages\ResetPassword::store
+ * @see vendor/laravilt/auth/src/Pages/ResetPassword.php:45
+ * @route '/admin/reset-password'
+ */
+    const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: store.url(options),
+        method: 'post',
+    })
+
+            /**
+* @see \Laravilt\Auth\Pages\ResetPassword::store
+ * @see vendor/laravilt/auth/src/Pages/ResetPassword.php:45
+ * @route '/admin/reset-password'
+ */
+        storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: store.url(options),
+            method: 'post',
+        })
+    
+    store.form = storeForm
 const ResetPassword = { create, store }
 
 export default ResetPassword

@@ -216,7 +216,7 @@ export function NavMain({ items }: { items: NavItem[] }) {
                                 <DropdownMenu>
                                     <DropdownMenuTrigger asChild>
                                         <SidebarMenuButton tooltip={item.title}>
-                                            {item.icon && <item.icon />}
+                                            {item.icon && <item.icon size={18} className="size-4.5 shrink-0" />}
                                             <span>{item.title}</span>
                                             <ChevronRight className="ms-auto transition-transform duration-200 rtl:-rotate-180" />
                                         </SidebarMenuButton>
@@ -250,11 +250,15 @@ export function NavMain({ items }: { items: NavItem[] }) {
                                                                 : '',
                                                         )}
                                                     >
-                                                        <span className="flex items-center gap-2">
-                                                            {subItem.icon && (
-                                                                <subItem.icon className="size-4" />
+                                                        <span className="flex items-center gap-2.5">
+                                                            {subItem.icon ? (
+                                                                <subItem.icon size={18} className="size-4.5 shrink-0" />
+                                                            ) : (
+                                                                <span className="flex size-4.5 shrink-0 items-center justify-center">
+                                                                    <span className="size-1.5 rounded-full bg-muted-foreground/40" />
+                                                                </span>
                                                             )}
-                                                            <span>
+                                                            <span className="truncate">
                                                                 {subItem.title}
                                                             </span>
                                                         </span>
@@ -298,7 +302,7 @@ export function NavMain({ items }: { items: NavItem[] }) {
                                 <SidebarMenuItem>
                                     <CollapsibleTrigger asChild>
                                         <SidebarMenuButton tooltip={item.title}>
-                                            {item.icon && <item.icon />}
+                                            {item.icon && <item.icon size={18} className="size-4.5 shrink-0" />}
                                             <span>{item.title}</span>
                                             <ChevronRight className="ms-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90 rtl:-rotate-180 rtl:group-data-[state=open]/collapsible:-rotate-90" />
                                         </SidebarMenuButton>
@@ -326,11 +330,15 @@ export function NavMain({ items }: { items: NavItem[] }) {
                                                                 href={subItem.url ?? subItem.href}
                                                                 className="flex w-full items-center justify-between"
                                                             >
-                                                                <span className="flex items-center gap-2">
-                                                                    {subItem.icon && (
-                                                                        <subItem.icon className="size-3.5" />
+                                                                <span className="flex items-center gap-2.5">
+                                                                    {subItem.icon ? (
+                                                                        <subItem.icon size={18} className="size-4.5 shrink-0" />
+                                                                    ) : (
+                                                                        <span className="flex size-4.5 shrink-0 items-center justify-center">
+                                                                            <span className="size-1.5 rounded-full bg-muted-foreground/40" />
+                                                                        </span>
                                                                     )}
-                                                                    <span>
+                                                                    <span className="truncate">
                                                                         {subItem.title}
                                                                     </span>
                                                                 </span>
@@ -370,7 +378,7 @@ export function NavMain({ items }: { items: NavItem[] }) {
                                 tooltip={item.title}
                             >
                                 <Link href={item.url || item.href}>
-                                    {item.icon && <item.icon />}
+                                    {item.icon && <item.icon size={18} className="size-4.5 shrink-0" />}
                                     <span>{item.title}</span>
                                 </Link>
                             </SidebarMenuButton>

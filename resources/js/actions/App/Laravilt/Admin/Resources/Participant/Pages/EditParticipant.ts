@@ -1,4 +1,4 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../../../../wayfinder'
+import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../../../../wayfinder'
 /**
 * @see \App\Laravilt\Admin\Resources\Participant\Pages\EditParticipant::create
  * @see app/Laravilt/Admin/Resources/Participant/Pages/EditParticipant.php:86
@@ -60,6 +60,42 @@ create.head = (args: { record: string | number } | [record: string | number ] | 
     url: create.url(args, options),
     method: 'head',
 })
+
+    /**
+* @see \App\Laravilt\Admin\Resources\Participant\Pages\EditParticipant::create
+ * @see app/Laravilt/Admin/Resources/Participant/Pages/EditParticipant.php:86
+ * @route '/admin/participant/{record}/edit'
+ */
+    const createForm = (args: { record: string | number } | [record: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: create.url(args, options),
+        method: 'get',
+    })
+
+            /**
+* @see \App\Laravilt\Admin\Resources\Participant\Pages\EditParticipant::create
+ * @see app/Laravilt/Admin/Resources/Participant/Pages/EditParticipant.php:86
+ * @route '/admin/participant/{record}/edit'
+ */
+        createForm.get = (args: { record: string | number } | [record: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: create.url(args, options),
+            method: 'get',
+        })
+            /**
+* @see \App\Laravilt\Admin\Resources\Participant\Pages\EditParticipant::create
+ * @see app/Laravilt/Admin/Resources/Participant/Pages/EditParticipant.php:86
+ * @route '/admin/participant/{record}/edit'
+ */
+        createForm.head = (args: { record: string | number } | [record: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: create.url(args, {
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    create.form = createForm
 const EditParticipant = { create }
 
 export default EditParticipant

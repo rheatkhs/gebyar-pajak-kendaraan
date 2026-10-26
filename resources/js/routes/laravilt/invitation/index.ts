@@ -1,4 +1,4 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../wayfinder'
+import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \Laravilt\Panel\Http\Controllers\InvitationController::accept
  * @see vendor/laravilt/panel/src/Http/Controllers/InvitationController.php:15
@@ -62,6 +62,41 @@ accept.head = (args: { team: string | number, user: string | number, panel: stri
     method: 'head',
 })
 
+    /**
+* @see \Laravilt\Panel\Http\Controllers\InvitationController::accept
+ * @see vendor/laravilt/panel/src/Http/Controllers/InvitationController.php:15
+ * @route '/invitation/{team}/{user}/{panel}/accept'
+ */
+    const acceptForm = (args: { team: string | number, user: string | number, panel: string | number } | [team: string | number, user: string | number, panel: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: accept.url(args, options),
+        method: 'get',
+    })
+
+            /**
+* @see \Laravilt\Panel\Http\Controllers\InvitationController::accept
+ * @see vendor/laravilt/panel/src/Http/Controllers/InvitationController.php:15
+ * @route '/invitation/{team}/{user}/{panel}/accept'
+ */
+        acceptForm.get = (args: { team: string | number, user: string | number, panel: string | number } | [team: string | number, user: string | number, panel: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: accept.url(args, options),
+            method: 'get',
+        })
+            /**
+* @see \Laravilt\Panel\Http\Controllers\InvitationController::accept
+ * @see vendor/laravilt/panel/src/Http/Controllers/InvitationController.php:15
+ * @route '/invitation/{team}/{user}/{panel}/accept'
+ */
+        acceptForm.head = (args: { team: string | number, user: string | number, panel: string | number } | [team: string | number, user: string | number, panel: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: accept.url(args, {
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    accept.form = acceptForm
 /**
 * @see \Laravilt\Panel\Http\Controllers\InvitationController::decline
  * @see vendor/laravilt/panel/src/Http/Controllers/InvitationController.php:77
@@ -124,6 +159,42 @@ decline.head = (args: { team: string | number, user: string | number, panel: str
     url: decline.url(args, options),
     method: 'head',
 })
+
+    /**
+* @see \Laravilt\Panel\Http\Controllers\InvitationController::decline
+ * @see vendor/laravilt/panel/src/Http/Controllers/InvitationController.php:77
+ * @route '/invitation/{team}/{user}/{panel}/decline'
+ */
+    const declineForm = (args: { team: string | number, user: string | number, panel: string | number } | [team: string | number, user: string | number, panel: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: decline.url(args, options),
+        method: 'get',
+    })
+
+            /**
+* @see \Laravilt\Panel\Http\Controllers\InvitationController::decline
+ * @see vendor/laravilt/panel/src/Http/Controllers/InvitationController.php:77
+ * @route '/invitation/{team}/{user}/{panel}/decline'
+ */
+        declineForm.get = (args: { team: string | number, user: string | number, panel: string | number } | [team: string | number, user: string | number, panel: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: decline.url(args, options),
+            method: 'get',
+        })
+            /**
+* @see \Laravilt\Panel\Http\Controllers\InvitationController::decline
+ * @see vendor/laravilt/panel/src/Http/Controllers/InvitationController.php:77
+ * @route '/invitation/{team}/{user}/{panel}/decline'
+ */
+        declineForm.head = (args: { team: string | number, user: string | number, panel: string | number } | [team: string | number, user: string | number, panel: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: decline.url(args, {
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    decline.form = declineForm
 const invitation = {
     accept: Object.assign(accept, accept),
 decline: Object.assign(decline, decline),

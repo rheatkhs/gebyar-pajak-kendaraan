@@ -33,6 +33,9 @@ function laraviltResolver() {
         name: 'laravilt-resolver',
         enforce: 'pre' as const,
         resolveId(id: string) {
+            if (id === '@laravilt/panel/components/PanelSidebar') {
+                return resolve(__dirname, 'resources/js/components/app-sidebar.tsx').replace(/\\/g, '/');
+            }
             const match = id.match(/^@laravilt\/([^/]+)(?:\/(.*))?$/);
             if (!match) return null;
             const [, pkg, subpath] = match;
@@ -76,6 +79,7 @@ export default defineConfig({
     resolve: {
         alias: {
             '@': resolve(__dirname, 'resources/js'),
+            '@laravilt/panel/components/PanelSidebar': resolve(__dirname, 'resources/js/components/app-sidebar'),
             ...Object.fromEntries(
                 laraviltPackages.map((name) => [
                     `@laravilt/${name}`,

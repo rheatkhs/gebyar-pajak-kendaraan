@@ -47,10 +47,10 @@ export default function Operator({
     recentLogs: initialLogs = [] 
 }: OperatorPageProps) {
     const [prizes, setPrizes] = useState<Prize[]>(initialPrizes);
-    const [stats, setStats] = useState(initialStats);
+    const [stats, setStats] = useState<OperatorPageProps['stats']>(initialStats);
     const [recentWinners, setRecentWinners] = useState<Winner[]>(initialWinners);
     const [selectedPrize, setSelectedPrize] = useState<Prize | null>(
-        initialPrizes.find(p => p.remaining_quantity > 0 && p.is_active) || initialPrizes[0] || null
+        initialPrizes.find((p: Prize) => p.remaining_quantity > 0 && p.is_active) || initialPrizes[0] || null
     );
 
     // Roll state
@@ -81,7 +81,7 @@ export default function Operator({
 
     // Keep sync with stage
     useEffect(() => {
-        let pongTimeout: number | null = null;
+        let pongTimeout: number | undefined;
 
         const unsubscribe = sync.subscribe((msg: BroadcastMessage) => {
             if (msg.type === 'STAGE_PONG') {

@@ -1,4 +1,4 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../../wayfinder'
+import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../../wayfinder'
 /**
 * @see \Laravilt\Tables\Http\Controllers\UpdateColumnStateController::__invoke
  * @see vendor/laravilt/tables/src/Http/Controllers/UpdateColumnStateController.php:23
@@ -49,4 +49,36 @@ UpdateColumnStateController.patch = (args: { resource: string | number, record: 
     url: UpdateColumnStateController.url(args, options),
     method: 'patch',
 })
+
+    /**
+* @see \Laravilt\Tables\Http\Controllers\UpdateColumnStateController::__invoke
+ * @see vendor/laravilt/tables/src/Http/Controllers/UpdateColumnStateController.php:23
+ * @route '/admin/_tables/{resource}/{record}/column'
+ */
+    const UpdateColumnStateControllerForm = (args: { resource: string | number, record: string | number } | [resource: string | number, record: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: UpdateColumnStateController.url(args, {
+                    [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                        _method: 'PATCH',
+                        ...(options?.query ?? options?.mergeQuery ?? {}),
+                    }
+                }),
+        method: 'post',
+    })
+
+            /**
+* @see \Laravilt\Tables\Http\Controllers\UpdateColumnStateController::__invoke
+ * @see vendor/laravilt/tables/src/Http/Controllers/UpdateColumnStateController.php:23
+ * @route '/admin/_tables/{resource}/{record}/column'
+ */
+        UpdateColumnStateControllerForm.patch = (args: { resource: string | number, record: string | number } | [resource: string | number, record: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: UpdateColumnStateController.url(args, {
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'PATCH',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'post',
+        })
+    
+    UpdateColumnStateController.form = UpdateColumnStateControllerForm
 export default UpdateColumnStateController

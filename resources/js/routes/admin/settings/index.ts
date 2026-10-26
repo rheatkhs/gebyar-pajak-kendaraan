@@ -1,4 +1,4 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../wayfinder'
+import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../../wayfinder'
 /**
 * @see \Laravilt\Auth\Pages\Profile::profile
  * @see vendor/laravilt/auth/src/Pages/Profile.php:403
@@ -42,6 +42,41 @@ profile.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     method: 'head',
 })
 
+    /**
+* @see \Laravilt\Auth\Pages\Profile::profile
+ * @see vendor/laravilt/auth/src/Pages/Profile.php:403
+ * @route '/admin/settings/profile'
+ */
+    const profileForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: profile.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \Laravilt\Auth\Pages\Profile::profile
+ * @see vendor/laravilt/auth/src/Pages/Profile.php:403
+ * @route '/admin/settings/profile'
+ */
+        profileForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: profile.url(options),
+            method: 'get',
+        })
+            /**
+* @see \Laravilt\Auth\Pages\Profile::profile
+ * @see vendor/laravilt/auth/src/Pages/Profile.php:403
+ * @route '/admin/settings/profile'
+ */
+        profileForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: profile.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    profile.form = profileForm
 /**
 * @see \Laravilt\Auth\Pages\Profile\ChangePassword::changePassword
  * @see vendor/laravilt/auth/src/Pages/Profile/ChangePassword.php:403
@@ -85,6 +120,41 @@ changePassword.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => 
     method: 'head',
 })
 
+    /**
+* @see \Laravilt\Auth\Pages\Profile\ChangePassword::changePassword
+ * @see vendor/laravilt/auth/src/Pages/Profile/ChangePassword.php:403
+ * @route '/admin/settings/change-password'
+ */
+    const changePasswordForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: changePassword.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \Laravilt\Auth\Pages\Profile\ChangePassword::changePassword
+ * @see vendor/laravilt/auth/src/Pages/Profile/ChangePassword.php:403
+ * @route '/admin/settings/change-password'
+ */
+        changePasswordForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: changePassword.url(options),
+            method: 'get',
+        })
+            /**
+* @see \Laravilt\Auth\Pages\Profile\ChangePassword::changePassword
+ * @see vendor/laravilt/auth/src/Pages/Profile/ChangePassword.php:403
+ * @route '/admin/settings/change-password'
+ */
+        changePasswordForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: changePassword.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    changePassword.form = changePasswordForm
 /**
  * @see vendor/laravilt/panel/src/PanelServiceProvider.php:1421
  * @route '/admin/settings'
@@ -115,6 +185,26 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: store.url(options),
     method: 'post',
 })
+
+    /**
+ * @see vendor/laravilt/panel/src/PanelServiceProvider.php:1421
+ * @route '/admin/settings'
+ */
+    const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: store.url(options),
+        method: 'post',
+    })
+
+            /**
+ * @see vendor/laravilt/panel/src/PanelServiceProvider.php:1421
+ * @route '/admin/settings'
+ */
+        storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: store.url(options),
+            method: 'post',
+        })
+    
+    store.form = storeForm
 const settings = {
     store: Object.assign(store, store),
 }

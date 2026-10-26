@@ -1,7 +1,23 @@
 import { Link, usePage } from '@inertiajs/react';
-import { resolveIcon } from '@/lib/icons';
-import type { LucideIcon } from 'lucide-react';
-import { BookOpen, FolderGit2, House, LayoutGrid } from 'lucide-react';
+import {
+    House,
+    Sparkle,
+    Faders,
+    Television,
+    Certificate,
+    Medal,
+    Gift,
+    Trophy,
+    Car,
+    IdentificationCard,
+    ShieldCheck,
+    ClipboardText,
+    Gear,
+    Users,
+    SquaresFour,
+    BookOpen,
+    GitBranch,
+} from '@phosphor-icons/react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -29,7 +45,7 @@ const defaultMainNavItems: NavItem[] = [
     {
         title: 'Dashboard',
         href: DEFAULT_DASHBOARD_URL,
-        icon: LayoutGrid,
+        icon: House as any,
     },
 ];
 
@@ -37,7 +53,7 @@ const footerNavItems: NavItem[] = [
     {
         title: 'Repository',
         href: 'https://github.com/laravel/react-starter-kit',
-        icon: FolderGit2,
+        icon: GitBranch as any,
     },
     {
         title: 'Documentation',
@@ -47,38 +63,13 @@ const footerNavItems: NavItem[] = [
 ];
 
 // Legacy heroicon names → lucide names
-const heroiconMap: Record<string, string> = {
-    'heroicon-o-home': 'House',
-    'heroicon-o-user': 'User',
-    'heroicon-o-users': 'Users',
-    'heroicon-o-cog': 'Settings',
-    'heroicon-o-chart-bar': 'ChartBar',
-    'heroicon-o-document-text': 'FileText',
-    'heroicon-o-folder': 'Folder',
-    'heroicon-o-shopping-cart': 'ShoppingCart',
-};
-
-const groupIconMap: Record<string, string> = {
-    'Undian Pajak': 'Sparkles',
-    'Pelaksanaan Undian': 'Sparkles',
-    'Sistem Undian': 'Trophy',
-    'Data Wajib Pajak': 'Users',
-    'Audit Trail': 'ShieldCheck',
-    'Pengaturan': 'Settings',
-};
-
-const itemIconMap: Record<string, string> = {
-    'Ruang Operator': 'PlayCircle',
-    'Layar Panggung': 'Tv',
-    'Layar Panggung (LED)': 'Tv',
-    'Berita Acara': 'FileText',
-    'Berita Acara Undian': 'FileText',
-    'Audit & Riwayat Undian': 'ShieldCheck',
-    'Wajib Pajak (Peserta)': 'Car',
-    'Alokasi Hadiah': 'Trophy',
-    'Pemenang Sah': 'Award',
-    'User': 'UserCog',
-    'Manajemen Pengguna': 'UserCog',
+const phosphorGroupIcons: Record<string, any> = {
+    'Undian Pajak': Sparkle,
+    'Pelaksanaan Undian': Sparkle,
+    'Sistem Undian': Medal,
+    'Data Wajib Pajak': Car,
+    'Audit Trail': ShieldCheck,
+    'Pengaturan': Gear,
 };
 
 const groupOrder: Record<string, number> = {
@@ -90,73 +81,59 @@ const groupOrder: Record<string, number> = {
     'Pengaturan': 5,
 };
 
-// Get Lucide icon component from icon name
-const getIconComponent = (iconName: string | null | undefined): LucideIcon => {
-    if (!iconName) {
-        return House;
-    }
-
-    if (iconName.startsWith('heroicon-o-')) {
-        return resolveIcon(heroiconMap[iconName] || 'LayoutGrid') ?? House;
-    }
-
-    return resolveIcon(iconName) ?? House;
+const phosphorItemIcons: Record<string, any> = {
+    Dashboard: House,
+    'Ruang Operator': Faders,
+    'Layar Panggung': Television,
+    'Layar Panggung (LED)': Television,
+    'Berita Acara': Certificate,
+    'Berita Acara Undian': Certificate,
+    'Alokasi Hadiah': Gift,
+    'Pemenang Sah': Trophy,
+    'Wajib Pajak': IdentificationCard,
+    'Wajib Pajak (Peserta)': IdentificationCard,
+    'Audit & Riwayat Undian': ClipboardText,
+    User: Users,
+    'Manajemen Pengguna': Users,
 };
 
-const resolveItemIconName = (iconName: string | null | undefined, title: string): string => {
-    if (iconName && iconName !== 'LayoutGrid' && iconName !== 'File') {
-        return iconName;
+const itemUrlMap: Record<string, string> = {
+    'Ruang Operator': '/operator',
+    'Layar Panggung': '/stage',
+    'Layar Panggung (LED)': '/stage',
+    'Berita Acara': '/berita-acara',
+    'Berita Acara Undian': '/berita-acara',
+};
+
+const getPhosphorIcon = (title?: string, isGroup = false): any => {
+    if (isGroup && title && phosphorGroupIcons[title]) {
+        return phosphorGroupIcons[title];
     }
-    if (title.includes('Audit') || title.includes('Riwayat') || title.includes('Log')) {
-        return 'ShieldCheck';
+    if (!isGroup && title && phosphorItemIcons[title]) {
+        return phosphorItemIcons[title];
     }
-    if (title.includes('Operator')) {
-        return 'PlayCircle';
-    }
-    if (title.includes('Panggung') || title.includes('Stage')) {
-        return 'Tv';
-    }
-    if (title.includes('Berita') || title.includes('Acara')) {
-        return 'FileText';
-    }
-    if (title.includes('Hadiah') || title.includes('Prize')) {
-        return 'Trophy';
-    }
-    if (title.includes('Pemenang') || title.includes('Winner')) {
-        return 'Award';
-    }
-    if (title.includes('Wajib') || title.includes('Pajak') || title.includes('Peserta') || title.includes('Participant')) {
-        return 'Users';
-    }
-    if (title.includes('User') || title.includes('Pengguna')) {
-        return 'UserCog';
-    }
-    return itemIconMap[title] || iconName || 'LayoutGrid';
+    return SquaresFour;
 };
 
 const toNavItem = (item: any): NavItem => {
     const isGroup = item.type === 'group' || (item.items && Array.isArray(item.items));
-    let iconName = item.icon;
-    if (!iconName || iconName === 'LayoutGrid') {
-        iconName = isGroup ? (groupIconMap[item.title] || 'LayoutGrid') : resolveItemIconName(item.icon, item.title);
-    }
     return {
         type: item.type,
         title: item.title,
         href: item.url,
         url: item.url,
-        icon: getIconComponent(iconName),
+        icon: getPhosphorIcon(item.title, isGroup),
         badge: item.badge || item.navigationBadge,
         badgeCount: item.badgeCount || item.navigationBadgeCount,
         badgeColor: item.badgeColor || item.navigationBadgeColor,
         items: item.items?.map((sub: any) => {
-            const subIcon = resolveItemIconName(sub.icon, sub.title);
+            const targetUrl = itemUrlMap[sub.title] || sub.url;
             return {
                 type: sub.type,
                 title: sub.title,
-                href: sub.url,
-                url: sub.url,
-                icon: getIconComponent(subIcon),
+                href: targetUrl,
+                url: targetUrl,
+                icon: getPhosphorIcon(sub.title, false),
                 badge: sub.badge,
                 badgeCount: sub.badgeCount,
                 badgeColor: sub.badgeColor,
@@ -165,18 +142,24 @@ const toNavItem = (item: any): NavItem => {
     };
 };
 
-export function AppSidebar() {
-    // Get panel data from Inertia shared props
-    const panel = usePage().props.panel as any;
+interface AppSidebarProps {
+    navigation?: any[];
+    panel?: any;
+    user?: any;
+    children?: React.ReactNode;
+}
 
-    const rawNav: any[] = panel?.navigation && Array.isArray(panel.navigation) ? panel.navigation : [];
+export default function AppSidebar({ navigation, panel: panelProp, user }: AppSidebarProps = {}) {
+    const page = usePage();
+    const panel = panelProp || (page.props.panel as any) || {};
+
+    const rawNav: any[] = navigation || (panel?.navigation && Array.isArray(panel.navigation) ? panel.navigation : []);
     const mainNavItems: NavItem[] = (rawNav.length > 0 ? rawNav.map(toNavItem) : defaultMainNavItems).sort((a, b) => {
         const orderA = a.type === 'group' ? (groupOrder[a.title] ?? 99) : 0;
         const orderB = b.type === 'group' ? (groupOrder[b.title] ?? 99) : 0;
         return orderA - orderB;
     });
 
-    // Dashboard URL - use panel path if available
     const dashboardHref = panel?.path
         ? `/${panel.path}`
         : DEFAULT_DASHBOARD_URL;
@@ -200,9 +183,10 @@ export function AppSidebar() {
             </SidebarContent>
 
             <SidebarFooter>
-                <NavFooter items={footerNavItems} className="mt-auto" />
-                <NavUser />
+                <NavUser user={user} />
             </SidebarFooter>
         </Sidebar>
     );
 }
+
+export { AppSidebar };

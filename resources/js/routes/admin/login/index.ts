@@ -1,4 +1,4 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../wayfinder'
+import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../../wayfinder'
 /**
 * @see \Laravilt\Auth\Pages\Login::store
  * @see vendor/laravilt/auth/src/Pages/Login.php:202
@@ -32,6 +32,28 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: store.url(options),
     method: 'post',
 })
+
+    /**
+* @see \Laravilt\Auth\Pages\Login::store
+ * @see vendor/laravilt/auth/src/Pages/Login.php:202
+ * @route '/admin/login'
+ */
+    const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: store.url(options),
+        method: 'post',
+    })
+
+            /**
+* @see \Laravilt\Auth\Pages\Login::store
+ * @see vendor/laravilt/auth/src/Pages/Login.php:202
+ * @route '/admin/login'
+ */
+        storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: store.url(options),
+            method: 'post',
+        })
+    
+    store.form = storeForm
 const login = {
     store: Object.assign(store, store),
 }

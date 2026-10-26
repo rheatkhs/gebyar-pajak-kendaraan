@@ -1,4 +1,4 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../../wayfinder'
+import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../../../../wayfinder'
 /**
  * @see vendor/laravilt/panel/src/PanelServiceProvider.php:1421
  * @route '/admin/participant'
@@ -29,6 +29,26 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: store.url(options),
     method: 'post',
 })
+
+    /**
+ * @see vendor/laravilt/panel/src/PanelServiceProvider.php:1421
+ * @route '/admin/participant'
+ */
+    const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: store.url(options),
+        method: 'post',
+    })
+
+            /**
+ * @see vendor/laravilt/panel/src/PanelServiceProvider.php:1421
+ * @route '/admin/participant'
+ */
+        storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: store.url(options),
+            method: 'post',
+        })
+    
+    store.form = storeForm
 const list = {
     store: Object.assign(store, store),
 }

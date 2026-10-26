@@ -1,4 +1,4 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../wayfinder'
+import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \Laravilt\Auth\Http\Controllers\MagicLinkController::send
  * @see vendor/laravilt/auth/src/Http/Controllers/MagicLinkController.php:22
@@ -33,6 +33,27 @@ send.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     method: 'post',
 })
 
+    /**
+* @see \Laravilt\Auth\Http\Controllers\MagicLinkController::send
+ * @see vendor/laravilt/auth/src/Http/Controllers/MagicLinkController.php:22
+ * @route '/admin/magic-link/send'
+ */
+    const sendForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: send.url(options),
+        method: 'post',
+    })
+
+            /**
+* @see \Laravilt\Auth\Http\Controllers\MagicLinkController::send
+ * @see vendor/laravilt/auth/src/Http/Controllers/MagicLinkController.php:22
+ * @route '/admin/magic-link/send'
+ */
+        sendForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: send.url(options),
+            method: 'post',
+        })
+    
+    send.form = sendForm
 /**
 * @see \Laravilt\Auth\Http\Controllers\MagicLinkController::verify
  * @see vendor/laravilt/auth/src/Http/Controllers/MagicLinkController.php:82
@@ -94,6 +115,42 @@ verify.head = (args: { token: string | number } | [token: string | number ] | st
     url: verify.url(args, options),
     method: 'head',
 })
+
+    /**
+* @see \Laravilt\Auth\Http\Controllers\MagicLinkController::verify
+ * @see vendor/laravilt/auth/src/Http/Controllers/MagicLinkController.php:82
+ * @route '/admin/magic-link/verify/{token}'
+ */
+    const verifyForm = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: verify.url(args, options),
+        method: 'get',
+    })
+
+            /**
+* @see \Laravilt\Auth\Http\Controllers\MagicLinkController::verify
+ * @see vendor/laravilt/auth/src/Http/Controllers/MagicLinkController.php:82
+ * @route '/admin/magic-link/verify/{token}'
+ */
+        verifyForm.get = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: verify.url(args, options),
+            method: 'get',
+        })
+            /**
+* @see \Laravilt\Auth\Http\Controllers\MagicLinkController::verify
+ * @see vendor/laravilt/auth/src/Http/Controllers/MagicLinkController.php:82
+ * @route '/admin/magic-link/verify/{token}'
+ */
+        verifyForm.head = (args: { token: string | number } | [token: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: verify.url(args, {
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    verify.form = verifyForm
 const magicLink = {
     send: Object.assign(send, send),
 verify: Object.assign(verify, verify),

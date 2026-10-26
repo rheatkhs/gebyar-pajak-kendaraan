@@ -1,4 +1,4 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../../wayfinder'
+import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../../../../wayfinder'
 /**
 * @see \Laravilt\Auth\Pages\Auth\TwoFactorChallenge::create
  * @see vendor/laravilt/auth/src/Pages/Auth/TwoFactorChallenge.php:48
@@ -42,6 +42,41 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     method: 'head',
 })
 
+    /**
+* @see \Laravilt\Auth\Pages\Auth\TwoFactorChallenge::create
+ * @see vendor/laravilt/auth/src/Pages/Auth/TwoFactorChallenge.php:48
+ * @route '/admin/two-factor/challenge'
+ */
+    const createForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: create.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \Laravilt\Auth\Pages\Auth\TwoFactorChallenge::create
+ * @see vendor/laravilt/auth/src/Pages/Auth/TwoFactorChallenge.php:48
+ * @route '/admin/two-factor/challenge'
+ */
+        createForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: create.url(options),
+            method: 'get',
+        })
+            /**
+* @see \Laravilt\Auth\Pages\Auth\TwoFactorChallenge::create
+ * @see vendor/laravilt/auth/src/Pages/Auth/TwoFactorChallenge.php:48
+ * @route '/admin/two-factor/challenge'
+ */
+        createForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: create.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    create.form = createForm
 /**
 * @see \Laravilt\Auth\Pages\Auth\TwoFactorChallenge::store
  * @see vendor/laravilt/auth/src/Pages/Auth/TwoFactorChallenge.php:92
@@ -76,6 +111,27 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     method: 'post',
 })
 
+    /**
+* @see \Laravilt\Auth\Pages\Auth\TwoFactorChallenge::store
+ * @see vendor/laravilt/auth/src/Pages/Auth/TwoFactorChallenge.php:92
+ * @route '/admin/two-factor/challenge'
+ */
+    const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: store.url(options),
+        method: 'post',
+    })
+
+            /**
+* @see \Laravilt\Auth\Pages\Auth\TwoFactorChallenge::store
+ * @see vendor/laravilt/auth/src/Pages/Auth/TwoFactorChallenge.php:92
+ * @route '/admin/two-factor/challenge'
+ */
+        storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: store.url(options),
+            method: 'post',
+        })
+    
+    store.form = storeForm
 /**
 * @see \Laravilt\Auth\Pages\Auth\TwoFactorChallenge::resend
  * @see vendor/laravilt/auth/src/Pages/Auth/TwoFactorChallenge.php:259
@@ -109,6 +165,28 @@ resend.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: resend.url(options),
     method: 'post',
 })
+
+    /**
+* @see \Laravilt\Auth\Pages\Auth\TwoFactorChallenge::resend
+ * @see vendor/laravilt/auth/src/Pages/Auth/TwoFactorChallenge.php:259
+ * @route '/admin/two-factor/resend'
+ */
+    const resendForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: resend.url(options),
+        method: 'post',
+    })
+
+            /**
+* @see \Laravilt\Auth\Pages\Auth\TwoFactorChallenge::resend
+ * @see vendor/laravilt/auth/src/Pages/Auth/TwoFactorChallenge.php:259
+ * @route '/admin/two-factor/resend'
+ */
+        resendForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: resend.url(options),
+            method: 'post',
+        })
+    
+    resend.form = resendForm
 const TwoFactorChallenge = { create, store, resend }
 
 export default TwoFactorChallenge

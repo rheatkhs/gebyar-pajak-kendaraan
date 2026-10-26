@@ -20,7 +20,7 @@ class PrizeResource extends Resource
 
     protected static ?string $table = 'prizes';
 
-    protected static ?string $navigationIcon = 'Trophy';
+    protected static ?string $navigationIcon = 'Gift';
 
     protected static ?string $navigationGroup = 'Sistem Undian';
 

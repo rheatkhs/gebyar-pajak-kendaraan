@@ -1,4 +1,4 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../wayfinder'
+import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../../wayfinder'
 import challengeF9272e from './challenge'
 import recoveryA63da9 from './recovery'
 /**
@@ -44,6 +44,41 @@ challenge.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     method: 'head',
 })
 
+    /**
+* @see \Laravilt\Auth\Pages\Auth\TwoFactorChallenge::challenge
+ * @see vendor/laravilt/auth/src/Pages/Auth/TwoFactorChallenge.php:48
+ * @route '/admin/two-factor/challenge'
+ */
+    const challengeForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: challenge.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \Laravilt\Auth\Pages\Auth\TwoFactorChallenge::challenge
+ * @see vendor/laravilt/auth/src/Pages/Auth/TwoFactorChallenge.php:48
+ * @route '/admin/two-factor/challenge'
+ */
+        challengeForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: challenge.url(options),
+            method: 'get',
+        })
+            /**
+* @see \Laravilt\Auth\Pages\Auth\TwoFactorChallenge::challenge
+ * @see vendor/laravilt/auth/src/Pages/Auth/TwoFactorChallenge.php:48
+ * @route '/admin/two-factor/challenge'
+ */
+        challengeForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: challenge.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    challenge.form = challengeForm
 /**
 * @see \Laravilt\Auth\Pages\Auth\TwoFactorChallenge::resend
  * @see vendor/laravilt/auth/src/Pages/Auth/TwoFactorChallenge.php:259
@@ -78,6 +113,27 @@ resend.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     method: 'post',
 })
 
+    /**
+* @see \Laravilt\Auth\Pages\Auth\TwoFactorChallenge::resend
+ * @see vendor/laravilt/auth/src/Pages/Auth/TwoFactorChallenge.php:259
+ * @route '/admin/two-factor/resend'
+ */
+    const resendForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: resend.url(options),
+        method: 'post',
+    })
+
+            /**
+* @see \Laravilt\Auth\Pages\Auth\TwoFactorChallenge::resend
+ * @see vendor/laravilt/auth/src/Pages/Auth/TwoFactorChallenge.php:259
+ * @route '/admin/two-factor/resend'
+ */
+        resendForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: resend.url(options),
+            method: 'post',
+        })
+    
+    resend.form = resendForm
 /**
 * @see \Laravilt\Auth\Pages\Auth\TwoFactorRecovery::recovery
  * @see vendor/laravilt/auth/src/Pages/Auth/TwoFactorRecovery.php:403
@@ -120,6 +176,42 @@ recovery.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: recovery.url(options),
     method: 'head',
 })
+
+    /**
+* @see \Laravilt\Auth\Pages\Auth\TwoFactorRecovery::recovery
+ * @see vendor/laravilt/auth/src/Pages/Auth/TwoFactorRecovery.php:403
+ * @route '/admin/two-factor/recovery'
+ */
+    const recoveryForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: recovery.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \Laravilt\Auth\Pages\Auth\TwoFactorRecovery::recovery
+ * @see vendor/laravilt/auth/src/Pages/Auth/TwoFactorRecovery.php:403
+ * @route '/admin/two-factor/recovery'
+ */
+        recoveryForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: recovery.url(options),
+            method: 'get',
+        })
+            /**
+* @see \Laravilt\Auth\Pages\Auth\TwoFactorRecovery::recovery
+ * @see vendor/laravilt/auth/src/Pages/Auth/TwoFactorRecovery.php:403
+ * @route '/admin/two-factor/recovery'
+ */
+        recoveryForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: recovery.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    recovery.form = recoveryForm
 const twoFactor = {
     challenge: Object.assign(challenge, challengeF9272e),
 resend: Object.assign(resend, resend),

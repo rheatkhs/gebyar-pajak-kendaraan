@@ -4,10 +4,11 @@ namespace App\Laravilt\Admin\Pages;
 
 use App\Models\Winner;
 use Laravilt\Panel\Pages\Page;
+use Laravilt\Panel\Panel;
 
 class BeritaAcara extends Page
 {
-    protected static ?string $navigationIcon = 'FileText';
+    protected static ?string $navigationIcon = 'FileCheck2';
 
     protected static ?string $navigationLabel = 'Berita Acara Undian';
 
@@ -18,6 +19,11 @@ class BeritaAcara extends Page
     protected static ?string $slug = 'berita-acara';
 
     protected static string $view = 'berita-acara';
+
+    public static function getUrl(?Panel $panel = null): string
+    {
+        return '/berita-acara';
+    }
 
     protected function getInertiaProps(): array
     {

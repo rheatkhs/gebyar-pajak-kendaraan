@@ -12,6 +12,7 @@
         "strict": true,
         "noImplicitAny": true,
         "skipLibCheck": true,
+        "types": ["vite/client"],
         "paths": {
             "@/*": ["./resources/js/*"],
             "@laravilt/panel/*": ["./vendor/laravilt/panel/resources/react/*"],

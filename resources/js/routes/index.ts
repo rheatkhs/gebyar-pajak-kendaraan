@@ -1,4 +1,4 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../wayfinder'
+import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../wayfinder'
 /**
  * @see vendor/laravilt/panel/src/PanelServiceProvider.php:362
  * @route '/login'
@@ -38,6 +38,38 @@ login.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     method: 'head',
 })
 
+    /**
+ * @see vendor/laravilt/panel/src/PanelServiceProvider.php:362
+ * @route '/login'
+ */
+    const loginForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: login.url(options),
+        method: 'get',
+    })
+
+            /**
+ * @see vendor/laravilt/panel/src/PanelServiceProvider.php:362
+ * @route '/login'
+ */
+        loginForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: login.url(options),
+            method: 'get',
+        })
+            /**
+ * @see vendor/laravilt/panel/src/PanelServiceProvider.php:362
+ * @route '/login'
+ */
+        loginForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: login.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    login.form = loginForm
 /**
 * @see \Laravel\Fortify\Http\Controllers\AuthenticatedSessionController::logout
  * @see vendor/laravel/fortify/src/Http/Controllers/AuthenticatedSessionController.php:100
@@ -72,6 +104,27 @@ logout.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     method: 'post',
 })
 
+    /**
+* @see \Laravel\Fortify\Http\Controllers\AuthenticatedSessionController::logout
+ * @see vendor/laravel/fortify/src/Http/Controllers/AuthenticatedSessionController.php:100
+ * @route '/logout'
+ */
+    const logoutForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: logout.url(options),
+        method: 'post',
+    })
+
+            /**
+* @see \Laravel\Fortify\Http\Controllers\AuthenticatedSessionController::logout
+ * @see vendor/laravel/fortify/src/Http/Controllers/AuthenticatedSessionController.php:100
+ * @route '/logout'
+ */
+        logoutForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: logout.url(options),
+            method: 'post',
+        })
+    
+    logout.form = logoutForm
 /**
 * @see \Laravel\Fortify\Http\Controllers\RegisteredUserController::register
  * @see vendor/laravel/fortify/src/Http/Controllers/RegisteredUserController.php:41
@@ -115,6 +168,41 @@ register.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     method: 'head',
 })
 
+    /**
+* @see \Laravel\Fortify\Http\Controllers\RegisteredUserController::register
+ * @see vendor/laravel/fortify/src/Http/Controllers/RegisteredUserController.php:41
+ * @route '/register'
+ */
+    const registerForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: register.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \Laravel\Fortify\Http\Controllers\RegisteredUserController::register
+ * @see vendor/laravel/fortify/src/Http/Controllers/RegisteredUserController.php:41
+ * @route '/register'
+ */
+        registerForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: register.url(options),
+            method: 'get',
+        })
+            /**
+* @see \Laravel\Fortify\Http\Controllers\RegisteredUserController::register
+ * @see vendor/laravel/fortify/src/Http/Controllers/RegisteredUserController.php:41
+ * @route '/register'
+ */
+        registerForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: register.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    register.form = registerForm
 /**
  * @see routes/web.php:8
  * @route '/'
@@ -154,6 +242,38 @@ home.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     method: 'head',
 })
 
+    /**
+ * @see routes/web.php:8
+ * @route '/'
+ */
+    const homeForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: home.url(options),
+        method: 'get',
+    })
+
+            /**
+ * @see routes/web.php:8
+ * @route '/'
+ */
+        homeForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: home.url(options),
+            method: 'get',
+        })
+            /**
+ * @see routes/web.php:8
+ * @route '/'
+ */
+        homeForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: home.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    home.form = homeForm
 /**
  * @see routes/web.php:16
  * @route '/welcome'
@@ -193,6 +313,38 @@ welcome.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     method: 'head',
 })
 
+    /**
+ * @see routes/web.php:16
+ * @route '/welcome'
+ */
+    const welcomeForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: welcome.url(options),
+        method: 'get',
+    })
+
+            /**
+ * @see routes/web.php:16
+ * @route '/welcome'
+ */
+        welcomeForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: welcome.url(options),
+            method: 'get',
+        })
+            /**
+ * @see routes/web.php:16
+ * @route '/welcome'
+ */
+        welcomeForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: welcome.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    welcome.form = welcomeForm
 /**
 * @see \App\Http\Controllers\OperatorController::operator
  * @see app/Http/Controllers/OperatorController.php:28
@@ -236,6 +388,41 @@ operator.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     method: 'head',
 })
 
+    /**
+* @see \App\Http\Controllers\OperatorController::operator
+ * @see app/Http/Controllers/OperatorController.php:28
+ * @route '/operator'
+ */
+    const operatorForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: operator.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \App\Http\Controllers\OperatorController::operator
+ * @see app/Http/Controllers/OperatorController.php:28
+ * @route '/operator'
+ */
+        operatorForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: operator.url(options),
+            method: 'get',
+        })
+            /**
+* @see \App\Http\Controllers\OperatorController::operator
+ * @see app/Http/Controllers/OperatorController.php:28
+ * @route '/operator'
+ */
+        operatorForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: operator.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    operator.form = operatorForm
 /**
 * @see \App\Http\Controllers\StageController::stage
  * @see app/Http/Controllers/StageController.php:15
@@ -278,3 +465,39 @@ stage.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: stage.url(options),
     method: 'head',
 })
+
+    /**
+* @see \App\Http\Controllers\StageController::stage
+ * @see app/Http/Controllers/StageController.php:15
+ * @route '/stage'
+ */
+    const stageForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: stage.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \App\Http\Controllers\StageController::stage
+ * @see app/Http/Controllers/StageController.php:15
+ * @route '/stage'
+ */
+        stageForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: stage.url(options),
+            method: 'get',
+        })
+            /**
+* @see \App\Http\Controllers\StageController::stage
+ * @see app/Http/Controllers/StageController.php:15
+ * @route '/stage'
+ */
+        stageForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: stage.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    stage.form = stageForm

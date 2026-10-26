@@ -20,7 +20,7 @@ class ParticipantResource extends Resource
 
     protected static ?string $table = 'participants';
 
-    protected static ?string $navigationIcon = 'Users';
+    protected static ?string $navigationIcon = 'IdCard';
 
     protected static ?string $navigationGroup = 'Data Wajib Pajak';
 

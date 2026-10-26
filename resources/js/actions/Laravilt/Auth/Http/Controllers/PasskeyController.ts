@@ -1,4 +1,4 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition } from './../../../../../wayfinder'
+import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../../../../wayfinder'
 /**
 * @see \Laravilt\Auth\Http\Controllers\PasskeyController::loginOptions
  * @see vendor/laravilt/auth/src/Http/Controllers/PasskeyController.php:103
@@ -42,6 +42,41 @@ loginOptions.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     method: 'head',
 })
 
+    /**
+* @see \Laravilt\Auth\Http\Controllers\PasskeyController::loginOptions
+ * @see vendor/laravilt/auth/src/Http/Controllers/PasskeyController.php:103
+ * @route '/admin/passkey/login-options'
+ */
+    const loginOptionsForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: loginOptions.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \Laravilt\Auth\Http\Controllers\PasskeyController::loginOptions
+ * @see vendor/laravilt/auth/src/Http/Controllers/PasskeyController.php:103
+ * @route '/admin/passkey/login-options'
+ */
+        loginOptionsForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: loginOptions.url(options),
+            method: 'get',
+        })
+            /**
+* @see \Laravilt\Auth\Http\Controllers\PasskeyController::loginOptions
+ * @see vendor/laravilt/auth/src/Http/Controllers/PasskeyController.php:103
+ * @route '/admin/passkey/login-options'
+ */
+        loginOptionsForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: loginOptions.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    loginOptions.form = loginOptionsForm
 /**
 * @see \Laravilt\Auth\Http\Controllers\PasskeyController::login
  * @see vendor/laravilt/auth/src/Http/Controllers/PasskeyController.php:134
@@ -75,6 +110,28 @@ login.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: login.url(options),
     method: 'post',
 })
+
+    /**
+* @see \Laravilt\Auth\Http\Controllers\PasskeyController::login
+ * @see vendor/laravilt/auth/src/Http/Controllers/PasskeyController.php:134
+ * @route '/admin/passkey/login'
+ */
+    const loginForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: login.url(options),
+        method: 'post',
+    })
+
+            /**
+* @see \Laravilt\Auth\Http\Controllers\PasskeyController::login
+ * @see vendor/laravilt/auth/src/Http/Controllers/PasskeyController.php:134
+ * @route '/admin/passkey/login'
+ */
+        loginForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: login.url(options),
+            method: 'post',
+        })
+    
+    login.form = loginForm
 const PasskeyController = { loginOptions, login }
 
 export default PasskeyController

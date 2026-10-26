@@ -1,4 +1,4 @@
-import { queryParams, type RouteQueryOptions, type RouteDefinition, applyUrlDefaults } from './../../../../wayfinder'
+import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \Laravilt\Tables\Http\Controllers\UpdateColumnStateController::__invoke
  * @see vendor/laravilt/tables/src/Http/Controllers/UpdateColumnStateController.php:23
@@ -49,6 +49,38 @@ update.patch = (args: { resource: string | number, record: string | number } | [
     url: update.url(args, options),
     method: 'patch',
 })
+
+    /**
+* @see \Laravilt\Tables\Http\Controllers\UpdateColumnStateController::__invoke
+ * @see vendor/laravilt/tables/src/Http/Controllers/UpdateColumnStateController.php:23
+ * @route '/admin/_tables/{resource}/{record}/column'
+ */
+    const updateForm = (args: { resource: string | number, record: string | number } | [resource: string | number, record: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: update.url(args, {
+                    [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                        _method: 'PATCH',
+                        ...(options?.query ?? options?.mergeQuery ?? {}),
+                    }
+                }),
+        method: 'post',
+    })
+
+            /**
+* @see \Laravilt\Tables\Http\Controllers\UpdateColumnStateController::__invoke
+ * @see vendor/laravilt/tables/src/Http/Controllers/UpdateColumnStateController.php:23
+ * @route '/admin/_tables/{resource}/{record}/column'
+ */
+        updateForm.patch = (args: { resource: string | number, record: string | number } | [resource: string | number, record: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: update.url(args, {
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'PATCH',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'post',
+        })
+    
+    update.form = updateForm
 const column = {
     update: Object.assign(update, update),
 }

@@ -28,10 +28,10 @@ function showFlash(props: Record<string, unknown> | undefined) {
 
 export function useFlashToast() {
     useEffect(() => {
-        if (typeof window !== 'undefined' && router.page) {
-            showFlash(router.page.props as Record<string, unknown>);
+        const routerWithPage = router as unknown as { page?: { props?: Record<string, unknown> } };
+        if (typeof window !== 'undefined' && routerWithPage.page?.props) {
+            showFlash(routerWithPage.page.props);
         }
-
         return router.on('navigate', (event) => {
             showFlash(event.detail.page.props as Record<string, unknown>);
         });
