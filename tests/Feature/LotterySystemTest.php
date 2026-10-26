@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Participant;
 use App\Models\Prize;
+use App\Models\User;
 use App\Models\Winner;
 use Database\Seeders\PrizeSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -22,7 +23,10 @@ class LotterySystemTest extends TestCase
     public function test_operator_and_stage_screens_load_successfully(): void
     {
         $operatorResponse = $this->get('/operator');
-        $operatorResponse->assertStatus(200);
+        $operatorResponse->assertRedirect(route('admin.operator'));
+
+        $adminOperator = $this->actingAs(User::factory()->create())->get('/admin/operator');
+        $adminOperator->assertStatus(200);
 
         $stageResponse = $this->get('/stage');
         $stageResponse->assertStatus(200);

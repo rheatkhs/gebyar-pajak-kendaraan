@@ -59,13 +59,17 @@ function pageCandidates(name: string): string[] {
     }
 
     const lower = name.toLowerCase();
+    const capitalized = name.charAt(0).toUpperCase() + name.slice(1);
 
     return [
         `./Pages/${name}.tsx`,
-        `./pages/${name}.tsx`,
-        `./pages/${lower}.tsx`,
+        `./Pages/${capitalized}.tsx`,
         `./Pages/${lower}.tsx`,
+        `./pages/${name}.tsx`,
+        `./pages/${capitalized}.tsx`,
+        `./pages/${lower}.tsx`,
         `${PANEL_PAGES}/${name}.tsx`,
+        `${PANEL_PAGES}/${capitalized}.tsx`,
         `${AUTH_PAGES}/${name}.tsx`,
         `${AI_PAGES}/${name}.tsx`,
     ];
@@ -78,6 +82,14 @@ void createInertiaApp({
             const page = pages[path];
 
             if (page) {
+                return (await page()).default;
+            }
+        }
+
+        // Case-insensitive fallback
+        const lowerTarget = `/pages/${name.toLowerCase()}.tsx`;
+        for (const [key, page] of Object.entries(pages)) {
+            if (key.toLowerCase().endsWith(lowerTarget)) {
                 return (await page()).default;
             }
         }

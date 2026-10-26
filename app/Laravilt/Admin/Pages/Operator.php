@@ -7,7 +7,6 @@ use App\Models\Participant;
 use App\Models\Prize;
 use App\Models\Winner;
 use Laravilt\Panel\Pages\Page;
-use Laravilt\Panel\Panel;
 
 class Operator extends Page
 {
@@ -21,12 +20,7 @@ class Operator extends Page
 
     protected static ?string $slug = 'operator';
 
-    protected static string $view = 'operator';
-
-    public static function getUrl(?Panel $panel = null): string
-    {
-        return '/operator';
-    }
+    protected static string $view = 'Operator';
 
     protected function getInertiaProps(): array
     {

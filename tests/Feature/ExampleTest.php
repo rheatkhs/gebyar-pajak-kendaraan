@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use Database\Seeders\PrizeSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -24,6 +25,9 @@ class ExampleTest extends TestCase
         $loginResponse->assertStatus(200);
 
         $operatorResponse = $this->get('/operator');
-        $operatorResponse->assertStatus(200);
+        $operatorResponse->assertRedirect(route('admin.operator'));
+
+        $adminOperator = $this->actingAs(User::factory()->create())->get('/admin/operator');
+        $adminOperator->assertStatus(200);
     }
 }

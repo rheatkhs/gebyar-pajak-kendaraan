@@ -346,8 +346,7 @@ welcome.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     
     welcome.form = welcomeForm
 /**
-* @see \App\Http\Controllers\OperatorController::operator
- * @see app/Http/Controllers/OperatorController.php:28
+ * @see routes/web.php:21
  * @route '/operator'
  */
 export const operator = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -361,8 +360,7 @@ operator.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see \App\Http\Controllers\OperatorController::operator
- * @see app/Http/Controllers/OperatorController.php:28
+ * @see routes/web.php:21
  * @route '/operator'
  */
 operator.url = (options?: RouteQueryOptions) => {
@@ -370,8 +368,7 @@ operator.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see \App\Http\Controllers\OperatorController::operator
- * @see app/Http/Controllers/OperatorController.php:28
+ * @see routes/web.php:21
  * @route '/operator'
  */
 operator.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -379,8 +376,7 @@ operator.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
-* @see \App\Http\Controllers\OperatorController::operator
- * @see app/Http/Controllers/OperatorController.php:28
+ * @see routes/web.php:21
  * @route '/operator'
  */
 operator.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -389,8 +385,7 @@ operator.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
     /**
-* @see \App\Http\Controllers\OperatorController::operator
- * @see app/Http/Controllers/OperatorController.php:28
+ * @see routes/web.php:21
  * @route '/operator'
  */
     const operatorForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -399,8 +394,7 @@ operator.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     })
 
             /**
-* @see \App\Http\Controllers\OperatorController::operator
- * @see app/Http/Controllers/OperatorController.php:28
+ * @see routes/web.php:21
  * @route '/operator'
  */
         operatorForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -408,8 +402,7 @@ operator.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
             method: 'get',
         })
             /**
-* @see \App\Http\Controllers\OperatorController::operator
- * @see app/Http/Controllers/OperatorController.php:28
+ * @see routes/web.php:21
  * @route '/operator'
  */
         operatorForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

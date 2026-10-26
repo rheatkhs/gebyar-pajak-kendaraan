@@ -98,7 +98,6 @@ const phosphorItemIcons: Record<string, any> = {
 };
 
 const itemUrlMap: Record<string, string> = {
-    'Ruang Operator': '/operator',
     'Layar Panggung': '/stage',
     'Layar Panggung (LED)': '/stage',
     'Berita Acara': '/berita-acara',

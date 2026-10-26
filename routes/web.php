@@ -18,7 +18,9 @@ Route::get('/welcome', function () {
 })->name('welcome');
 
 Route::prefix('operator')->group(function () {
-    Route::get('/', [OperatorController::class, 'index'])->name('operator');
+    Route::get('/', function () {
+        return redirect()->route('admin.operator');
+    })->name('operator');
     Route::post('/draw', [OperatorController::class, 'draw'])->name('operator.draw');
     Route::post('/confirm', [OperatorController::class, 'confirm'])->name('operator.confirm');
     Route::post('/cancel/{winner}', [OperatorController::class, 'cancelWinner'])->name('operator.cancel');

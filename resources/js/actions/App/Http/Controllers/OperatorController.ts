@@ -1,83 +1,5 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
-* @see \App\Http\Controllers\OperatorController::index
- * @see app/Http/Controllers/OperatorController.php:28
- * @route '/operator'
- */
-export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: index.url(options),
-    method: 'get',
-})
-
-index.definition = {
-    methods: ["get","head"],
-    url: '/operator',
-} satisfies RouteDefinition<["get","head"]>
-
-/**
-* @see \App\Http\Controllers\OperatorController::index
- * @see app/Http/Controllers/OperatorController.php:28
- * @route '/operator'
- */
-index.url = (options?: RouteQueryOptions) => {
-    return index.definition.url + queryParams(options)
-}
-
-/**
-* @see \App\Http\Controllers\OperatorController::index
- * @see app/Http/Controllers/OperatorController.php:28
- * @route '/operator'
- */
-index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: index.url(options),
-    method: 'get',
-})
-/**
-* @see \App\Http\Controllers\OperatorController::index
- * @see app/Http/Controllers/OperatorController.php:28
- * @route '/operator'
- */
-index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: index.url(options),
-    method: 'head',
-})
-
-    /**
-* @see \App\Http\Controllers\OperatorController::index
- * @see app/Http/Controllers/OperatorController.php:28
- * @route '/operator'
- */
-    const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-        action: index.url(options),
-        method: 'get',
-    })
-
-            /**
-* @see \App\Http\Controllers\OperatorController::index
- * @see app/Http/Controllers/OperatorController.php:28
- * @route '/operator'
- */
-        indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-            action: index.url(options),
-            method: 'get',
-        })
-            /**
-* @see \App\Http\Controllers\OperatorController::index
- * @see app/Http/Controllers/OperatorController.php:28
- * @route '/operator'
- */
-        indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-            action: index.url({
-                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
-                            _method: 'HEAD',
-                            ...(options?.query ?? options?.mergeQuery ?? {}),
-                        }
-                    }),
-            method: 'get',
-        })
-    
-    index.form = indexForm
-/**
 * @see \App\Http\Controllers\OperatorController::draw
  * @see app/Http/Controllers/OperatorController.php:52
  * @route '/operator/draw'
@@ -465,6 +387,6 @@ resetWinners.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
         })
     
     resetWinners.form = resetWinnersForm
-const OperatorController = { index, draw, confirm, cancelWinner, importMethod, updatePrize, resetWinners, import: importMethod }
+const OperatorController = { draw, confirm, cancelWinner, importMethod, updatePrize, resetWinners, import: importMethod }
 
 export default OperatorController

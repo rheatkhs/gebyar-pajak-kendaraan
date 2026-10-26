@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Head } from '@inertiajs/react';
+import PanelLayout from '@laravilt/panel/layouts/PanelLayout';
 import axios from 'axios';
 import { 
     Trophy, 
@@ -47,6 +48,11 @@ export default function Operator({
     recentLogs: initialLogs = [] 
 }: OperatorPageProps) {
     const [prizes, setPrizes] = useState<Prize[]>(initialPrizes);
+    const transformedBreadcrumbs = [
+        { title: 'Undian Pajak', href: '#' },
+        { title: 'Ruang Operator', href: '/admin/operator' },
+    ];
+
     const [stats, setStats] = useState<OperatorPageProps['stats']>(initialStats);
     const [recentWinners, setRecentWinners] = useState<Winner[]>(initialWinners);
     const [selectedPrize, setSelectedPrize] = useState<Prize | null>(
@@ -366,91 +372,81 @@ export default function Operator({
     };
 
     return (
-        <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans">
-            <Head title="Panel Operator Undian - Gebyar Pajak Kendaraan" />
+        <PanelLayout breadcrumbs={transformedBreadcrumbs}>
+            <Head title="Ruang Operator - Gebyar Pajak Kendaraan" />
 
-            {/* Top Navigation Bar in Clean Laravilt / shadcn Header Style */}
-            <header className="border-b border-slate-200 bg-white sticky top-0 z-40 px-6 py-3.5 flex items-center justify-between shadow-2xs">
-                <div className="flex items-center gap-3">
-                    <div className="size-9 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-bold shadow-xs">
-                        <Trophy size={20} weight="fill" />
-                    </div>
+            <div className="flex flex-1 flex-col gap-6 p-4 md:p-6 font-sans">
+                {/* Header Bar inside Panel (Consistent with Laravilt style) */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border">
                     <div>
-                        <div className="flex items-center gap-2">
-                            <span className="font-extrabold text-sm text-slate-900">Panel Operator Undian</span>
-                            <Badge variant="outline" className="text-[10px] uppercase font-mono font-bold bg-slate-100 border-slate-200 text-slate-700">
+                        <h1 className="text-xl md:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
+                            <span>Ruang Operator Undian</span>
+                            <Badge variant="outline" className="text-[10px] uppercase font-bold bg-primary/10 text-primary border-primary/20">
                                 Monitor 1
                             </Badge>
+                        </h1>
+                        <p className="text-xs text-muted-foreground mt-0.5">
+                            Pemerintah Kota Pekalongan · BPKAD KOTA PEKALONGAN & UPPD/SAMSAT KOTA PEKALONGAN
+                        </p>
+                    </div>
+
+                    <div className="flex items-center gap-2 flex-wrap">
+                        {/* Stage Connection Indicator */}
+                        <div className={`flex items-center gap-1.5 px-3 py-1 rounded-lg border text-xs font-semibold ${
+                            stageConnected 
+                                ? 'bg-emerald-50 border-emerald-200 text-emerald-700' 
+                                : 'bg-amber-50 border-amber-200 text-amber-700'
+                        }`}>
+                            <Broadcast size={16} weight="bold" className={stageConnected ? 'animate-pulse text-emerald-600' : 'text-amber-600'} />
+                            <span>{stageConnected ? 'Layar Panggung Terhubung' : 'Layar Panggung Standby'}</span>
                         </div>
-                        <p className="text-xs text-slate-500 font-medium">Pemerintah Kota Pekalongan · BPKAD KOTA PEKALONGAN & UPPD/SAMSAT KOTA PEKALONGAN</p>
+
+                        {/* Audio Mute Button */}
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                                const muted = sound.toggleMute();
+                                setIsMuted(muted);
+                            }}
+                            className="bg-white border-slate-200 text-slate-700 hover:bg-slate-100 shadow-2xs"
+                            title={isMuted ? 'Nyalakan Audio' : 'Bisukan Audio'}
+                        >
+                            {isMuted ? <SpeakerSimpleSlash size={18} className="text-destructive" /> : <SpeakerHigh size={18} className="text-emerald-600" />}
+                        </Button>
+
+                        {/* Open Stage in New Tab (Monitor 2) */}
+                        <Button variant="default" size="sm" asChild className="shadow-xs font-semibold">
+                            <a href="/stage" target="_blank" rel="noopener noreferrer">
+                                <ArrowSquareOut size={16} weight="bold" />
+                                <span>Buka Layar Panggung</span>
+                            </a>
+                        </Button>
+
+                        {/* Print Berita Acara PDF */}
+                        <Button variant="outline" size="sm" asChild className="bg-white border-slate-200 text-slate-700 hover:bg-slate-100 shadow-2xs font-medium">
+                            <a href="/berita-acara/pdf" target="_blank" rel="noopener noreferrer">
+                                <FileText size={16} />
+                                <span>Cetak Berita Acara</span>
+                            </a>
+                        </Button>
                     </div>
                 </div>
 
-                <div className="flex items-center gap-2">
-                    {/* Stage status indicator */}
-                    <div className={`flex items-center gap-1.5 px-3 py-1 rounded-lg border text-xs font-semibold ${
-                        stageConnected 
-                            ? 'bg-emerald-50 border-emerald-200 text-emerald-700' 
-                            : 'bg-amber-50 border-amber-200 text-amber-700'
+                {/* Notification Toast */}
+                {statusMessage && (
+                    <div className={`px-4 py-2.5 rounded-lg border text-sm font-medium flex items-center gap-2 shadow-sm ${
+                        statusMessage.type === 'error'
+                            ? 'bg-destructive text-destructive-foreground border-destructive'
+                            : 'bg-emerald-600 text-white border-emerald-700'
                     }`}>
-                        <Broadcast size={16} weight="bold" className={stageConnected ? 'animate-pulse text-emerald-600' : 'text-amber-600'} />
-                        <span>{stageConnected ? 'Layar Panggung Terhubung' : 'Layar Panggung Standby'}</span>
+                        {statusMessage.type === 'error' ? <Warning size={18} weight="fill" /> : <CheckCircle size={18} weight="fill" />}
+                        <span>{statusMessage.text}</span>
                     </div>
+                )}
 
-                    {/* Mute button */}
-                    <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => {
-                            const muted = sound.toggleMute();
-                            setIsMuted(muted);
-                        }}
-                        className="bg-white border-slate-200 text-slate-700 hover:bg-slate-100 shadow-2xs"
-                        title={isMuted ? 'Nyalakan Audio' : 'Bisukan Audio'}
-                    >
-                        {isMuted ? <SpeakerSimpleSlash size={18} className="text-destructive" /> : <SpeakerHigh size={18} className="text-emerald-600" />}
-                    </Button>
-
-                    {/* Open Monitor 2 link */}
-                    <Button variant="default" size="sm" asChild className="shadow-xs font-semibold">
-                        <a href="/stage" target="_blank" rel="noopener noreferrer">
-                            <ArrowSquareOut size={16} weight="bold" />
-                            <span>Buka Layar Panggung</span>
-                        </a>
-                    </Button>
-
-                    {/* Admin Panel Link */}
-                    <Button variant="outline" size="sm" asChild className="bg-white border-slate-200 text-slate-700 hover:bg-slate-100 shadow-2xs font-medium">
-                        <a href="/admin" target="_blank" rel="noopener noreferrer">
-                            <House size={16} />
-                            <span>Admin Panel</span>
-                        </a>
-                    </Button>
-
-                    {/* Berita Acara */}
-                    <Button variant="outline" size="sm" asChild className="bg-white border-slate-200 text-slate-700 hover:bg-slate-100 shadow-2xs font-medium">
-                        <a href="/berita-acara" target="_blank" rel="noopener noreferrer">
-                            <FileText size={16} />
-                            <span>Berita Acara</span>
-                        </a>
-                    </Button>
-                </div>
-            </header>
-
-            {/* Notification Toast */}
-            {statusMessage && (
-                <div className={`fixed top-16 right-6 z-50 px-4 py-2.5 rounded-lg border text-sm font-medium flex items-center gap-2 shadow-lg ${
-                    statusMessage.type === 'error'
-                        ? 'bg-destructive text-destructive-foreground border-destructive'
-                        : 'bg-emerald-600 text-white border-emerald-700'
-                }`}>
-                    {statusMessage.type === 'error' ? <Warning size={18} weight="fill" /> : <CheckCircle size={18} weight="fill" />}
-                    <span>{statusMessage.text}</span>
-                </div>
-            )}
-
-            {/* Main Content */}
-            <main className="flex-1 p-6 grid grid-cols-12 gap-6 max-w-7xl mx-auto w-full">
+                {/* Main Content Workspace Grid (12 cols) */}
+                <div className="grid grid-cols-12 gap-6 w-full">
                 
                 {/* Left Column: Stats & Prize Selector (4 cols) */}
                 <div className="col-span-12 lg:col-span-4 flex flex-col gap-6">
@@ -805,7 +801,8 @@ export default function Operator({
                     </Card>
 
                 </div>
-            </main>
+                </div>
+            </div>
 
             {/* Import Modal */}
             {showImportModal && (
@@ -886,6 +883,6 @@ export default function Operator({
                     </Card>
                 </div>
             )}
-        </div>
+        </PanelLayout>
     );
 }

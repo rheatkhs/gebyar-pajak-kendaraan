@@ -19,7 +19,7 @@ class Stage extends Page
 
     protected static ?string $slug = 'stage';
 
-    protected static string $view = 'stage';
+    protected static string $view = 'Stage';
 
     public static function getUrl(?Panel $panel = null): string
     {
