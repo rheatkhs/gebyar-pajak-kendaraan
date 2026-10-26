@@ -3,14 +3,15 @@ import { Head } from '@inertiajs/react';
 import confetti from 'canvas-confetti';
 import { 
     Trophy, 
-    Maximize, 
-    Minimize, 
-    Volume2, 
-    VolumeX, 
-    Award, 
+    ArrowsOut, 
+    ArrowsIn, 
+    SpeakerHigh, 
+    SpeakerSimpleSlash, 
+    Medal, 
     ShieldCheck, 
-    CheckCircle2
-} from 'lucide-react';
+    CheckCircle,
+    Sparkle
+} from '@phosphor-icons/react';
 import type { 
     StagePageProps, 
     Prize, 
@@ -209,30 +210,33 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
     };
 
     return (
-        <div className="min-h-screen w-full bg-zinc-950 text-zinc-100 flex flex-col justify-between overflow-hidden select-none font-sans">
+        <div className="min-h-screen w-full bg-slate-100 text-slate-900 flex flex-col justify-between overflow-hidden select-none font-sans bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white via-slate-50 to-slate-100">
             <Head title="Layar Panggung LED - Gebyar Pajak Kendaraan Bermotor" />
 
-            {/* Stage Header */}
-            <header className="w-full px-8 py-4 flex items-center justify-between border-b border-zinc-800 bg-zinc-900/60 backdrop-blur-md">
+            {/* Stage Header in Clean Bright Laravilt Style */}
+            <header className="w-full px-8 py-3.5 flex items-center justify-between border-b border-slate-200/90 bg-white/95 backdrop-blur-md shadow-2xs">
                 <div className="flex items-center gap-3.5">
-                    <div className="size-10 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-bold">
-                        <Trophy className="size-5" />
+                    <div className="size-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-bold shadow-xs">
+                        <Trophy size={22} weight="fill" />
                     </div>
                     <div>
-                        <h2 className="text-base md:text-lg font-bold tracking-tight text-white uppercase">
-                            GEBYAR PAJAK KENDARAAN BERMOTOR
+                        <h2 className="text-base md:text-lg font-black tracking-tight text-slate-900 uppercase flex items-center gap-2">
+                            <span>GEBYAR PAJAK KENDARAAN BERMOTOR</span>
+                            <Badge variant="outline" className="text-[10px] font-bold uppercase tracking-wider bg-primary/10 text-primary border-primary/20 px-2 py-0">
+                                2026
+                            </Badge>
                         </h2>
-                        <div className="flex items-center gap-2 text-xs text-zinc-400">
-                            <span>KOTA PEKALONGAN TAHUN 2026</span>
+                        <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
+                            <span>KOTA PEKALONGAN</span>
                             <span>·</span>
-                            <span className="text-zinc-300">Bapenda & UPPD Samsat Kota Pekalongan</span>
+                            <span className="text-slate-600">Bapenda & UPPD Samsat Kota Pekalongan</span>
                         </div>
                     </div>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2.5">
                     {/* Live Badge */}
-                    <Badge variant="destructive" className="gap-1.5 uppercase tracking-wider text-[11px] px-2.5 py-1">
+                    <Badge variant="destructive" className="gap-1.5 uppercase tracking-wider text-[11px] px-3 py-1 font-bold shadow-xs">
                         <span className="size-2 rounded-full bg-white animate-pulse" />
                         <span>LIVE PANGGUNG</span>
                     </Badge>
@@ -245,10 +249,14 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                             const muted = sound.toggleMute();
                             setIsMuted(muted);
                         }}
-                        className="bg-zinc-900 border-zinc-800 text-zinc-300 hover:bg-zinc-800 hover:text-white"
+                        className="bg-white border-slate-200 text-slate-700 hover:bg-slate-100 shadow-2xs"
                         title={isMuted ? 'Nyalakan Audio' : 'Bisukan Audio'}
                     >
-                        {isMuted ? <VolumeX className="size-4 text-destructive" /> : <Volume2 className="size-4 text-emerald-400" />}
+                        {isMuted ? (
+                            <SpeakerSimpleSlash size={18} className="text-destructive" />
+                        ) : (
+                            <SpeakerHigh size={18} className="text-emerald-600" />
+                        )}
                     </Button>
 
                     {/* Fullscreen Button */}
@@ -256,71 +264,74 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                         variant="outline"
                         size="sm"
                         onClick={toggleFullscreen}
-                        className="bg-zinc-900 border-zinc-800 text-zinc-300 hover:bg-zinc-800 hover:text-white"
+                        className="bg-white border-slate-200 text-slate-700 hover:bg-slate-100 shadow-2xs"
                         title="Mode Layar Penuh"
                     >
-                        {isFullscreen ? <Minimize className="size-4" /> : <Maximize className="size-4" />}
+                        {isFullscreen ? <ArrowsIn size={18} /> : <ArrowsOut size={18} />}
                     </Button>
                 </div>
             </header>
 
-            {/* Central Stage Display */}
-            <main className="flex-1 flex flex-col items-center justify-center px-6 py-8 max-w-5xl mx-auto w-full">
+            {/* Central Stage Display in High-Contrast Clean Light Surface */}
+            <main className="flex-1 flex flex-col items-center justify-center px-6 py-6 max-w-5xl mx-auto w-full">
                 
                 {/* Active Prize Category & Name */}
                 <div className="mb-6 text-center space-y-2">
-                    <Badge variant="outline" className="text-xs uppercase tracking-widest px-3 py-1 font-semibold border-zinc-700 text-zinc-300">
-                        {activePrize?.category === 'utama' ? '★ PENGUNDIAN HADIAH UTAMA ★' : 'PENGUNDIAN HADIAH HIBURAN'}
-                    </Badge>
-                    <h1 className="text-3xl md:text-5xl lg:text-6xl font-black text-white uppercase tracking-tight">
+                    <div className="inline-flex items-center gap-1.5">
+                        <Badge 
+                            variant="outline" 
+                            className={`text-xs uppercase tracking-widest px-4 py-1 font-bold rounded-full shadow-2xs ${
+                                activePrize?.category === 'utama'
+                                    ? 'bg-red-50 text-red-600 border-red-200'
+                                    : 'bg-amber-50 text-amber-700 border-amber-200'
+                            }`}
+                        >
+                            <Sparkle size={14} weight="fill" className="mr-1 inline-block" />
+                            {activePrize?.category === 'utama' ? 'PENGUNDIAN HADIAH UTAMA' : 'PENGUNDIAN HADIAH HIBURAN'}
+                        </Badge>
+                    </div>
+                    <h1 className="text-3xl md:text-5xl lg:text-6xl font-black text-slate-900 uppercase tracking-tight">
                         {activePrize ? activePrize.name : 'GEBYAR UNDIAN'}
                     </h1>
                 </div>
 
-                {/* Main Plate Box: Authentic Clean Indonesian Plate Design */}
-                <div className="w-full max-w-3xl rounded-2xl border border-zinc-800 bg-zinc-900/80 p-8 md:p-12 text-center backdrop-blur-md shadow-2xl space-y-6">
+                {/* Main Plate Showcase Card: White Elevated Card with Shadow */}
+                <div className="w-full max-w-3xl rounded-3xl border border-slate-200/90 bg-white p-8 md:p-10 text-center shadow-xl shadow-slate-200/60 space-y-6">
                     
-                    <div>
-                        <span className="text-xs font-semibold tracking-wider uppercase text-zinc-400">
-                            NOMOR PLAT KENDARAAN (TNKB)
-                        </span>
+                    <div className="flex items-center justify-between px-2 text-xs font-bold tracking-wider uppercase text-slate-500">
+                        <span>TANDA NOMOR KENDARAAN BERMOTOR</span>
+                        <span className="text-slate-400 font-mono text-[11px]">KOTA PEKALONGAN</span>
                     </div>
 
-                    {/* Plat Nomor Box */}
-                    <div className={`py-6 px-8 rounded-xl border-2 transition-colors flex items-center justify-center ${
+                    {/* Genuine Embossed Indonesian License Plate (Plat Nomor) Frame */}
+                    <div className={`py-6 px-10 rounded-2xl border-4 transition-all duration-200 flex items-center justify-center ${
                         isRolling 
-                            ? 'bg-zinc-900 border-primary' 
+                            ? 'bg-slate-900 border-primary shadow-xl ring-4 ring-primary/20 text-amber-300' 
                             : lockedCandidate
-                            ? 'bg-zinc-900 border-emerald-500'
-                            : 'bg-zinc-950 border-zinc-800'
+                            ? 'bg-slate-900 border-emerald-500 shadow-xl ring-4 ring-emerald-500/20 text-emerald-400'
+                            : 'bg-slate-900 border-slate-800 shadow-lg text-white'
                     }`}>
-                        <span className={`font-mono text-5xl md:text-7xl lg:text-8xl font-black tracking-widest ${
-                            isRolling 
-                                ? 'text-primary' 
-                                : lockedCandidate 
-                                ? 'text-emerald-400' 
-                                : 'text-white'
-                        }`}>
+                        <span className="font-mono text-5xl md:text-7xl lg:text-8xl font-black tracking-widest drop-shadow-sm">
                             {displayedTnkb}
                         </span>
                     </div>
 
-                    {/* Winner Details */}
-                    <div className="border-t border-zinc-800/80 pt-6 space-y-2">
+                    {/* Winner Details in Clean Typography */}
+                    <div className="border-t border-slate-100 pt-5 space-y-3">
                         <div>
-                            <div className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+                            <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                                 NAMA WAJIB PAJAK
                             </div>
-                            <div className="text-2xl md:text-4xl font-extrabold text-white mt-1">
+                            <div className="text-2xl md:text-4xl font-black text-slate-900 tracking-tight mt-1">
                                 {displayedNama}
                             </div>
                         </div>
 
                         <div>
-                            <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500 mt-2">
-                                ALAMAT
+                            <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                                ALAMAT TERCATAT
                             </div>
-                            <div className="text-sm md:text-base text-zinc-400 max-w-xl mx-auto">
+                            <div className="text-sm md:text-base text-slate-600 font-medium max-w-xl mx-auto mt-0.5">
                                 {displayedAlamat}
                             </div>
                         </div>
@@ -328,18 +339,18 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
 
                     {/* Verification Status Pill */}
                     {isRolling ? (
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20 text-xs font-semibold">
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary border border-primary/20 text-xs font-bold animate-pulse">
                             <span className="size-2 rounded-full bg-primary animate-ping" />
-                            <span>SEDANG MENGACAK PEMENANG...</span>
+                            <span>SEDANG MENGACAK PEMENANG (CSPRNG)...</span>
                         </div>
                     ) : lockedCandidate && !confirmedWinner ? (
-                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 text-xs font-semibold">
-                            <ShieldCheck className="size-4" />
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold">
+                            <ShieldCheck size={16} weight="fill" className="text-amber-600" />
                             <span>SEDANG DIVERIFIKASI OLEH NOTARIS & SAKSI RESMI</span>
                         </div>
                     ) : confirmedWinner ? (
-                        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs font-semibold">
-                            <CheckCircle2 className="size-4" />
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+                            <CheckCircle size={16} weight="fill" className="text-emerald-600" />
                             <span>PEMENANG RESMI & SAH</span>
                         </div>
                     ) : null}
@@ -347,27 +358,27 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
 
             </main>
 
-            {/* Bottom Confirmed Winners Ticker */}
-            <footer className="w-full px-8 py-3 border-t border-zinc-800 bg-zinc-900/50 backdrop-blur-md flex items-center justify-between gap-4">
-                <div className="flex items-center gap-2 text-xs font-semibold text-zinc-400 uppercase whitespace-nowrap">
-                    <Award className="size-4 text-primary" />
+            {/* Bottom Confirmed Winners Ticker in Crisp Light Bar */}
+            <footer className="w-full px-8 py-3.5 border-t border-slate-200/90 bg-white/95 backdrop-blur-md flex items-center justify-between gap-4 shadow-2xs">
+                <div className="flex items-center gap-2 text-xs font-bold text-slate-700 uppercase whitespace-nowrap">
+                    <Medal size={18} weight="fill" className="text-primary" />
                     <span>Pemenang Sah ({winners.length}):</span>
                 </div>
 
-                <div className="flex-1 overflow-x-auto flex items-center gap-2 no-scrollbar py-1">
+                <div className="flex-1 overflow-x-auto flex items-center gap-2.5 no-scrollbar py-0.5">
                     {winners.length === 0 ? (
-                        <span className="text-xs text-zinc-500">
-                            Belum ada pemenang yang disahkan. Menunggu putaran undian...
+                        <span className="text-xs text-slate-400 font-medium">
+                            Belum ada pemenang yang disahkan. Menunggu putaran undian oleh operator...
                         </span>
                     ) : (
                         winners.slice(0, 8).map((win) => (
                             <div
                                 key={win.id}
-                                className="flex items-center gap-2 px-3 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-xs whitespace-nowrap"
+                                className="flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-50 border border-slate-200 text-xs whitespace-nowrap shadow-2xs"
                             >
                                 <span className="font-mono font-bold text-primary">{win.tnkb}</span>
-                                <span className="text-zinc-300 max-w-[120px] truncate">{win.nama_pemilik}</span>
-                                <Badge variant="secondary" className="text-[10px] px-1.5 py-0">
+                                <span className="text-slate-800 font-medium max-w-[130px] truncate">{win.nama_pemilik}</span>
+                                <Badge variant="secondary" className="text-[10px] px-1.5 py-0 font-bold bg-slate-200/70 text-slate-700">
                                     {win.prize_name}
                                 </Badge>
                             </div>
@@ -376,44 +387,45 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                 </div>
             </footer>
 
-            {/* Fullscreen Celebration Modal */}
+            {/* Fullscreen Celebration Modal in Crisp Light Dialog */}
             {showCelebration && confirmedWinner && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-fadeIn">
-                    <div className="max-w-xl w-full bg-zinc-900 border border-zinc-800 rounded-2xl p-8 md:p-10 text-center shadow-2xl space-y-5">
-                        <div className="size-16 rounded-full bg-primary/10 text-primary mx-auto flex items-center justify-center">
-                            <Trophy className="size-8" />
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4 animate-fadeIn">
+                    <div className="max-w-xl w-full bg-white border border-slate-200 rounded-3xl p-8 md:p-10 text-center shadow-2xl space-y-5 text-slate-900">
+                        <div className="size-16 rounded-2xl bg-primary/10 text-primary mx-auto flex items-center justify-center shadow-xs">
+                            <Trophy size={36} weight="fill" />
                         </div>
 
                         <div className="space-y-1">
-                            <Badge variant="outline" className="text-xs uppercase border-zinc-700 text-zinc-400">
+                            <Badge variant="outline" className="text-xs uppercase font-bold border-amber-200 bg-amber-50 text-amber-700 px-3 py-0.5">
                                 SELAMAT KEPADA PEMENANG
                             </Badge>
-                            <h2 className="text-2xl md:text-3xl font-black text-white uppercase">
+                            <h2 className="text-2xl md:text-4xl font-black text-slate-900 uppercase tracking-tight">
                                 {confirmedWinner.prize_name}
                             </h2>
                         </div>
 
-                        <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-6 space-y-2">
-                            <div className="text-3xl md:text-5xl font-mono font-black tracking-widest text-primary">
+                        <div className="bg-slate-900 border-2 border-slate-800 rounded-2xl p-6 space-y-2 text-white shadow-xl">
+                            <div className="text-4xl md:text-6xl font-mono font-black tracking-widest text-amber-300">
                                 {confirmedWinner.tnkb}
                             </div>
                             <div className="text-xl md:text-2xl font-bold text-white">
                                 {confirmedWinner.nama_pemilik}
                             </div>
-                            <div className="text-xs md:text-sm text-zinc-400 max-w-md mx-auto">
+                            <div className="text-xs md:text-sm text-slate-300 max-w-md mx-auto">
                                 {confirmedWinner.alamat}
                             </div>
                         </div>
 
-                        <div className="flex items-center justify-center gap-1.5 text-xs text-emerald-400 font-medium">
-                            <CheckCircle2 className="size-4" />
-                            <span>DIVERIFIKASI RESMI OLEH NOTARIS, POLISI & DINAS SOSIAL</span>
+                        <div className="flex items-center justify-center gap-1.5 text-xs text-emerald-600 font-bold bg-emerald-50 border border-emerald-200 py-2 rounded-xl">
+                            <CheckCircle size={16} weight="fill" />
+                            <span>DIVERIFIKASI RESMI OLEH NOTARIS, KEPOLISIAN & DINAS SOSIAL</span>
                         </div>
 
                         <Button
                             variant="default"
+                            size="lg"
                             onClick={() => setShowCelebration(false)}
-                            className="mt-2"
+                            className="w-full font-bold shadow-xs mt-2"
                         >
                             Tutup Tampilan Selebrasi
                         </Button>

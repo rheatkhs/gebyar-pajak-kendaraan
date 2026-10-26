@@ -233,46 +233,66 @@ export function NavMain({ items }: { items: NavItem[] }) {
                                                 'ms-auto me-1 h-5 min-w-5 px-1.5 text-xs',
                                             );
 
+                                            const itemUrl = typeof subItem.url === 'string' ? subItem.url : typeof subItem.href === 'string' ? subItem.href : '';
+                                            const isNewTab = subItem.target === '_blank' || ['/operator', '/stage', '/berita-acara'].includes(itemUrl);
+                                            const linkClasses = cn(
+                                                'flex w-full cursor-pointer items-center justify-between',
+                                                urlIsActive(
+                                                    subItem.url ?? subItem.href,
+                                                    currentUrl,
+                                                )
+                                                    ? 'bg-accent'
+                                                    : '',
+                                            );
+                                            const linkContent = (
+                                                <>
+                                                    <span className="flex items-center gap-2.5">
+                                                        {subItem.icon ? (
+                                                            <subItem.icon size={18} className="size-4.5 shrink-0" />
+                                                        ) : (
+                                                            <span className="flex size-4.5 shrink-0 items-center justify-center">
+                                                                <span className="size-1.5 rounded-full bg-muted-foreground/40" />
+                                                            </span>
+                                                        )}
+                                                        <span className="truncate">
+                                                            {subItem.title}
+                                                        </span>
+                                                    </span>
+                                                    {(subItem.badge ||
+                                                        subItem.badgeCount) && (
+                                                        <Badge
+                                                            variant={badge.variant}
+                                                            className={badge.className}
+                                                        >
+                                                            {subItem.badge ||
+                                                                subItem.badgeCount}
+                                                        </Badge>
+                                                    )}
+                                                </>
+                                            );
+
                                             return (
                                                 <DropdownMenuItem
                                                     key={subItem.title}
                                                     asChild
                                                 >
-                                                    <Link
-                                                        href={subItem.url ?? subItem.href}
-                                                        className={cn(
-                                                            'flex w-full cursor-pointer items-center justify-between',
-                                                            urlIsActive(
-                                                                subItem.url ?? subItem.href,
-                                                                currentUrl,
-                                                            )
-                                                                ? 'bg-accent'
-                                                                : '',
-                                                        )}
-                                                    >
-                                                        <span className="flex items-center gap-2.5">
-                                                            {subItem.icon ? (
-                                                                <subItem.icon size={18} className="size-4.5 shrink-0" />
-                                                            ) : (
-                                                                <span className="flex size-4.5 shrink-0 items-center justify-center">
-                                                                    <span className="size-1.5 rounded-full bg-muted-foreground/40" />
-                                                                </span>
-                                                            )}
-                                                            <span className="truncate">
-                                                                {subItem.title}
-                                                            </span>
-                                                        </span>
-                                                        {(subItem.badge ||
-                                                            subItem.badgeCount) && (
-                                                            <Badge
-                                                                variant={badge.variant}
-                                                                className={badge.className}
-                                                            >
-                                                                {subItem.badge ||
-                                                                    subItem.badgeCount}
-                                                            </Badge>
-                                                        )}
-                                                    </Link>
+                                                    {isNewTab ? (
+                                                        <a
+                                                                href={itemUrl}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            className={linkClasses}
+                                                        >
+                                                            {linkContent}
+                                                        </a>
+                                                    ) : (
+                                                        <Link
+                                                            href={subItem.url ?? subItem.href}
+                                                            className={linkClasses}
+                                                        >
+                                                            {linkContent}
+                                                        </Link>
+                                                    )}
                                                 </DropdownMenuItem>
                                             );
                                         })}
@@ -315,6 +335,35 @@ export function NavMain({ items }: { items: NavItem[] }) {
                                                     'ms-auto me-1 h-5 min-w-5 px-1.5 text-xs',
                                                 );
 
+                                                const itemUrl = typeof subItem.url === 'string' ? subItem.url : typeof subItem.href === 'string' ? subItem.href : '';
+                                                const isNewTab = subItem.target === '_blank' || ['/operator', '/stage', '/berita-acara'].includes(itemUrl);
+                                                const subLinkContent = (
+                                                    <>
+                                                        <span className="flex items-center gap-2.5">
+                                                            {subItem.icon ? (
+                                                                <subItem.icon size={18} className="size-4.5 shrink-0" />
+                                                            ) : (
+                                                                <span className="flex size-4.5 shrink-0 items-center justify-center">
+                                                                    <span className="size-1.5 rounded-full bg-muted-foreground/40" />
+                                                                </span>
+                                                            )}
+                                                            <span className="truncate">
+                                                                {subItem.title}
+                                                            </span>
+                                                        </span>
+                                                        {(subItem.badge ||
+                                                            subItem.badgeCount) && (
+                                                            <Badge
+                                                                variant={badge.variant}
+                                                                className={badge.className}
+                                                            >
+                                                                {subItem.badge ||
+                                                                    subItem.badgeCount}
+                                                            </Badge>
+                                                        )}
+                                                    </>
+                                                );
+
                                                 return (
                                                     <SidebarMenuSubItem
                                                         key={subItem.title}
@@ -326,33 +375,23 @@ export function NavMain({ items }: { items: NavItem[] }) {
                                                                 currentUrl,
                                                             )}
                                                         >
-                                                            <Link
-                                                                href={subItem.url ?? subItem.href}
-                                                                className="flex w-full items-center justify-between"
-                                                            >
-                                                                <span className="flex items-center gap-2.5">
-                                                                    {subItem.icon ? (
-                                                                        <subItem.icon size={18} className="size-4.5 shrink-0" />
-                                                                    ) : (
-                                                                        <span className="flex size-4.5 shrink-0 items-center justify-center">
-                                                                            <span className="size-1.5 rounded-full bg-muted-foreground/40" />
-                                                                        </span>
-                                                                    )}
-                                                                    <span className="truncate">
-                                                                        {subItem.title}
-                                                                    </span>
-                                                                </span>
-                                                                {(subItem.badge ||
-                                                                    subItem.badgeCount) && (
-                                                                    <Badge
-                                                                        variant={badge.variant}
-                                                                        className={badge.className}
-                                                                    >
-                                                                        {subItem.badge ||
-                                                                            subItem.badgeCount}
-                                                                    </Badge>
-                                                                )}
-                                                            </Link>
+                                                            {isNewTab ? (
+                                                                <a
+                                                                    href={itemUrl}
+                                                                    target="_blank"
+                                                                    rel="noopener noreferrer"
+                                                                    className="flex w-full items-center justify-between"
+                                                                >
+                                                                    {subLinkContent}
+                                                                </a>
+                                                            ) : (
+                                                                <Link
+                                                                    href={subItem.url ?? subItem.href}
+                                                                    className="flex w-full items-center justify-between"
+                                                                >
+                                                                    {subLinkContent}
+                                                                </Link>
+                                                            )}
                                                         </SidebarMenuSubButton>
                                                     </SidebarMenuSubItem>
                                                 );

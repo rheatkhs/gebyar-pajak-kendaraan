@@ -22,5 +22,6 @@ export type NavItem = {
     badgeCount?: string | number | null;
     badgeColor?: string | null;
     /** Marks the item active for every URL below this prefix (clusters). */
+    target?: string;
     activeMatchPrefix?: string | null;
 };

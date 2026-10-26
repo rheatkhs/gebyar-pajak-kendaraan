@@ -3,27 +3,27 @@ import { Head } from '@inertiajs/react';
 import axios from 'axios';
 import { 
     Trophy, 
-    Award,
+    Medal,
     Play, 
-    Square, 
-    CheckCircle2, 
-    RotateCcw, 
-    ExternalLink, 
+    Stop, 
+    CheckCircle, 
+    ArrowCounterClockwise, 
+    ArrowSquareOut, 
     FileText, 
-    Upload, 
-    AlertTriangle, 
+    UploadSimple, 
+    Warning, 
     Users, 
     ShieldCheck, 
-    Radio, 
-    Volume2, 
-    VolumeX,
-    Trash2,
-    RefreshCw,
-    LayoutDashboard,
+    Broadcast, 
+    SpeakerHigh, 
+    SpeakerSimpleSlash,
+    Trash,
+    ArrowClockwise,
+    House,
     Gift,
     Car,
     Check
-} from 'lucide-react';
+} from '@phosphor-icons/react';
 import type { 
     OperatorPageProps, 
     Prize, 
@@ -366,34 +366,34 @@ export default function Operator({
     };
 
     return (
-        <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
+        <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans">
             <Head title="Panel Operator Undian - Gebyar Pajak Kendaraan" />
 
             {/* Top Navigation Bar in Clean Laravilt / shadcn Header Style */}
-            <header className="border-b border-border bg-card/95 sticky top-0 z-40 px-6 py-3 flex items-center justify-between">
+            <header className="border-b border-slate-200 bg-white sticky top-0 z-40 px-6 py-3.5 flex items-center justify-between shadow-2xs">
                 <div className="flex items-center gap-3">
-                    <div className="size-8 rounded-lg bg-primary text-primary-foreground flex items-center justify-center font-bold">
-                        <Trophy className="size-4" />
+                    <div className="size-9 rounded-xl bg-primary text-primary-foreground flex items-center justify-center font-bold shadow-xs">
+                        <Trophy size={20} weight="fill" />
                     </div>
                     <div>
                         <div className="flex items-center gap-2">
-                            <span className="font-semibold text-sm text-foreground">Panel Operator Undian</span>
-                            <Badge variant="outline" className="text-[10px] uppercase font-mono">
+                            <span className="font-extrabold text-sm text-slate-900">Panel Operator Undian</span>
+                            <Badge variant="outline" className="text-[10px] uppercase font-mono font-bold bg-slate-100 border-slate-200 text-slate-700">
                                 Monitor 1
                             </Badge>
                         </div>
-                        <p className="text-xs text-muted-foreground">Pemerintah Kota Pekalongan · Bapenda & UPPD Samsat</p>
+                        <p className="text-xs text-slate-500 font-medium">Pemerintah Kota Pekalongan · Bapenda & UPPD Samsat</p>
                     </div>
                 </div>
 
                 <div className="flex items-center gap-2">
                     {/* Stage status indicator */}
-                    <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md border text-xs font-medium ${
+                    <div className={`flex items-center gap-1.5 px-3 py-1 rounded-lg border text-xs font-semibold ${
                         stageConnected 
-                            ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-500 dark:text-emerald-400' 
-                            : 'bg-amber-500/10 border-amber-500/30 text-amber-500 dark:text-amber-400'
+                            ? 'bg-emerald-50 border-emerald-200 text-emerald-700' 
+                            : 'bg-amber-50 border-amber-200 text-amber-700'
                     }`}>
-                        <Radio className={`size-3.5 ${stageConnected ? 'animate-pulse' : ''}`} />
+                        <Broadcast size={16} weight="bold" className={stageConnected ? 'animate-pulse text-emerald-600' : 'text-amber-600'} />
                         <span>{stageConnected ? 'Layar Panggung Terhubung' : 'Layar Panggung Standby'}</span>
                     </div>
 
@@ -405,31 +405,32 @@ export default function Operator({
                             const muted = sound.toggleMute();
                             setIsMuted(muted);
                         }}
+                        className="bg-white border-slate-200 text-slate-700 hover:bg-slate-100 shadow-2xs"
                         title={isMuted ? 'Nyalakan Audio' : 'Bisukan Audio'}
                     >
-                        {isMuted ? <VolumeX className="size-4 text-destructive" /> : <Volume2 className="size-4 text-emerald-500" />}
+                        {isMuted ? <SpeakerSimpleSlash size={18} className="text-destructive" /> : <SpeakerHigh size={18} className="text-emerald-600" />}
                     </Button>
 
                     {/* Open Monitor 2 link */}
-                    <Button variant="default" size="sm" asChild>
-                        <a href="/stage" target="_blank" rel="noreferrer">
-                            <ExternalLink className="size-3.5" />
+                    <Button variant="default" size="sm" asChild className="shadow-xs font-semibold">
+                        <a href="/stage" target="_blank" rel="noopener noreferrer">
+                            <ArrowSquareOut size={16} weight="bold" />
                             <span>Buka Layar Panggung</span>
                         </a>
                     </Button>
 
                     {/* Admin Panel Link */}
-                    <Button variant="outline" size="sm" asChild>
-                        <a href="/admin" target="_blank" rel="noreferrer">
-                            <LayoutDashboard className="size-3.5" />
+                    <Button variant="outline" size="sm" asChild className="bg-white border-slate-200 text-slate-700 hover:bg-slate-100 shadow-2xs font-medium">
+                        <a href="/admin" target="_blank" rel="noopener noreferrer">
+                            <House size={16} />
                             <span>Admin Panel</span>
                         </a>
                     </Button>
 
                     {/* Berita Acara */}
-                    <Button variant="outline" size="sm" asChild>
-                        <a href="/berita-acara" target="_blank" rel="noreferrer">
-                            <FileText className="size-3.5" />
+                    <Button variant="outline" size="sm" asChild className="bg-white border-slate-200 text-slate-700 hover:bg-slate-100 shadow-2xs font-medium">
+                        <a href="/berita-acara" target="_blank" rel="noopener noreferrer">
+                            <FileText size={16} />
                             <span>Berita Acara</span>
                         </a>
                     </Button>
@@ -443,7 +444,7 @@ export default function Operator({
                         ? 'bg-destructive text-destructive-foreground border-destructive'
                         : 'bg-emerald-600 text-white border-emerald-700'
                 }`}>
-                    {statusMessage.type === 'error' ? <AlertTriangle className="size-4" /> : <CheckCircle2 className="size-4" />}
+                    {statusMessage.type === 'error' ? <Warning size={18} weight="fill" /> : <CheckCircle size={18} weight="fill" />}
                     <span>{statusMessage.text}</span>
                 </div>
             )}
@@ -461,8 +462,8 @@ export default function Operator({
                                 <CardTitle className="text-sm font-semibold">Data Kupon Wajib Pajak</CardTitle>
                                 <CardDescription className="text-xs">Database undian aktif</CardDescription>
                             </div>
-                            <Button variant="outline" size="sm" onClick={() => setShowImportModal(true)}>
-                                <Upload className="size-3.5" />
+                            <Button variant="outline" size="sm" onClick={() => setShowImportModal(true)} className="bg-white border-slate-200 text-slate-700 hover:bg-slate-100 shadow-2xs">
+                                <UploadSimple size={16} />
                                 <span>Impor Excel</span>
                             </Button>
                         </CardHeader>
@@ -495,7 +496,7 @@ export default function Operator({
                         <CardHeader className="pb-3 border-b border-border">
                             <div className="flex items-center justify-between">
                                 <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                                    <Trophy className="size-4 text-primary" />
+                                    <Trophy size={18} weight="fill" className="text-primary" />
                                     <span>Daftar Alokasi Hadiah</span>
                                 </CardTitle>
                                 <span className="text-xs text-muted-foreground">Pilih untuk diundi</span>
@@ -593,7 +594,7 @@ export default function Operator({
                                 {isRolling ? (
                                     <div className="space-y-3">
                                         <div className="inline-flex size-10 items-center justify-center rounded-full bg-primary/10 text-primary animate-spin">
-                                            <RefreshCw className="size-5" />
+                                            <ArrowClockwise size={22} weight="bold" />
                                         </div>
                                         <div className="text-lg font-bold text-primary tracking-wide animate-pulse">
                                             SEDANG MENGACAK DI LAYAR PANGGUNG...
@@ -619,7 +620,7 @@ export default function Operator({
                                     </div>
                                 ) : (
                                     <div className="space-y-2 text-muted-foreground">
-                                        <Trophy className="size-8 mx-auto opacity-30 text-muted-foreground" />
+                                        <Trophy size={36} weight="duotone" className="mx-auto opacity-30 text-slate-400" />
                                         <p className="font-semibold text-sm text-foreground">Siap Memulai Pengundian</p>
                                         <p className="text-xs text-muted-foreground">
                                             Pilih hadiah dari daftar sebelah kiri, kemudian klik tombol <strong className="text-foreground">Mulai Putar Roll</strong> di bawah.
@@ -637,7 +638,7 @@ export default function Operator({
                                     disabled={isRolling || loadingDraw || (selectedPrize?.remaining_quantity ?? 0) <= 0}
                                     className="font-semibold"
                                 >
-                                    <Play className="size-4" />
+                                    <Play size={16} weight="fill" />
                                     <span>{loadingDraw ? 'Mengundi...' : 'Mulai Putar Roll'}</span>
                                 </Button>
 
@@ -648,7 +649,7 @@ export default function Operator({
                                     disabled={!isRolling}
                                     className="font-semibold"
                                 >
-                                    <Square className="size-4" />
+                                    <Stop size={16} weight="fill" />
                                     <span>Hentikan & Kunci</span>
                                 </Button>
 
@@ -659,7 +660,7 @@ export default function Operator({
                                     disabled={!currentCandidate || isRolling || confirmingWinner}
                                     className="font-semibold bg-emerald-600 text-white hover:bg-emerald-500 disabled:opacity-50"
                                 >
-                                    <CheckCircle2 className="size-4" />
+                                    <CheckCircle size={16} weight="fill" />
                                     <span>{confirmingWinner ? 'Mengesahkan...' : 'Sahkan Pemenang'}</span>
                                 </Button>
 
@@ -669,7 +670,7 @@ export default function Operator({
                                     onClick={handleCancelRoll}
                                     disabled={!currentCandidate && !isRolling}
                                 >
-                                    <RotateCcw className="size-4" />
+                                    <ArrowCounterClockwise size={16} weight="bold" />
                                     <span>Undi Ulang</span>
                                 </Button>
                             </div>
@@ -681,7 +682,7 @@ export default function Operator({
                         <CardHeader className="pb-3 border-b border-border">
                             <div className="flex items-center justify-between">
                                 <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
-                                    <ShieldCheck className="size-4 text-emerald-500" />
+                                    <ShieldCheck size={18} weight="fill" className="text-emerald-600" />
                                     <span>Verifikasi Saksi & Notaris</span>
                                 </CardTitle>
                                 <span className="text-xs text-muted-foreground">Kelengkapan legalitas Berita Acara</span>
@@ -734,7 +735,7 @@ export default function Operator({
                         <CardHeader className="pb-3 border-b border-border flex flex-row items-center justify-between">
                             <div>
                                 <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                                    <Award className="size-4 text-primary" />
+                                    <Medal size={18} weight="fill" className="text-primary" />
                                     <span>Daftar Pemenang Sah ({recentWinners.length})</span>
                                 </CardTitle>
                                 <CardDescription className="text-xs">Tercatat resmi dalam Berita Acara Notaris</CardDescription>
@@ -751,7 +752,7 @@ export default function Operator({
                                 </Button>
                                 <Button variant="outline" size="sm" asChild>
                                     <a href="/berita-acara/pdf">
-                                        <FileText className="size-3.5" />
+                                        <FileText size={16} />
                                         <span>Cetak PDF</span>
                                     </a>
                                 </Button>
@@ -791,7 +792,7 @@ export default function Operator({
                                                             className="text-muted-foreground hover:text-destructive size-7 p-0"
                                                             title="Batalkan Pemenang"
                                                         >
-                                                            <Trash2 className="size-3.5" />
+                                                            <Trash size={16} />
                                                         </Button>
                                                     </TableCell>
                                                 </TableRow>
@@ -808,11 +809,11 @@ export default function Operator({
 
             {/* Import Modal */}
             {showImportModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
                     <Card className="max-w-md w-full shadow-2xl">
                         <CardHeader className="flex flex-row items-center justify-between pb-3 border-b border-border">
                             <CardTitle className="text-base font-semibold flex items-center gap-2">
-                                <Upload className="size-4 text-primary" />
+                                <UploadSimple size={18} weight="bold" className="text-primary" />
                                 <span>Impor Data Wajib Pajak</span>
                             </CardTitle>
                             <Button variant="ghost" size="sm" onClick={() => setShowImportModal(false)} className="size-7 p-0">
@@ -862,11 +863,11 @@ export default function Operator({
 
             {/* Reset Modal */}
             {showResetModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
                     <Card className="max-w-md w-full shadow-2xl border-destructive/40">
                         <CardHeader className="pb-3 border-b border-border">
                             <CardTitle className="text-base font-semibold text-destructive flex items-center gap-2">
-                                <AlertTriangle className="size-4" />
+                                <Warning size={20} weight="fill" />
                                 <span>Konfirmasi Reset Pemenang</span>
                             </CardTitle>
                         </CardHeader>
