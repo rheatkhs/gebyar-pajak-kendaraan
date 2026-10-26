@@ -145,9 +145,10 @@
 
     <div class="header">
         <h3>Pemerintah Kota Pekalongan</h3>
-        <h2>Badan Pengelola Pendapatan, Keuangan & Aset Daerah</h2>
-        <p>Bekerjasama dengan Unit Pelaksana Pendapatan Daerah (UPPD) / Samsat Kota Pekalongan</p>
-        <p>Jalan Sriwijaya No. 1, Bendan, Kec. Pekalongan Barat, Kota Pekalongan, Jawa Tengah</p>
+        <h2>Badan Pengelola Keuangan dan Aset Daerah (BPKAD) Kota Pekalongan</h2>
+        <p>Jl. Sriwijaya No.44, Podosugih, Kec. Pekalongan Bar., Kota Pekalongan, Jawa Tengah 51111</p>
+        <p>Bekerjasama dengan <strong>UPPD/SAMSAT KOTA PEKALONGAN</strong></p>
+        <p>Jl. Gajah Mada Bar. No.125, Tirto, Kec. Pekalongan Bar., Kota Pekalongan, Jawa Tengah 51118</p>
     </div>
 
     <div class="title">

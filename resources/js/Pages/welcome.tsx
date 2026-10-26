@@ -95,7 +95,7 @@ export default function Welcome() {
                                 PEKALONGAN 2026
                             </span>
                         </h1>
-                        <p className="text-xs text-slate-400">Bappenda Kota Pekalongan & UPPD Samsat</p>
+                        <p className="text-xs text-slate-400">BPKAD KOTA PEKALONGAN & UPPD/SAMSAT KOTA PEKALONGAN</p>
                     </div>
                 </div>
 

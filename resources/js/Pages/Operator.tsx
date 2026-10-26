@@ -382,7 +382,7 @@ export default function Operator({
                                 Monitor 1
                             </Badge>
                         </div>
-                        <p className="text-xs text-slate-500 font-medium">Pemerintah Kota Pekalongan · Bapenda & UPPD Samsat</p>
+                        <p className="text-xs text-slate-500 font-medium">Pemerintah Kota Pekalongan · BPKAD KOTA PEKALONGAN & UPPD/SAMSAT KOTA PEKALONGAN</p>
                     </div>
                 </div>
 

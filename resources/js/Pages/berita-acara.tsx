@@ -84,10 +84,16 @@ export default function BeritaAcara({
                             PEMERINTAH KOTA PEKALONGAN
                         </h2>
                         <h1 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-foreground">
-                            BADAN PENDAPATAN DAERAH (BAPENDA)
+                            BADAN PENGELOLA KEUANGAN DAN ASET DAERAH (BPKAD) KOTA PEKALONGAN
                         </h1>
                         <p className="text-xs text-muted-foreground">
-                            Jl. Nusantara No. 1, Kota Pekalongan &bull; Telp. (0285) 421000 &bull; Website: bapenda.pekalongankota.go.id
+                            Jl. Sriwijaya No.44, Podosugih, Kec. Pekalongan Bar., Kota Pekalongan, Jawa Tengah 51111 &bull; Website: bpkad.pekalongankota.go.id
+                        </p>
+                        <p className="text-xs font-bold text-foreground pt-1">
+                            Bekerjasama dengan UPPD/SAMSAT KOTA PEKALONGAN
+                        </p>
+                        <p className="text-xs text-muted-foreground">
+                            Jl. Gajah Mada Bar. No.125, Tirto, Kec. Pekalongan Bar., Kota Pekalongan, Jawa Tengah 51118
                         </p>
                     </div>
 
@@ -105,7 +111,7 @@ export default function BeritaAcara({
                     <div className="text-xs sm:text-sm text-foreground/90 leading-relaxed text-justify space-y-2">
                         <p>
                             Pada hari ini, <strong>{eventDate}</strong> bertempat di Ruang Utama Pemerintah Kota Pekalongan,
-                            telah dilaksanakan Pengundian Hadiah <strong>Gebyar Pajak Kendaraan Bermotor</strong> Tahun Anggaran {new Date().getFullYear()} dengan disaksikan oleh pihak Notaris, Kepolisian, Dinas Sosial, dan Pejabat Bapenda.
+                            telah dilaksanakan Pengundian Hadiah <strong>Gebyar Pajak Kendaraan Bermotor</strong> Tahun Anggaran {new Date().getFullYear()} dengan disaksikan oleh pihak Notaris, Kepolisian, Dinas Sosial, dan Pejabat BPKAD Kota Pekalongan.
                         </p>
                         <p>
                             Pengundian dilaksanakan secara terbuka, transparan, dan menggunakan sistem pengacakan digital
@@ -200,10 +206,10 @@ export default function BeritaAcara({
                             </div>
 
                             <div className="space-y-16">
-                                <span className="text-xs font-semibold text-muted-foreground">Kepala Bapenda</span>
+                                <span className="text-xs font-semibold text-muted-foreground">Kepala BPKAD</span>
                                 <div>
                                     <div className="border-b border-foreground/60 w-32 mx-auto" />
-                                    <span className="text-[11px] text-muted-foreground mt-1 block">Bapenda Kota Pekalongan</span>
+                                    <span className="text-[11px] text-muted-foreground mt-1 block">BPKAD Kota Pekalongan</span>
                                 </div>
                             </div>
                         </div>
