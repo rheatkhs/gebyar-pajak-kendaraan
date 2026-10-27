@@ -2,10 +2,6 @@
 
 namespace App\Laravilt\Admin\Resources\DrawLog\Table;
 
-use Laravilt\Actions\BulkActionGroup;
-use Laravilt\Actions\DeleteAction;
-use Laravilt\Actions\DeleteBulkAction;
-use Laravilt\Actions\EditAction;
 use Laravilt\Actions\ViewAction;
 use Laravilt\Tables\Columns\TextColumn;
 use Laravilt\Tables\Table;
@@ -40,14 +36,8 @@ class DrawLogTable
             ])
             ->recordActions([
                 ViewAction::make(),
-                EditAction::make(),
-                DeleteAction::make(),
             ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ])
+            ->toolbarActions([])
             ->defaultSort('created_at', 'desc')
             ->paginated([10, 25, 50, 100])
             ->searchable();

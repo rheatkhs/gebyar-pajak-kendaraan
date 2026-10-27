@@ -1,8 +1,8 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../../../../wayfinder'
 /**
-* @see \App\Laravilt\Admin\Resources\DrawLog\Pages\EditDrawLog::create
- * @see app/Laravilt/Admin/Resources/DrawLog/Pages/EditDrawLog.php:86
- * @route '/admin/draw-log/{record}/edit'
+* @see \App\Laravilt\Admin\Resources\ActivityLog\Pages\ViewActivityLog::create
+ * @see app/Laravilt/Admin/Resources/ActivityLog/Pages/ViewActivityLog.php:80
+ * @route '/admin/activity-log/{record}'
  */
 export const create = (args: { record: string | number } | [record: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: create.url(args, options),
@@ -11,13 +11,13 @@ export const create = (args: { record: string | number } | [record: string | num
 
 create.definition = {
     methods: ["get","head"],
-    url: '/admin/draw-log/{record}/edit',
+    url: '/admin/activity-log/{record}',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see \App\Laravilt\Admin\Resources\DrawLog\Pages\EditDrawLog::create
- * @see app/Laravilt/Admin/Resources/DrawLog/Pages/EditDrawLog.php:86
- * @route '/admin/draw-log/{record}/edit'
+* @see \App\Laravilt\Admin\Resources\ActivityLog\Pages\ViewActivityLog::create
+ * @see app/Laravilt/Admin/Resources/ActivityLog/Pages/ViewActivityLog.php:80
+ * @route '/admin/activity-log/{record}'
  */
 create.url = (args: { record: string | number } | [record: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -43,18 +43,18 @@ create.url = (args: { record: string | number } | [record: string | number ] | s
 }
 
 /**
-* @see \App\Laravilt\Admin\Resources\DrawLog\Pages\EditDrawLog::create
- * @see app/Laravilt/Admin/Resources/DrawLog/Pages/EditDrawLog.php:86
- * @route '/admin/draw-log/{record}/edit'
+* @see \App\Laravilt\Admin\Resources\ActivityLog\Pages\ViewActivityLog::create
+ * @see app/Laravilt/Admin/Resources/ActivityLog/Pages/ViewActivityLog.php:80
+ * @route '/admin/activity-log/{record}'
  */
 create.get = (args: { record: string | number } | [record: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: create.url(args, options),
     method: 'get',
 })
 /**
-* @see \App\Laravilt\Admin\Resources\DrawLog\Pages\EditDrawLog::create
- * @see app/Laravilt/Admin/Resources/DrawLog/Pages/EditDrawLog.php:86
- * @route '/admin/draw-log/{record}/edit'
+* @see \App\Laravilt\Admin\Resources\ActivityLog\Pages\ViewActivityLog::create
+ * @see app/Laravilt/Admin/Resources/ActivityLog/Pages/ViewActivityLog.php:80
+ * @route '/admin/activity-log/{record}'
  */
 create.head = (args: { record: string | number } | [record: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: create.url(args, options),
@@ -62,9 +62,9 @@ create.head = (args: { record: string | number } | [record: string | number ] | 
 })
 
     /**
-* @see \App\Laravilt\Admin\Resources\DrawLog\Pages\EditDrawLog::create
- * @see app/Laravilt/Admin/Resources/DrawLog/Pages/EditDrawLog.php:86
- * @route '/admin/draw-log/{record}/edit'
+* @see \App\Laravilt\Admin\Resources\ActivityLog\Pages\ViewActivityLog::create
+ * @see app/Laravilt/Admin/Resources/ActivityLog/Pages/ViewActivityLog.php:80
+ * @route '/admin/activity-log/{record}'
  */
     const createForm = (args: { record: string | number } | [record: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
         action: create.url(args, options),
@@ -72,18 +72,18 @@ create.head = (args: { record: string | number } | [record: string | number ] | 
     })
 
             /**
-* @see \App\Laravilt\Admin\Resources\DrawLog\Pages\EditDrawLog::create
- * @see app/Laravilt/Admin/Resources/DrawLog/Pages/EditDrawLog.php:86
- * @route '/admin/draw-log/{record}/edit'
+* @see \App\Laravilt\Admin\Resources\ActivityLog\Pages\ViewActivityLog::create
+ * @see app/Laravilt/Admin/Resources/ActivityLog/Pages/ViewActivityLog.php:80
+ * @route '/admin/activity-log/{record}'
  */
         createForm.get = (args: { record: string | number } | [record: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: create.url(args, options),
             method: 'get',
         })
             /**
-* @see \App\Laravilt\Admin\Resources\DrawLog\Pages\EditDrawLog::create
- * @see app/Laravilt/Admin/Resources/DrawLog/Pages/EditDrawLog.php:86
- * @route '/admin/draw-log/{record}/edit'
+* @see \App\Laravilt\Admin\Resources\ActivityLog\Pages\ViewActivityLog::create
+ * @see app/Laravilt/Admin/Resources/ActivityLog/Pages/ViewActivityLog.php:80
+ * @route '/admin/activity-log/{record}'
  */
         createForm.head = (args: { record: string | number } | [record: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
             action: create.url(args, {
@@ -96,6 +96,6 @@ create.head = (args: { record: string | number } | [record: string | number ] | 
         })
     
     create.form = createForm
-const EditDrawLog = { create }
+const ViewActivityLog = { create }
 
-export default EditDrawLog
+export default ViewActivityLog

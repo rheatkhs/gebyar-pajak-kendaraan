@@ -5,10 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 
 class Participant extends Model
 {
-    use HasFactory;
+    use HasFactory, LogsActivity;
 
     protected $fillable = [
         'tnkb',
@@ -20,6 +22,16 @@ class Participant extends Model
     protected $casts = [
         'is_winner' => 'boolean',
     ];
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logFillable()
+            ->logOnlyDirty()
+            ->dontLogEmptyChanges()
+            ->useLogName('Wajib Pajak')
+            ->setDescriptionForEvent(fn (string $eventName) => "Data Wajib Pajak '{$this->tnkb}' telah di-{$eventName}");
+    }
 
     public function winners(): HasMany
     {

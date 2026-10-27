@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\ActivityLog;
+use App\Models\DrawLog;
 use App\Models\Participant;
 use App\Models\Prize;
 use App\Models\User;
@@ -30,6 +32,32 @@ class LotterySystemTest extends TestCase
 
         $stageResponse = $this->get('/stage');
         $stageResponse->assertStatus(200);
+    }
+
+    public function test_audit_trail_pages_load_successfully(): void
+    {
+        $admin = User::factory()->create();
+        $activityLog = ActivityLog::create([
+            'log_name' => 'Test',
+            'description' => 'Test Activity',
+        ]);
+
+        $activityLogResponse = $this->actingAs($admin)->get('/admin/activity-log');
+        $activityLogResponse->assertStatus(200);
+
+        $activityLogViewResponse = $this->actingAs($admin)->get("/admin/activity-log/{$activityLog->id}");
+        $activityLogViewResponse->assertStatus(200);
+
+        $drawLog = DrawLog::create([
+            'action' => 'TEST_DRAW',
+            'payload' => ['test' => true],
+        ]);
+
+        $drawLogResponse = $this->actingAs($admin)->get('/admin/draw-log');
+        $drawLogResponse->assertStatus(200);
+
+        $drawLogViewResponse = $this->actingAs($admin)->get("/admin/draw-log/{$drawLog->id}");
+        $drawLogViewResponse->assertStatus(200);
     }
 
     public function test_csprng_draw_and_winner_confirmation_lifecycle(): void

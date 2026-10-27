@@ -5,10 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 
 class Winner extends Model
 {
-    use HasFactory;
+    use HasFactory, LogsActivity;
 
     protected $fillable = [
         'prize_id',
@@ -27,6 +29,16 @@ class Winner extends Model
         'drawn_at' => 'datetime',
         'is_confirmed' => 'boolean',
     ];
+
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logFillable()
+            ->logOnlyDirty()
+            ->dontLogEmptyChanges()
+            ->useLogName('Pemenang')
+            ->setDescriptionForEvent(fn (string $eventName) => "Data Pemenang '{$this->tnkb}' telah di-{$eventName}");
+    }
 
     public function prize(): BelongsTo
     {

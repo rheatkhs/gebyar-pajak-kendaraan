@@ -13,7 +13,8 @@
         "laravel/tinker": "^3.0",
         "laravel/wayfinder": "^0.1.23",
         "laravilt/laravilt": "^1.1",
-        "openspout/openspout": "^5.12"
+        "openspout/openspout": "^5.12",
+        "spatie/laravel-activitylog": "^5.1"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",

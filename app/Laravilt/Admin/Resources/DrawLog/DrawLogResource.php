@@ -4,8 +4,6 @@ namespace App\Laravilt\Admin\Resources\DrawLog;
 
 use App\Laravilt\Admin\Resources\DrawLog\Form\DrawLogForm;
 use App\Laravilt\Admin\Resources\DrawLog\InfoList\DrawLogInfoList;
-use App\Laravilt\Admin\Resources\DrawLog\Pages\CreateDrawLog;
-use App\Laravilt\Admin\Resources\DrawLog\Pages\EditDrawLog;
 use App\Laravilt\Admin\Resources\DrawLog\Pages\ListDrawLog;
 use App\Laravilt\Admin\Resources\DrawLog\Pages\ViewDrawLog;
 use App\Laravilt\Admin\Resources\DrawLog\Table\DrawLogTable;
@@ -26,13 +24,13 @@ class DrawLogResource extends Resource
 
     protected static int $navigationSort = 1;
 
-    protected static ?string $label = 'Log Undian';
+    protected static ?string $label = 'Audit Undian';
 
-    protected static ?string $pluralLabel = 'Audit & Riwayat Undian';
+    protected static ?string $pluralLabel = 'Audit Undian';
 
     public static function getNavigationLabel(): string
     {
-        return 'Audit & Riwayat Undian';
+        return 'Audit Undian';
     }
 
     public static function form(Schema $schema): Schema
@@ -54,8 +52,6 @@ class DrawLogResource extends Resource
     {
         return [
             'list' => ListDrawLog::route('/'),
-            'create' => CreateDrawLog::route('/create'),
-            'edit' => EditDrawLog::route('/{record}/edit'),
             'view' => ViewDrawLog::route('/{record}'),
         ];
     }

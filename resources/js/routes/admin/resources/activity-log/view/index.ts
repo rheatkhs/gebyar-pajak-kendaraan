@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../../wayfinder'
 /**
  * @see vendor/laravilt/panel/src/PanelServiceProvider.php:1421
- * @route '/admin/draw-log/{record}/edit'
+ * @route '/admin/activity-log/{record}'
  */
 export const store = (args: { record: string | number } | [record: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: store.url(args, options),
@@ -10,12 +10,12 @@ export const store = (args: { record: string | number } | [record: string | numb
 
 store.definition = {
     methods: ["post"],
-    url: '/admin/draw-log/{record}/edit',
+    url: '/admin/activity-log/{record}',
 } satisfies RouteDefinition<["post"]>
 
 /**
  * @see vendor/laravilt/panel/src/PanelServiceProvider.php:1421
- * @route '/admin/draw-log/{record}/edit'
+ * @route '/admin/activity-log/{record}'
  */
 store.url = (args: { record: string | number } | [record: string | number ] | string | number, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
@@ -42,7 +42,7 @@ store.url = (args: { record: string | number } | [record: string | number ] | st
 
 /**
  * @see vendor/laravilt/panel/src/PanelServiceProvider.php:1421
- * @route '/admin/draw-log/{record}/edit'
+ * @route '/admin/activity-log/{record}'
  */
 store.post = (args: { record: string | number } | [record: string | number ] | string | number, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: store.url(args, options),
@@ -51,7 +51,7 @@ store.post = (args: { record: string | number } | [record: string | number ] | s
 
     /**
  * @see vendor/laravilt/panel/src/PanelServiceProvider.php:1421
- * @route '/admin/draw-log/{record}/edit'
+ * @route '/admin/activity-log/{record}'
  */
     const storeForm = (args: { record: string | number } | [record: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
         action: store.url(args, options),
@@ -60,7 +60,7 @@ store.post = (args: { record: string | number } | [record: string | number ] | s
 
             /**
  * @see vendor/laravilt/panel/src/PanelServiceProvider.php:1421
- * @route '/admin/draw-log/{record}/edit'
+ * @route '/admin/activity-log/{record}'
  */
         storeForm.post = (args: { record: string | number } | [record: string | number ] | string | number, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
             action: store.url(args, options),
@@ -68,8 +68,8 @@ store.post = (args: { record: string | number } | [record: string | number ] | s
         })
     
     store.form = storeForm
-const edit = {
+const view = {
     store: Object.assign(store, store),
 }
 
-export default edit
+export default view
