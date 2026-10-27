@@ -379,8 +379,7 @@ export default function Operator({
             <div className="flex flex-1 flex-col gap-4 p-4">
                 {/* Page Header (Consistent with Laravilt style, no border line) */}
                 <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-3">
-                        <Faders size={26} weight="bold" className="text-muted-foreground" />
+                    <div>
                         <h2 className="text-2xl font-bold tracking-tight text-foreground">
                             Ruang Operator
                         </h2>
@@ -439,42 +438,6 @@ export default function Operator({
                 {/* Left Column: Stats & Prize Selector (4 cols) */}
                 <div className="col-span-12 lg:col-span-4 flex flex-col gap-6">
                     
-                    {/* Stats Widget (Laravilt Dashboard Widget Style) */}
-                    <Card>
-                        <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-                            <div>
-                                <CardTitle className="text-sm font-semibold">Data Kupon Wajib Pajak</CardTitle>
-                                <CardDescription className="text-xs">Database undian aktif</CardDescription>
-                            </div>
-                            <Button variant="outline" size="sm" onClick={() => setShowImportModal(true)} className="bg-white border-slate-200 text-slate-700 hover:bg-slate-100 shadow-2xs">
-                                <UploadSimple size={16} />
-                                <span>Impor Excel</span>
-                            </Button>
-                        </CardHeader>
-                        <CardContent>
-                            <div className="grid grid-cols-3 gap-2 pt-2">
-                                <div className="rounded-lg border border-border p-3 text-center">
-                                    <div className="text-[11px] text-muted-foreground">Total Kupon</div>
-                                    <div className="text-xl font-bold font-mono mt-1 text-foreground">
-                                        {stats.total_participants.toLocaleString('id-ID')}
-                                    </div>
-                                </div>
-                                <div className="rounded-lg border border-border p-3 text-center">
-                                    <div className="text-[11px] text-emerald-500">Tersedia</div>
-                                    <div className="text-xl font-bold font-mono mt-1 text-emerald-500">
-                                        {stats.eligible_count.toLocaleString('id-ID')}
-                                    </div>
-                                </div>
-                                <div className="rounded-lg border border-border p-3 text-center">
-                                    <div className="text-[11px] text-primary">Pemenang</div>
-                                    <div className="text-xl font-bold font-mono mt-1 text-primary">
-                                        {stats.winner_count.toLocaleString('id-ID')}
-                                    </div>
-                                </div>
-                            </div>
-                        </CardContent>
-                    </Card>
-
                     {/* Prize List Widget */}
                     <Card className="flex-1 flex flex-col">
                         <CardHeader className="pb-3 border-b border-border">
@@ -735,18 +698,20 @@ export default function Operator({
 
             {/* Import Excel Dialog */}
             <Dialog open={showImportModal} onOpenChange={setShowImportModal}>
-                <DialogContent>
-                    <DialogHeader>
-                        <DialogTitle className="flex items-center gap-2 text-primary font-bold">
-                            <UploadSimple size={20} weight="bold" />
-                            <span>Impor Data Wajib Pajak</span>
+                <DialogContent className="max-w-md">
+                    <DialogHeader className="text-center sm:text-center">
+                        <div className="mx-auto mb-3 flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary">
+                            <UploadSimple size={26} weight="bold" />
+                        </div>
+                        <DialogTitle className="text-center text-lg font-bold text-foreground">
+                            Impor Data Wajib Pajak
                         </DialogTitle>
-                        <DialogDescription>
-                            Unggah berkas Excel (.xlsx, .xls, .csv) yang berisi data nomor polisi/TNKB, nama pemilik, dan alamat wajib pajak.
+                        <DialogDescription className="text-center text-xs text-muted-foreground leading-relaxed mt-1">
+                            Unggah berkas Excel (.xlsx, .xls, .csv) yang berisi data nomor plat (TNKB), nama pemilik, dan alamat.
                         </DialogDescription>
                     </DialogHeader>
-                    <form onSubmit={handleUploadExcel} className="space-y-4">
-                        <div className="space-y-1.5 pt-2">
+                    <form onSubmit={handleUploadExcel} className="space-y-4 pt-1">
+                        <div className="space-y-1.5 text-start">
                             <label className="text-xs font-semibold text-foreground">Pilih Berkas Excel</label>
                             <Input
                                 type="file"
@@ -759,7 +724,7 @@ export default function Operator({
                             </p>
                         </div>
 
-                        <label className="flex items-center gap-2.5 p-3 rounded-lg border border-border bg-muted/20 cursor-pointer">
+                        <label className="flex items-center gap-2.5 p-3 rounded-lg border border-border bg-muted/20 cursor-pointer text-start">
                             <input
                                 type="checkbox"
                                 checked={truncateOnImport}
@@ -772,11 +737,11 @@ export default function Operator({
                             </div>
                         </label>
 
-                        <DialogFooter className="pt-2">
-                            <Button type="button" variant="outline" size="sm" onClick={() => setShowImportModal(false)}>
+                        <DialogFooter className="sm:justify-center gap-3 pt-2">
+                            <Button type="button" variant="outline" className="px-6" onClick={() => setShowImportModal(false)}>
                                 Batal
                             </Button>
-                            <Button type="submit" variant="default" size="sm" disabled={importLoading || !importFile}>
+                            <Button type="submit" variant="default" className="px-6" disabled={importLoading || !importFile}>
                                 {importLoading ? 'Memproses...' : 'Mulai Impor'}
                             </Button>
                         </DialogFooter>
@@ -784,70 +749,76 @@ export default function Operator({
                 </DialogContent>
             </Dialog>
 
-            {/* Reset All Winners Dialog */}
+            {/* Reset All Winners Dialog (Exact layout of Image #1) */}
             <Dialog open={showResetModal} onOpenChange={setShowResetModal}>
-                <DialogContent className="border-destructive/40">
-                    <DialogHeader>
-                        <DialogTitle className="flex items-center gap-2 text-destructive font-bold">
-                            <Warning size={20} weight="fill" />
-                            <span>Konfirmasi Reset Seluruh Pemenang</span>
+                <DialogContent className="max-w-md">
+                    <DialogHeader className="text-center sm:text-center">
+                        <div className="mx-auto mb-3 flex size-14 items-center justify-center rounded-full bg-destructive/10 text-destructive">
+                            <Trash size={26} weight="bold" />
+                        </div>
+                        <DialogTitle className="text-center text-lg font-bold text-foreground">
+                            Konfirmasi Reset Pemenang
                         </DialogTitle>
-                        <DialogDescription className="leading-relaxed text-xs">
-                            Apakah Anda yakin ingin menghapus SELURUH daftar pemenang yang sudah sah? Seluruh kuota hadiah akan dikembalikan ke jumlah awal, dan peserta yang pernah menang akan kembali memenuhi syarat undian.
+                        <DialogDescription className="text-center text-xs text-muted-foreground leading-relaxed mt-1">
+                            Apakah Anda yakin ingin menghapus seluruh data pemenang yang sudah sah? Tindakan ini tidak dapat dibatalkan dan seluruh kuota hadiah akan dikembalikan.
                         </DialogDescription>
                     </DialogHeader>
-                    <DialogFooter>
-                        <Button variant="outline" size="sm" onClick={() => setShowResetModal(false)}>
+                    <DialogFooter className="sm:justify-center gap-3 mt-4">
+                        <Button variant="outline" className="px-6" onClick={() => setShowResetModal(false)}>
                             Batal
                         </Button>
-                        <Button variant="destructive" size="sm" onClick={handleResetAllWinners}>
-                            Ya, Reset Seluruh Pemenang
+                        <Button variant="destructive" className="px-6" onClick={handleResetAllWinners}>
+                            Konfirmasi
                         </Button>
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
 
-            {/* Cancel Roll Dialog */}
+            {/* Cancel Roll Dialog (Exact layout of Image #1) */}
             <Dialog open={showCancelRollDialog} onOpenChange={setShowCancelRollDialog}>
-                <DialogContent>
-                    <DialogHeader>
-                        <DialogTitle className="flex items-center gap-2 text-amber-600 font-bold">
-                            <ArrowCounterClockwise size={20} weight="bold" />
-                            <span>Konfirmasi Undi Ulang</span>
+                <DialogContent className="max-w-md">
+                    <DialogHeader className="text-center sm:text-center">
+                        <div className="mx-auto mb-3 flex size-14 items-center justify-center rounded-full bg-amber-500/10 text-amber-600">
+                            <ArrowCounterClockwise size={26} weight="bold" />
+                        </div>
+                        <DialogTitle className="text-center text-lg font-bold text-foreground">
+                            Konfirmasi Undi Ulang
                         </DialogTitle>
-                        <DialogDescription className="leading-relaxed text-xs">
-                            Batalkan hasil undian sementara ini? Layar panggung akan dikembalikan ke status siap diundi.
+                        <DialogDescription className="text-center text-xs text-muted-foreground leading-relaxed mt-1">
+                            Apakah Anda yakin ingin membatalkan hasil undian sementara ini? Layar panggung akan dikembalikan ke status siap diundi.
                         </DialogDescription>
                     </DialogHeader>
-                    <DialogFooter>
-                        <Button variant="outline" size="sm" onClick={() => setShowCancelRollDialog(false)}>
-                            Kembali
+                    <DialogFooter className="sm:justify-center gap-3 mt-4">
+                        <Button variant="outline" className="px-6" onClick={() => setShowCancelRollDialog(false)}>
+                            Batal
                         </Button>
-                        <Button variant="destructive" size="sm" onClick={confirmCancelRoll}>
-                            Ya, Undi Ulang
+                        <Button variant="destructive" className="px-6 bg-amber-600 hover:bg-amber-500 text-white border-transparent" onClick={confirmCancelRoll}>
+                            Konfirmasi
                         </Button>
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
 
-            {/* Cancel Confirmed Winner Dialog */}
+            {/* Cancel Confirmed Winner Dialog (Exact layout of Image #1) */}
             <Dialog open={winnerToCancel !== null} onOpenChange={(open) => !open && setWinnerToCancel(null)}>
-                <DialogContent>
-                    <DialogHeader>
-                        <DialogTitle className="flex items-center gap-2 text-destructive font-bold">
-                            <Warning size={20} weight="fill" />
-                            <span>Batalkan Pemenang</span>
+                <DialogContent className="max-w-md">
+                    <DialogHeader className="text-center sm:text-center">
+                        <div className="mx-auto mb-3 flex size-14 items-center justify-center rounded-full bg-destructive/10 text-destructive">
+                            <Trash size={26} weight="bold" />
+                        </div>
+                        <DialogTitle className="text-center text-lg font-bold text-foreground">
+                            Konfirmasi Pembatalan Pemenang
                         </DialogTitle>
-                        <DialogDescription className="leading-relaxed text-xs">
+                        <DialogDescription className="text-center text-xs text-muted-foreground leading-relaxed mt-1">
                             Apakah Anda yakin ingin membatalkan pemenang <strong className="text-foreground">{winnerToCancel?.nama_pemilik}</strong> (<span className="font-mono font-bold text-foreground">{winnerToCancel?.tnkb}</span>)? Kuota hadiah <strong className="text-foreground">{winnerToCancel?.prize_name}</strong> akan dikembalikan.
                         </DialogDescription>
                     </DialogHeader>
-                    <DialogFooter>
-                        <Button variant="outline" size="sm" onClick={() => setWinnerToCancel(null)}>
-                            Tutup
+                    <DialogFooter className="sm:justify-center gap-3 mt-4">
+                        <Button variant="outline" className="px-6" onClick={() => setWinnerToCancel(null)}>
+                            Batal
                         </Button>
-                        <Button variant="destructive" size="sm" onClick={confirmCancelWinner}>
-                            Ya, Batalkan Pemenang
+                        <Button variant="destructive" className="px-6" onClick={confirmCancelWinner}>
+                            Konfirmasi
                         </Button>
                     </DialogFooter>
                 </DialogContent>
