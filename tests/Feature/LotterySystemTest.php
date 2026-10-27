@@ -34,6 +34,13 @@ class LotterySystemTest extends TestCase
         $stageResponse->assertStatus(200);
     }
 
+    public function test_dashboard_loads_successfully_with_stats(): void
+    {
+        $admin = User::factory()->create();
+        $dashboardResponse = $this->actingAs($admin)->get('/admin');
+        $dashboardResponse->assertStatus(200);
+    }
+
     public function test_audit_trail_pages_load_successfully(): void
     {
         $admin = User::factory()->create();
