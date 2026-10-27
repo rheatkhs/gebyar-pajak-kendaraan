@@ -9,6 +9,7 @@ import {
     Gift,
     Trophy,
     Car,
+    Motorcycle,
     IdentificationCard,
     ShieldCheck,
     ClipboardText,
@@ -67,7 +68,7 @@ const phosphorGroupIcons: Record<string, any> = {
     'Undian Pajak': Sparkle,
     'Pelaksanaan Undian': Sparkle,
     'Sistem Undian': Medal,
-    'Data Wajib Pajak': Car,
+    'Data Wajib Pajak': Motorcycle,
     'Audit Trail': ShieldCheck,
     'Pengaturan': Gear,
 };
@@ -84,6 +85,7 @@ const groupOrder: Record<string, number> = {
 const phosphorItemIcons: Record<string, any> = {
     Dashboard: House,
     'Ruang Operator': Faders,
+    'Layar Undian': Television,
     'Layar Panggung': Television,
     'Layar Panggung (LED)': Television,
     'Alokasi Hadiah': Gift,
@@ -96,6 +98,7 @@ const phosphorItemIcons: Record<string, any> = {
 };
 
 const itemUrlMap: Record<string, string> = {
+    'Layar Undian': '/stage',
     'Layar Panggung': '/stage',
     'Layar Panggung (LED)': '/stage',
 };

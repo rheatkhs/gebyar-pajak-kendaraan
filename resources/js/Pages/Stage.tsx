@@ -310,7 +310,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
 
     return (
         <div className="min-h-screen w-full bg-slate-100 text-slate-900 flex flex-col items-center justify-center p-6 md:p-12 select-none font-sans overflow-hidden relative bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white via-slate-50 to-slate-100">
-            <Head title="Layar Panggung - Gebyar Pajak Kendaraan Bermotor Kota Pekalongan" />
+            <Head title="Layar Undian - Gebyar Pajak Kendaraan Bermotor Kota Pekalongan" />
 
             {/* Ambient Background Glows */}
             <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[350px] bg-gradient-to-b from-primary/15 via-amber-400/5 to-transparent rounded-full blur-3xl pointer-events-none" />
@@ -368,12 +368,14 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                                 <div className="text-sm sm:text-base md:text-lg font-medium text-slate-600 max-w-2xl mx-auto uppercase line-clamp-2 px-4 mt-1">
                                     {lockedCandidate.alamat}
                                 </div>
-                                <div className="pt-3">
-                                    <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs sm:text-sm font-extrabold shadow-2xs">
-                                        <CheckCircle size={18} weight="fill" className="text-emerald-600" />
-                                        <span>PEMENANG RESMI & SAH</span>
+                                {confirmedWinner && (
+                                    <div className="pt-3 animate-fadeIn">
+                                        <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs sm:text-sm font-extrabold shadow-2xs">
+                                            <CheckCircle size={18} weight="fill" className="text-emerald-600" />
+                                            <span>PEMENANG RESMI & SAH</span>
+                                        </div>
                                     </div>
-                                </div>
+                                )}
                             </div>
                         ) : (isRolling || isDecelerating) ? (
                             <div className="space-y-2 w-full">
@@ -460,7 +462,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                             <span>PEMENANG RESMI & SAH</span>
                         </div>
                         <p className="text-[11px] text-slate-400 font-medium">
-                            Klik di mana saja atau tekan Spasi untuk kembali ke layar panggung
+                            Klik di mana saja atau tekan Spasi untuk kembali ke layar undian
                         </p>
                     </div>
                 </div>

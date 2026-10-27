@@ -22,14 +22,14 @@ export default function Welcome() {
 
     const portals = [
         {
-            title: 'Layar Panggung (Monitor 2)',
+            title: 'Layar Undian (Monitor 2)',
             subtitle: 'Live LED Display Videotron',
             description: 'Tampilan animasi roll slot machine interaktif berkeadilan (CSPRNG), efek suara panggung Howler, dan selebrasi confetti.',
             url: '/stage',
             icon: Tv,
             badge: 'LIVE STAGE',
             badgeColor: 'bg-rose-500/20 text-rose-400 border-rose-500/30',
-            buttonLabel: 'Buka Layar Panggung',
+            buttonLabel: 'Buka Layar Undian',
             buttonColor: 'bg-amber-500 hover:bg-amber-400 text-slate-950 font-black',
             external: true,
         },
@@ -37,7 +37,7 @@ export default function Welcome() {
             title: 'Panel Kontrol Operator (Monitor 1)',
             subtitle: 'Dual-Screen Stage Controller',
             description: 'Kontrol roll undian real-time, penguncian pemenang sementara, checklist verifikasi saksi Notaris/Dinsos, dan impor data.',
-            url: '/operator',
+            url: '/admin/operator',
             icon: Play,
             badge: 'OPERATOR',
             badgeColor: 'bg-amber-500/20 text-amber-400 border-amber-500/30',

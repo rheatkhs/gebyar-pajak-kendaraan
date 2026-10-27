@@ -32,7 +32,7 @@ class ParticipantResource extends Resource
 
     public static function getNavigationLabel(): string
     {
-        return 'Wajib Pajak (Peserta)';
+        return 'Wajib Pajak';
     }
 
     public static function form(Schema $schema): Schema

@@ -374,7 +374,7 @@ export default function Operator({
 
     return (
         <PanelLayout breadcrumbs={transformedBreadcrumbs}>
-            <Head title="Ruang Operator - Gebyar Pajak Kendaraan" />
+            <Head title="Ruang Operator - Gebyar Pajak Kendaraan Bermotor" />
 
             <div className="flex flex-1 flex-col gap-4 p-4">
                 {/* Page Header (Consistent with Laravilt style, no border line) */}
@@ -393,7 +393,7 @@ export default function Operator({
                                 : 'bg-amber-50 border-amber-200 text-amber-700'
                         }`}>
                             <Broadcast size={16} weight="bold" className={stageConnected ? 'animate-pulse text-emerald-600' : 'text-amber-600'} />
-                            <span>{stageConnected ? 'Layar Panggung Terhubung' : 'Layar Panggung Standby'}</span>
+                            <span>{stageConnected ? 'Layar Undian Terhubung' : 'Layar Undian Standby'}</span>
                         </div>
 
                         {/* Audio Mute Button */}
@@ -414,7 +414,7 @@ export default function Operator({
                         <Button variant="default" size="sm" asChild className="shadow-xs font-semibold">
                             <a href="/stage" target="_blank" rel="noopener noreferrer">
                                 <ArrowSquareOut size={16} weight="bold" />
-                                <span>Buka Layar Panggung</span>
+                                <span>Buka Layar Undian</span>
                             </a>
                         </Button>
                     </div>
@@ -442,9 +442,8 @@ export default function Operator({
                     <Card className="flex-1 flex flex-col">
                         <CardHeader className="pb-3 border-b border-border">
                             <div className="flex items-center justify-between">
-                                <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                                    <Trophy size={18} weight="fill" className="text-primary" />
-                                    <span>Daftar Alokasi Hadiah</span>
+                                <CardTitle className="text-sm font-semibold">
+                                    Daftar Alokasi Hadiah
                                 </CardTitle>
                                 <span className="text-xs text-muted-foreground">Pilih untuk diundi</span>
                             </div>
@@ -544,16 +543,16 @@ export default function Operator({
                                             <ArrowClockwise size={22} weight="bold" />
                                         </div>
                                         <div className="text-lg font-bold text-primary tracking-wide animate-pulse">
-                                            SEDANG MENGACAK DI LAYAR PANGGUNG...
+                                            SEDANG MENGACAK DI LAYAR UNDIAN...
                                         </div>
                                         <p className="text-xs text-muted-foreground max-w-md mx-auto">
-                                            Pengacakan acak kriptografis (CSPRNG) sedang berjalan. Klik "Hentikan & Kunci" saat saksi memberi aba-aba.
+                                            Pengacakan acak kriptografis (CSPRNG) sedang berjalan. Klik "Hentikan & Kunci" untuk mengunci pemenang.
                                         </p>
                                     </div>
                                 ) : currentCandidate ? (
                                     <div className="space-y-2 w-full">
                                         <Badge variant="secondary" className="mb-2">
-                                            Kandidat Terkunci (Menunggu Verifikasi Saksi)
+                                            Kandidat Terkunci
                                         </Badge>
                                         <div className="text-4xl md:text-5xl font-mono font-black tracking-widest text-primary">
                                             {currentCandidate.tnkb}
@@ -628,9 +627,8 @@ export default function Operator({
                     <Card className="flex-1">
                         <CardHeader className="pb-3 border-b border-border flex flex-row items-center justify-between">
                             <div>
-                                <CardTitle className="text-sm font-semibold flex items-center gap-2">
-                                    <Medal size={18} weight="fill" className="text-primary" />
-                                    <span>Daftar Pemenang Sah ({recentWinners.length})</span>
+                                <CardTitle className="text-sm font-semibold">
+                                    Daftar Pemenang Sah ({recentWinners.length})
                                 </CardTitle>
                                 <CardDescription className="text-xs">Daftar pemenang resmi yang telah disahkan</CardDescription>
                             </div>
@@ -785,7 +783,7 @@ export default function Operator({
                             Konfirmasi Undi Ulang
                         </DialogTitle>
                         <DialogDescription className="text-center text-xs text-muted-foreground leading-relaxed mt-1">
-                            Apakah Anda yakin ingin membatalkan hasil undian sementara ini? Layar panggung akan dikembalikan ke status siap diundi.
+                            Apakah Anda yakin ingin membatalkan hasil undian sementara ini? Layar undian akan dikembalikan ke status siap diundi.
                         </DialogDescription>
                     </DialogHeader>
                     <DialogFooter className="sm:justify-center gap-3 mt-4">

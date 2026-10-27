@@ -43,7 +43,8 @@ class WinnerTable
                     ->label('Disahkan / Sah'),
 
                 TextColumn::make('notes')
-                    ->label('Catatan Saksi')->sortable(),
+                    ->label('Catatan Saksi')->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('created_at')->label('Dibuat')->sortable()
                     ->dateTime()

@@ -22,7 +22,7 @@ LaraviltForms.register();
 LaraviltTables.register();
 LaraviltWidgets.register();
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+const appName = import.meta.env.VITE_APP_NAME || 'Gebyar Pajak Kendaraan Bermotor';
 
 const PANEL_PAGES = '../../vendor/laravilt/panel/resources/react/pages';
 const AUTH_PAGES = '../../vendor/laravilt/auth/resources/react/Pages';

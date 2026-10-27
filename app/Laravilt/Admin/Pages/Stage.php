@@ -11,7 +11,7 @@ class Stage extends Page
 {
     protected static ?string $navigationIcon = 'Tv2';
 
-    protected static ?string $navigationLabel = 'Layar Panggung (LED)';
+    protected static ?string $navigationLabel = 'Layar Undian';
 
     protected static ?string $navigationGroup = 'Undian Pajak';
 

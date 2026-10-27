@@ -15,7 +15,7 @@ class AdminPanelProvider extends PanelProvider
         return $panel
             ->id('admin')
             ->path('admin')
-            ->brandName('Gebyar Pajak Kendaraan')
+            ->brandName('GPKB')
             ->discoverAutomatically()
             ->login()
             ->passwordReset()
