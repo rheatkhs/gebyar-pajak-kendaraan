@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\BeritaAcaraController;
 use App\Http\Controllers\OperatorController;
 use App\Http\Controllers\StageController;
 use Illuminate\Support\Facades\Route;
@@ -30,6 +29,3 @@ Route::prefix('operator')->group(function () {
 });
 
 Route::get('/stage', [StageController::class, 'index'])->name('stage');
-
-Route::get('/berita-acara', [BeritaAcaraController::class, 'view'])->name('berita-acara.view');
-Route::get('/berita-acara/pdf', [BeritaAcaraController::class, 'downloadPdf'])->name('berita-acara.pdf');

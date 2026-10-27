@@ -86,8 +86,6 @@ const phosphorItemIcons: Record<string, any> = {
     'Ruang Operator': Faders,
     'Layar Panggung': Television,
     'Layar Panggung (LED)': Television,
-    'Berita Acara': Certificate,
-    'Berita Acara Undian': Certificate,
     'Alokasi Hadiah': Gift,
     'Pemenang Sah': Trophy,
     'Wajib Pajak': IdentificationCard,
@@ -100,8 +98,6 @@ const phosphorItemIcons: Record<string, any> = {
 const itemUrlMap: Record<string, string> = {
     'Layar Panggung': '/stage',
     'Layar Panggung (LED)': '/stage',
-    'Berita Acara': '/berita-acara',
-    'Berita Acara Undian': '/berita-acara',
 };
 
 const getPhosphorIcon = (title?: string, isGroup = false): any => {

@@ -5,6 +5,7 @@ import axios from 'axios';
 import { 
     Trophy, 
     Medal,
+    Faders,
     Play, 
     Stop, 
     CheckCircle, 
@@ -40,6 +41,14 @@ import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Input } from '@/components/ui/input';
+import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader,
+    DialogTitle,
+} from '@/components/ui/dialog';
 
 export default function Operator({ 
     prizes: initialPrizes = [], 
@@ -67,11 +76,9 @@ export default function Operator({
     const [loadingDraw, setLoadingDraw] = useState<boolean>(false);
     const [confirmingWinner, setConfirmingWinner] = useState<boolean>(false);
 
-    // Verification checklist
-    const [witnessNotaris, setWitnessNotaris] = useState<boolean>(true);
-    const [witnessPolisi, setWitnessPolisi] = useState<boolean>(true);
-    const [witnessDinsos, setWitnessDinsos] = useState<boolean>(true);
-    const [verificationNotes, setVerificationNotes] = useState<string>('');
+    // Dialog states
+    const [showCancelRollDialog, setShowCancelRollDialog] = useState<boolean>(false);
+    const [winnerToCancel, setWinnerToCancel] = useState<Winner | null>(null);
 
     // Audio & Stage status
     const [isMuted, setIsMuted] = useState<boolean>(false);
@@ -119,7 +126,7 @@ export default function Operator({
 
     const handleSelectPrize = (prize: Prize) => {
         if (isRolling) {
-            alert('Tidak dapat mengganti hadiah saat pengacakan sedang berlangsung.');
+            showToast('Tidak dapat mengganti hadiah saat pengacakan sedang berlangsung.', 'error');
             return;
         }
         setSelectedPrize(prize);
@@ -199,17 +206,13 @@ export default function Operator({
 
     const handleConfirmWinner = async () => {
         if (!currentCandidate || !selectedPrize) return;
-        if (!witnessNotaris || !witnessPolisi || !witnessDinsos) {
-            const proceed = confirm('Perhatian: Salah satu saksi belum dicentang. Apakah Anda tetap ingin mengesahkan pemenang?');
-            if (!proceed) return;
-        }
 
         setConfirmingWinner(true);
         try {
             const resp = await axios.post<{ success: boolean; winner: Winner; message: string }>('/operator/confirm', {
                 prize_id: selectedPrize.id,
                 participant_id: currentCandidate.id,
-                notes: verificationNotes || 'Disahkan oleh Notaris, Kepolisian, dan Dinas Sosial.',
+                notes: 'Disahkan sebagai Pemenang Sah.',
             });
 
             if (resp.data.success && resp.data.winner) {
@@ -241,7 +244,6 @@ export default function Operator({
                 showToast(`Pemenang ${newWinner.tnkb} resmi disahkan!`);
                 setCurrentCandidate(null);
                 setCurrentAuditSignature('');
-                setVerificationNotes('');
             }
         } catch (err: unknown) {
             let msg = 'Gagal mengesahkan pemenang.';
@@ -254,9 +256,7 @@ export default function Operator({
         }
     };
 
-    const handleCancelRoll = () => {
-        if (!confirm('Batalkan hasil undian sementara ini? Layar akan dikembalikan ke status siap diundi.')) return;
-
+    const confirmCancelRoll = () => {
         setIsRolling(false);
         setCurrentCandidate(null);
         setCurrentAuditSignature('');
@@ -264,15 +264,16 @@ export default function Operator({
 
         sync.send({ type: 'RESET_DISPLAY' });
         showToast('Hasil undian dibatalkan.');
+        setShowCancelRollDialog(false);
     };
 
-    const handleCancelConfirmedWinner = async (winner: Winner) => {
-        const reason = prompt(`Masukkan alasan pembatalan untuk ${winner.tnkb} (${winner.nama_pemilik}):`, 'Diskualifikasi verifikasi berkas');
-        if (!reason) return;
+    const confirmCancelWinner = async () => {
+        if (!winnerToCancel) return;
+        const winner = winnerToCancel;
 
         try {
             const resp = await axios.post<{ success: boolean; message: string }>(`/operator/cancel/${winner.id}`, {
-                reason,
+                reason: 'Dibatalkan oleh operator',
             });
 
             if (resp.data.success) {
@@ -298,12 +299,12 @@ export default function Operator({
                 msg = err.response.data.message;
             }
             showToast(msg, 'error');
+        } finally {
+            setWinnerToCancel(null);
         }
     };
 
     const handleResetAllWinners = async () => {
-        if (!confirm('PERINGATAN: Anda akan menghapus SELURUH daftar pemenang sah dan mengembalikan seluruh kuota hadiah. Lanjutkan?')) return;
-
         try {
             const resp = await axios.post<{ success: boolean; message: string }>('/operator/reset-winners');
             if (resp.data.success) {
@@ -327,7 +328,7 @@ export default function Operator({
     const handleUploadExcel = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!importFile) {
-            alert('Pilih berkas Excel terlebih dahulu.');
+            showToast('Pilih berkas Excel terlebih dahulu.', 'error');
             return;
         }
 
@@ -375,22 +376,17 @@ export default function Operator({
         <PanelLayout breadcrumbs={transformedBreadcrumbs}>
             <Head title="Ruang Operator - Gebyar Pajak Kendaraan" />
 
-            <div className="flex flex-1 flex-col gap-6 p-4 md:p-6 font-sans">
-                {/* Header Bar inside Panel (Consistent with Laravilt style) */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-border">
-                    <div>
-                        <h1 className="text-xl md:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-                            <span>Ruang Operator Undian</span>
-                            <Badge variant="outline" className="text-[10px] uppercase font-bold bg-primary/10 text-primary border-primary/20">
-                                Monitor 1
-                            </Badge>
-                        </h1>
-                        <p className="text-xs text-muted-foreground mt-0.5">
-                            Pemerintah Kota Pekalongan · BPKAD KOTA PEKALONGAN & UPPD/SAMSAT KOTA PEKALONGAN
-                        </p>
+            <div className="flex flex-1 flex-col gap-4 p-4">
+                {/* Page Header (Consistent with Laravilt style, no border line) */}
+                <div className="flex items-center justify-between mb-2">
+                    <div className="flex items-center gap-3">
+                        <Faders size={26} weight="bold" className="text-muted-foreground" />
+                        <h2 className="text-2xl font-bold tracking-tight text-foreground">
+                            Ruang Operator
+                        </h2>
                     </div>
 
-                    <div className="flex items-center gap-2 flex-wrap">
+                    <div className="flex items-center gap-2">
                         {/* Stage Connection Indicator */}
                         <div className={`flex items-center gap-1.5 px-3 py-1 rounded-lg border text-xs font-semibold ${
                             stageConnected 
@@ -420,14 +416,6 @@ export default function Operator({
                             <a href="/stage" target="_blank" rel="noopener noreferrer">
                                 <ArrowSquareOut size={16} weight="bold" />
                                 <span>Buka Layar Panggung</span>
-                            </a>
-                        </Button>
-
-                        {/* Print Berita Acara PDF */}
-                        <Button variant="outline" size="sm" asChild className="bg-white border-slate-200 text-slate-700 hover:bg-slate-100 shadow-2xs font-medium">
-                            <a href="/berita-acara/pdf" target="_blank" rel="noopener noreferrer">
-                                <FileText size={16} />
-                                <span>Cetak Berita Acara</span>
                             </a>
                         </Button>
                     </div>
@@ -663,66 +651,13 @@ export default function Operator({
                                 <Button
                                     variant="outline"
                                     size="lg"
-                                    onClick={handleCancelRoll}
+                                    onClick={() => setShowCancelRollDialog(true)}
                                     disabled={!currentCandidate && !isRolling}
                                 >
                                     <ArrowCounterClockwise size={16} weight="bold" />
                                     <span>Undi Ulang</span>
                                 </Button>
                             </div>
-                        </CardContent>
-                    </Card>
-
-                    {/* Witness Verification Card */}
-                    <Card>
-                        <CardHeader className="pb-3 border-b border-border">
-                            <div className="flex items-center justify-between">
-                                <CardTitle className="text-xs font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
-                                    <ShieldCheck size={18} weight="fill" className="text-emerald-600" />
-                                    <span>Verifikasi Saksi & Notaris</span>
-                                </CardTitle>
-                                <span className="text-xs text-muted-foreground">Kelengkapan legalitas Berita Acara</span>
-                            </div>
-                        </CardHeader>
-                        <CardContent className="pt-4 space-y-4">
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                                <label className="flex items-center gap-2.5 p-3 rounded-lg border border-border bg-card cursor-pointer hover:bg-accent/40 transition-colors">
-                                    <input
-                                        type="checkbox"
-                                        checked={witnessNotaris}
-                                        onChange={(e) => setWitnessNotaris(e.target.checked)}
-                                        className="size-4 rounded border-border text-primary focus:ring-primary"
-                                    />
-                                    <span className="text-xs font-medium">Saksi Notaris</span>
-                                </label>
-
-                                <label className="flex items-center gap-2.5 p-3 rounded-lg border border-border bg-card cursor-pointer hover:bg-accent/40 transition-colors">
-                                    <input
-                                        type="checkbox"
-                                        checked={witnessPolisi}
-                                        onChange={(e) => setWitnessPolisi(e.target.checked)}
-                                        className="size-4 rounded border-border text-primary focus:ring-primary"
-                                    />
-                                    <span className="text-xs font-medium">Saksi Kepolisian</span>
-                                </label>
-
-                                <label className="flex items-center gap-2.5 p-3 rounded-lg border border-border bg-card cursor-pointer hover:bg-accent/40 transition-colors">
-                                    <input
-                                        type="checkbox"
-                                        checked={witnessDinsos}
-                                        onChange={(e) => setWitnessDinsos(e.target.checked)}
-                                        className="size-4 rounded border-border text-primary focus:ring-primary"
-                                    />
-                                    <span className="text-xs font-medium">Saksi Dinas Sosial</span>
-                                </label>
-                            </div>
-
-                            <Input
-                                value={verificationNotes}
-                                onChange={(e) => setVerificationNotes(e.target.value)}
-                                placeholder="Catatan opsional verifikasi berkas atau kondisi fisik KTP/STNK..."
-                                className="text-xs"
-                            />
                         </CardContent>
                     </Card>
 
@@ -734,7 +669,7 @@ export default function Operator({
                                     <Medal size={18} weight="fill" className="text-primary" />
                                     <span>Daftar Pemenang Sah ({recentWinners.length})</span>
                                 </CardTitle>
-                                <CardDescription className="text-xs">Tercatat resmi dalam Berita Acara Notaris</CardDescription>
+                                <CardDescription className="text-xs">Daftar pemenang resmi yang telah disahkan</CardDescription>
                             </div>
 
                             <div className="flex items-center gap-2">
@@ -745,12 +680,6 @@ export default function Operator({
                                     className="text-destructive hover:bg-destructive/10"
                                 >
                                     Reset Pemenang
-                                </Button>
-                                <Button variant="outline" size="sm" asChild>
-                                    <a href="/berita-acara/pdf">
-                                        <FileText size={16} />
-                                        <span>Cetak PDF</span>
-                                    </a>
                                 </Button>
                             </div>
                         </CardHeader>
@@ -784,7 +713,7 @@ export default function Operator({
                                                         <Button
                                                             variant="ghost"
                                                             size="sm"
-                                                            onClick={() => handleCancelConfirmedWinner(winner)}
+                                                            onClick={() => setWinnerToCancel(winner)}
                                                             className="text-muted-foreground hover:text-destructive size-7 p-0"
                                                             title="Batalkan Pemenang"
                                                         >
@@ -804,85 +733,125 @@ export default function Operator({
                 </div>
             </div>
 
-            {/* Import Modal */}
-            {showImportModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
-                    <Card className="max-w-md w-full shadow-2xl">
-                        <CardHeader className="flex flex-row items-center justify-between pb-3 border-b border-border">
-                            <CardTitle className="text-base font-semibold flex items-center gap-2">
-                                <UploadSimple size={18} weight="bold" className="text-primary" />
-                                <span>Impor Data Wajib Pajak</span>
-                            </CardTitle>
-                            <Button variant="ghost" size="sm" onClick={() => setShowImportModal(false)} className="size-7 p-0">
-                                ✕
-                            </Button>
-                        </CardHeader>
-                        <form onSubmit={handleUploadExcel}>
-                            <CardContent className="space-y-4 pt-4">
-                                <div className="space-y-1.5">
-                                    <label className="text-xs font-medium">Pilih Berkas Excel (.xlsx, .xls, .csv)</label>
-                                    <Input
-                                        type="file"
-                                        accept=".xlsx,.xls,.csv"
-                                        onChange={(e) => setImportFile(e.target.files?.[0] || null)}
-                                        className="text-xs cursor-pointer"
-                                    />
-                                    <p className="text-[11px] text-muted-foreground">
-                                        Kolom acuan: <span className="font-mono font-bold text-foreground">TNKB</span>, <span className="font-mono font-bold text-foreground">NAMA PEMILIK</span>, <span className="font-mono font-bold text-foreground">ALAMAT</span>.
-                                    </p>
-                                </div>
+            {/* Import Excel Dialog */}
+            <Dialog open={showImportModal} onOpenChange={setShowImportModal}>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle className="flex items-center gap-2 text-primary font-bold">
+                            <UploadSimple size={20} weight="bold" />
+                            <span>Impor Data Wajib Pajak</span>
+                        </DialogTitle>
+                        <DialogDescription>
+                            Unggah berkas Excel (.xlsx, .xls, .csv) yang berisi data nomor polisi/TNKB, nama pemilik, dan alamat wajib pajak.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <form onSubmit={handleUploadExcel} className="space-y-4">
+                        <div className="space-y-1.5 pt-2">
+                            <label className="text-xs font-semibold text-foreground">Pilih Berkas Excel</label>
+                            <Input
+                                type="file"
+                                accept=".xlsx,.xls,.csv"
+                                onChange={(e) => setImportFile(e.target.files?.[0] || null)}
+                                className="text-xs cursor-pointer"
+                            />
+                            <p className="text-[11px] text-muted-foreground">
+                                Kolom acuan: <span className="font-mono font-bold text-foreground">TNKB</span>, <span className="font-mono font-bold text-foreground">NAMA PEMILIK</span>, <span className="font-mono font-bold text-foreground">ALAMAT</span>.
+                            </p>
+                        </div>
 
-                                <label className="flex items-center gap-2.5 p-3 rounded-lg border border-border bg-muted/20 cursor-pointer">
-                                    <input
-                                        type="checkbox"
-                                        checked={truncateOnImport}
-                                        onChange={(e) => setTruncateOnImport(e.target.checked)}
-                                        className="size-4 rounded border-border text-destructive focus:ring-destructive"
-                                    />
-                                    <div className="text-xs">
-                                        <div className="font-semibold text-destructive">Kosongkan Data Lama (Reset)</div>
-                                        <div className="text-muted-foreground text-[10px]">Hapus seluruh data peserta & pemenang sebelum mengimpor</div>
-                                    </div>
-                                </label>
-                            </CardContent>
-                            <div className="flex items-center justify-end gap-2 px-6 pb-6 pt-2">
-                                <Button type="button" variant="outline" size="sm" onClick={() => setShowImportModal(false)}>
-                                    Batal
-                                </Button>
-                                <Button type="submit" variant="default" size="sm" disabled={importLoading || !importFile}>
-                                    {importLoading ? 'Memproses...' : 'Mulai Impor'}
-                                </Button>
+                        <label className="flex items-center gap-2.5 p-3 rounded-lg border border-border bg-muted/20 cursor-pointer">
+                            <input
+                                type="checkbox"
+                                checked={truncateOnImport}
+                                onChange={(e) => setTruncateOnImport(e.target.checked)}
+                                className="size-4 rounded border-border text-destructive focus:ring-destructive"
+                            />
+                            <div className="text-xs">
+                                <div className="font-semibold text-destructive">Kosongkan Data Lama (Reset)</div>
+                                <div className="text-muted-foreground text-[10px]">Hapus seluruh data peserta & pemenang sebelum mengimpor</div>
                             </div>
-                        </form>
-                    </Card>
-                </div>
-            )}
+                        </label>
 
-            {/* Reset Modal */}
-            {showResetModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
-                    <Card className="max-w-md w-full shadow-2xl border-destructive/40">
-                        <CardHeader className="pb-3 border-b border-border">
-                            <CardTitle className="text-base font-semibold text-destructive flex items-center gap-2">
-                                <Warning size={20} weight="fill" />
-                                <span>Konfirmasi Reset Pemenang</span>
-                            </CardTitle>
-                        </CardHeader>
-                        <CardContent className="pt-4 text-xs text-muted-foreground leading-relaxed">
-                            Apakah Anda yakin ingin menghapus seluruh data pemenang yang sudah sah?
-                            Seluruh kuota hadiah akan dikembalikan ke jumlah awal, dan peserta yang pernah menang akan kembali memenuhi syarat undian.
-                        </CardContent>
-                        <div className="flex items-center justify-end gap-2 px-6 pb-6 pt-2">
-                            <Button variant="outline" size="sm" onClick={() => setShowResetModal(false)}>
+                        <DialogFooter className="pt-2">
+                            <Button type="button" variant="outline" size="sm" onClick={() => setShowImportModal(false)}>
                                 Batal
                             </Button>
-                            <Button variant="destructive" size="sm" onClick={handleResetAllWinners}>
-                                Ya, Reset Seluruh Pemenang
+                            <Button type="submit" variant="default" size="sm" disabled={importLoading || !importFile}>
+                                {importLoading ? 'Memproses...' : 'Mulai Impor'}
                             </Button>
-                        </div>
-                    </Card>
-                </div>
-            )}
+                        </DialogFooter>
+                    </form>
+                </DialogContent>
+            </Dialog>
+
+            {/* Reset All Winners Dialog */}
+            <Dialog open={showResetModal} onOpenChange={setShowResetModal}>
+                <DialogContent className="border-destructive/40">
+                    <DialogHeader>
+                        <DialogTitle className="flex items-center gap-2 text-destructive font-bold">
+                            <Warning size={20} weight="fill" />
+                            <span>Konfirmasi Reset Seluruh Pemenang</span>
+                        </DialogTitle>
+                        <DialogDescription className="leading-relaxed text-xs">
+                            Apakah Anda yakin ingin menghapus SELURUH daftar pemenang yang sudah sah? Seluruh kuota hadiah akan dikembalikan ke jumlah awal, dan peserta yang pernah menang akan kembali memenuhi syarat undian.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <DialogFooter>
+                        <Button variant="outline" size="sm" onClick={() => setShowResetModal(false)}>
+                            Batal
+                        </Button>
+                        <Button variant="destructive" size="sm" onClick={handleResetAllWinners}>
+                            Ya, Reset Seluruh Pemenang
+                        </Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
+
+            {/* Cancel Roll Dialog */}
+            <Dialog open={showCancelRollDialog} onOpenChange={setShowCancelRollDialog}>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle className="flex items-center gap-2 text-amber-600 font-bold">
+                            <ArrowCounterClockwise size={20} weight="bold" />
+                            <span>Konfirmasi Undi Ulang</span>
+                        </DialogTitle>
+                        <DialogDescription className="leading-relaxed text-xs">
+                            Batalkan hasil undian sementara ini? Layar panggung akan dikembalikan ke status siap diundi.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <DialogFooter>
+                        <Button variant="outline" size="sm" onClick={() => setShowCancelRollDialog(false)}>
+                            Kembali
+                        </Button>
+                        <Button variant="destructive" size="sm" onClick={confirmCancelRoll}>
+                            Ya, Undi Ulang
+                        </Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
+
+            {/* Cancel Confirmed Winner Dialog */}
+            <Dialog open={winnerToCancel !== null} onOpenChange={(open) => !open && setWinnerToCancel(null)}>
+                <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle className="flex items-center gap-2 text-destructive font-bold">
+                            <Warning size={20} weight="fill" />
+                            <span>Batalkan Pemenang</span>
+                        </DialogTitle>
+                        <DialogDescription className="leading-relaxed text-xs">
+                            Apakah Anda yakin ingin membatalkan pemenang <strong className="text-foreground">{winnerToCancel?.nama_pemilik}</strong> (<span className="font-mono font-bold text-foreground">{winnerToCancel?.tnkb}</span>)? Kuota hadiah <strong className="text-foreground">{winnerToCancel?.prize_name}</strong> akan dikembalikan.
+                        </DialogDescription>
+                    </DialogHeader>
+                    <DialogFooter>
+                        <Button variant="outline" size="sm" onClick={() => setWinnerToCancel(null)}>
+                            Tutup
+                        </Button>
+                        <Button variant="destructive" size="sm" onClick={confirmCancelWinner}>
+                            Ya, Batalkan Pemenang
+                        </Button>
+                    </DialogFooter>
+                </DialogContent>
+            </Dialog>
         </PanelLayout>
     );
 }

@@ -234,7 +234,7 @@ export function NavMain({ items }: { items: NavItem[] }) {
                                             );
 
                                             const itemUrl = typeof subItem.url === 'string' ? subItem.url : typeof subItem.href === 'string' ? subItem.href : '';
-                                            const isNewTab = subItem.target === '_blank' || ['/stage', '/berita-acara'].includes(itemUrl);
+                                            const isNewTab = subItem.target === '_blank' || itemUrl === '/stage';
                                             const linkClasses = cn(
                                                 'flex w-full cursor-pointer items-center justify-between',
                                                 urlIsActive(
@@ -336,7 +336,7 @@ export function NavMain({ items }: { items: NavItem[] }) {
                                                 );
 
                                                 const itemUrl = typeof subItem.url === 'string' ? subItem.url : typeof subItem.href === 'string' ? subItem.href : '';
-                                                const isNewTab = subItem.target === '_blank' || ['/stage', '/berita-acara'].includes(itemUrl);
+                                                const isNewTab = subItem.target === '_blank' || itemUrl === '/stage';
                                                 const subLinkContent = (
                                                     <>
                                                         <span className="flex items-center gap-2.5">

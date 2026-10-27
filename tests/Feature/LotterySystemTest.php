@@ -30,13 +30,6 @@ class LotterySystemTest extends TestCase
 
         $stageResponse = $this->get('/stage');
         $stageResponse->assertStatus(200);
-
-        $beritaAcaraResponse = $this->get('/berita-acara');
-        $beritaAcaraResponse->assertStatus(200);
-
-        $pdfResponse = $this->get('/berita-acara/pdf');
-        $pdfResponse->assertStatus(200);
-        $pdfResponse->assertHeader('content-type', 'application/pdf');
     }
 
     public function test_csprng_draw_and_winner_confirmation_lifecycle(): void

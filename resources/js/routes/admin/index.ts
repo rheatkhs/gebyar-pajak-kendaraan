@@ -9,7 +9,6 @@ import locale from './locale'
 import settings69f00b from './settings'
 import notifications from './notifications'
 import select from './select'
-import beritaAcara4e6d1d from './berita-acara'
 import dashboard074181 from './dashboard'
 import operator116b58 from './operator'
 import stage0c51da from './stage'
@@ -298,84 +297,6 @@ settings.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     
     settings.form = settingsForm
 /**
-* @see \App\Laravilt\Admin\Pages\BeritaAcara::beritaAcara
- * @see app/Laravilt/Admin/Pages/BeritaAcara.php:403
- * @route '/admin/berita-acara'
- */
-export const beritaAcara = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: beritaAcara.url(options),
-    method: 'get',
-})
-
-beritaAcara.definition = {
-    methods: ["get","head"],
-    url: '/admin/berita-acara',
-} satisfies RouteDefinition<["get","head"]>
-
-/**
-* @see \App\Laravilt\Admin\Pages\BeritaAcara::beritaAcara
- * @see app/Laravilt/Admin/Pages/BeritaAcara.php:403
- * @route '/admin/berita-acara'
- */
-beritaAcara.url = (options?: RouteQueryOptions) => {
-    return beritaAcara.definition.url + queryParams(options)
-}
-
-/**
-* @see \App\Laravilt\Admin\Pages\BeritaAcara::beritaAcara
- * @see app/Laravilt/Admin/Pages/BeritaAcara.php:403
- * @route '/admin/berita-acara'
- */
-beritaAcara.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: beritaAcara.url(options),
-    method: 'get',
-})
-/**
-* @see \App\Laravilt\Admin\Pages\BeritaAcara::beritaAcara
- * @see app/Laravilt/Admin/Pages/BeritaAcara.php:403
- * @route '/admin/berita-acara'
- */
-beritaAcara.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: beritaAcara.url(options),
-    method: 'head',
-})
-
-    /**
-* @see \App\Laravilt\Admin\Pages\BeritaAcara::beritaAcara
- * @see app/Laravilt/Admin/Pages/BeritaAcara.php:403
- * @route '/admin/berita-acara'
- */
-    const beritaAcaraForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-        action: beritaAcara.url(options),
-        method: 'get',
-    })
-
-            /**
-* @see \App\Laravilt\Admin\Pages\BeritaAcara::beritaAcara
- * @see app/Laravilt/Admin/Pages/BeritaAcara.php:403
- * @route '/admin/berita-acara'
- */
-        beritaAcaraForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-            action: beritaAcara.url(options),
-            method: 'get',
-        })
-            /**
-* @see \App\Laravilt\Admin\Pages\BeritaAcara::beritaAcara
- * @see app/Laravilt/Admin/Pages/BeritaAcara.php:403
- * @route '/admin/berita-acara'
- */
-        beritaAcaraForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-            action: beritaAcara.url({
-                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
-                            _method: 'HEAD',
-                            ...(options?.query ?? options?.mergeQuery ?? {}),
-                        }
-                    }),
-            method: 'get',
-        })
-    
-    beritaAcara.form = beritaAcaraForm
-/**
 * @see \App\Laravilt\Admin\Pages\Dashboard::dashboard
  * @see app/Laravilt/Admin/Pages/Dashboard.php:403
  * @route '/admin'
@@ -622,7 +543,6 @@ settings: Object.assign(settings, settings69f00b),
 profile: Object.assign(profile, profile),
 notifications: Object.assign(notifications, notifications),
 select: Object.assign(select, select),
-beritaAcara: Object.assign(beritaAcara, beritaAcara4e6d1d),
 dashboard: Object.assign(dashboard, dashboard074181),
 operator: Object.assign(operator, operator116b58),
 stage: Object.assign(stage, stage0c51da),
