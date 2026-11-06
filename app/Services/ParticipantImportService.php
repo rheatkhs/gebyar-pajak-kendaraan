@@ -155,7 +155,7 @@ class ParticipantImportService
     /**
      * Preview participants from an uploaded file (XLSX, XLS, CSV).
      */
-    public function preview(string $filePath, int $previewLimit = 15): array
+    public function preview(string $filePath, int $previewLimit = 100, int $skippedLimit = 200): array
     {
         ini_set('memory_limit', '1024M');
         set_time_limit(300);
@@ -174,6 +174,7 @@ class ParticipantImportService
         $validRows = 0;
         $skippedRows = 0;
         $previewData = [];
+        $skippedData = [];
         $seenTnkb = [];
 
         foreach ($reader->getSheetIterator() as $sheet) {
@@ -202,6 +203,7 @@ class ParticipantImportService
                 }
 
                 $totalRows++;
+                $csvLineNumber = $totalRows + 1;
 
                 $rawTnkb = isset($cells[$tnkbCol]) ? (string) $cells[$tnkbCol] : '';
                 $rawNama = isset($cells[$namaCol]) ? (string) $cells[$namaCol] : '';
@@ -214,6 +216,15 @@ class ParticipantImportService
 
                 if (strlen($cleanTnkb) < 3 || empty($cleanNama)) {
                     $skippedRows++;
+                    if (count($skippedData) < $skippedLimit) {
+                        $skippedData[] = [
+                            'row' => $csvLineNumber,
+                            'tnkb' => $cleanTnkb ?: ($rawTnkb ?: '-'),
+                            'nama_pemilik' => $cleanNama ?: ($rawNama ?: '-'),
+                            'alamat' => $cleanAlamat ?: '-',
+                            'reason' => strlen($cleanTnkb) < 3 ? 'Plat tidak valid (< 3 karakter)' : 'Nama pemilik kosong',
+                        ];
+                    }
 
                     continue;
                 }
@@ -221,15 +232,25 @@ class ParticipantImportService
                 $compactKey = str_replace(' ', '', $cleanTnkb);
                 if (isset($seenTnkb[$compactKey])) {
                     $skippedRows++;
+                    if (count($skippedData) < $skippedLimit) {
+                        $skippedData[] = [
+                            'row' => $csvLineNumber,
+                            'tnkb' => $cleanTnkb,
+                            'nama_pemilik' => $cleanNama,
+                            'alamat' => $cleanAlamat ?: '-',
+                            'reason' => 'Duplikat (pertama muncul di baris '.$seenTnkb[$compactKey].')',
+                        ];
+                    }
 
                     continue;
                 }
-                $seenTnkb[$compactKey] = true;
+                $seenTnkb[$compactKey] = $csvLineNumber;
 
                 $validRows++;
 
                 if (count($previewData) < $previewLimit) {
                     $previewData[] = [
+                        'row' => $csvLineNumber,
                         'tnkb' => $cleanTnkb,
                         'nama_pemilik' => $cleanNama,
                         'alamat' => $cleanAlamat ?: '-',
@@ -246,6 +267,7 @@ class ParticipantImportService
             'valid_rows' => $validRows,
             'skipped_rows' => $skippedRows,
             'preview_data' => $previewData,
+            'skipped_data' => $skippedData,
         ];
     }
 }

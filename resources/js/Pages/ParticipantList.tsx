@@ -7,6 +7,13 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Input } from '@/components/ui/input';
 import { UploadSimple, CheckCircle, Warning } from '@phosphor-icons/react';
 import axios from 'axios';
+interface PreviewRowItem {
+    row?: number;
+    tnkb: string;
+    nama_pemilik: string;
+    alamat: string;
+    reason?: string;
+}
 
 export default function ParticipantList(props: PageProps) {
     const [showModal, setShowModal] = useState<boolean>(false);
@@ -14,11 +21,15 @@ export default function ParticipantList(props: PageProps) {
     const [truncateOnImport, setTruncateOnImport] = useState<boolean>(false);
     const [importLoading, setImportLoading] = useState<boolean>(false);
     const [previewLoading, setPreviewLoading] = useState<boolean>(false);
+    const [previewTab, setPreviewTab] = useState<'valid' | 'duplicate'>('valid');
+    const [currentPage, setCurrentPage] = useState<number>(1);
+    const pageSize = 6;
     const [previewData, setPreviewData] = useState<{
         total_rows: number;
         valid_rows: number;
         skipped_rows: number;
-        preview_data: Array<{ tnkb: string; nama_pemilik: string; alamat: string }>;
+        preview_data: Array<{ row?: number; tnkb: string; nama_pemilik: string; alamat: string }>;
+        skipped_data?: Array<{ row: number; tnkb: string; nama_pemilik: string; alamat: string; reason: string }>;
     } | null>(null);
     const [successMessage, setSuccessMessage] = useState<string | null>(null);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -180,7 +191,6 @@ export default function ParticipantList(props: PageProps) {
                             <div className="space-y-3 border border-border rounded-lg p-3 sm:p-4 bg-muted/20 text-start w-full min-w-0">
                                 <div className="text-xs font-semibold text-foreground flex items-center justify-between">
                                     <span>Hasil Pratinjau & Pembersihan Data</span>
-                                    <span className="text-xs text-muted-foreground font-normal">Sampel {previewData.preview_data.length} dari {previewData.valid_rows.toLocaleString()} baris valid</span>
                                 </div>
                                 <div className="grid grid-cols-3 gap-2 sm:gap-3 text-center">
                                     <div className="bg-background p-2.5 sm:p-3 rounded-lg border border-border shadow-xs">
@@ -198,33 +208,130 @@ export default function ParticipantList(props: PageProps) {
                                     </div>
                                 </div>
 
-                                {previewData.skipped_rows > 0 && (
+                                {/* Tab selector between Valid and Duplicate Data */}
+                                <div className="flex items-center gap-2 pt-1 border-b border-border/80 pb-2">
+                                    <button
+                                        type="button"
+                                        onClick={() => { setPreviewTab('valid'); setCurrentPage(1); }}
+                                        className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                                            previewTab === 'valid'
+                                                ? 'bg-foreground text-background shadow-xs'
+                                                : 'bg-background hover:bg-muted text-muted-foreground border border-border'
+                                        }`}
+                                    >
+                                        Data Valid ({previewData.valid_rows.toLocaleString()})
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => { setPreviewTab('duplicate'); setCurrentPage(1); }}
+                                        className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
+                                            previewTab === 'duplicate'
+                                                ? 'bg-destructive text-destructive-foreground shadow-xs'
+                                                : 'bg-background hover:bg-muted text-muted-foreground border border-border'
+                                        }`}
+                                    >
+                                        Data Duplikat ({previewData.skipped_rows.toLocaleString()})
+                                    </button>
+                                </div>
+
+                                {previewTab === 'duplicate' && previewData.skipped_rows > 0 && (
                                     <div className="text-[11px] text-muted-foreground bg-background/80 p-2.5 rounded-md border border-border/60 leading-relaxed">
-                                        <span className="font-semibold text-foreground">Catatan:</span> Sebanyak <strong>{previewData.skipped_rows.toLocaleString()} data dilewati</strong> secara otomatis karena nomor polisi (TNKB) sudah terdaftar pada baris sebelumnya di dalam berkas.
+                                        <span className="font-semibold text-foreground">Catatan:</span> Data di bawah ini dilewati karena nomor polisi (TNKB) sudah terdaftar pada baris sebelumnya di dalam berkas.
                                     </div>
                                 )}
-                                {previewData.preview_data.length > 0 && (
-                                    <div className="max-h-60 overflow-y-auto overflow-x-auto rounded-lg border border-border bg-background w-full">
-                                        <Table className="w-full min-w-[550px]">
-                                            <TableHeader>
-                                                <TableRow>
-                                                    <TableHead className="text-xs py-2 bg-muted/40 font-semibold w-36">TNKB (No. Polisi)</TableHead>
-                                                    <TableHead className="text-xs py-2 bg-muted/40 font-semibold w-52">Nama Pemilik</TableHead>
-                                                    <TableHead className="text-xs py-2 bg-muted/40 font-semibold">Alamat</TableHead>
-                                                </TableRow>
-                                            </TableHeader>
-                                            <TableBody>
-                                                {previewData.preview_data.map((row, idx) => (
-                                                    <TableRow key={idx}>
-                                                        <TableCell className="text-xs font-mono py-2 font-semibold text-foreground whitespace-nowrap">{row.tnkb}</TableCell>
-                                                        <TableCell className="text-xs py-2 font-medium max-w-[180px] truncate">{row.nama_pemilik}</TableCell>
-                                                        <TableCell className="text-xs text-muted-foreground py-2 max-w-[280px] truncate" title={row.alamat}>{row.alamat}</TableCell>
-                                                    </TableRow>
-                                                ))}
-                                            </TableBody>
-                                        </Table>
-                                    </div>
-                                )}
+
+                                {/* Paginated Table for Valid or Duplicate Data */}
+                                {(() => {
+                                    const currentItems = previewTab === 'valid'
+                                        ? (previewData.preview_data || [])
+                                        : (previewData.skipped_data || []);
+                                    const totalPages = Math.ceil(currentItems.length / pageSize) || 1;
+                                    const paginatedItems = currentItems.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
+                                    return (
+                                        <div className="space-y-2">
+                                            <div className="max-h-64 overflow-y-auto overflow-x-auto rounded-lg border border-border bg-background w-full">
+                                                <Table className="w-full min-w-[550px]">
+                                                    <TableHeader>
+                                                        <TableRow>
+                                                            <TableHead className="text-xs py-2 bg-muted/40 font-semibold w-24">Baris</TableHead>
+                                                            <TableHead className="text-xs py-2 bg-muted/40 font-semibold w-36">TNKB (No. Polisi)</TableHead>
+                                                            <TableHead className="text-xs py-2 bg-muted/40 font-semibold w-48">Nama Pemilik</TableHead>
+                                                            <TableHead className="text-xs py-2 bg-muted/40 font-semibold">Alamat</TableHead>
+                                                            {previewTab === 'duplicate' && (
+                                                                <TableHead className="text-xs py-2 bg-muted/40 font-semibold w-56">Keterangan</TableHead>
+                                                            )}
+                                                        </TableRow>
+                                                    </TableHeader>
+                                                    <TableBody>
+                                                        {paginatedItems.length === 0 ? (
+                                                            <TableRow>
+                                                                <TableCell colSpan={previewTab === 'duplicate' ? 5 : 4} className="text-center py-6 text-xs text-muted-foreground">
+                                                                    Tidak ada data untuk ditampilkan.
+                                                                </TableCell>
+                                                            </TableRow>
+                                                        ) : (
+                                                            paginatedItems.map((item: PreviewRowItem, idx: number) => (
+                                                                <TableRow key={idx}>
+                                                                    <TableCell className="text-xs py-2 font-mono text-muted-foreground">
+                                                                        #{item.row || ((currentPage - 1) * pageSize + idx + 1)}
+                                                                    </TableCell>
+                                                                    <TableCell className="text-xs font-mono py-2 font-semibold text-foreground whitespace-nowrap">
+                                                                        {item.tnkb}
+                                                                    </TableCell>
+                                                                    <TableCell className="text-xs py-2 font-medium max-w-[160px] truncate">
+                                                                        {item.nama_pemilik}
+                                                                    </TableCell>
+                                                                    <TableCell className="text-xs text-muted-foreground py-2 max-w-[240px] truncate" title={item.alamat}>
+                                                                        {item.alamat}
+                                                                    </TableCell>
+                                                                    {previewTab === 'duplicate' && (
+                                                                        <TableCell className="text-xs py-2 text-destructive font-medium">
+                                                                            {item.reason}
+                                                                        </TableCell>
+                                                                    )}
+                                                                </TableRow>
+                                                            ))
+                                                        )}
+                                                    </TableBody>
+                                                </Table>
+                                            </div>
+
+                                            {totalPages > 1 && (
+                                                <div className="flex items-center justify-between text-xs pt-1 px-1">
+                                                    <span className="text-muted-foreground text-[11px]">
+                                                        Menampilkan {((currentPage - 1) * pageSize) + 1} - {Math.min(currentPage * pageSize, currentItems.length)} dari {currentItems.length} data
+                                                    </span>
+                                                    <div className="flex items-center gap-1.5">
+                                                        <Button
+                                                            type="button"
+                                                            variant="outline"
+                                                            size="sm"
+                                                            className="h-7 text-xs px-2.5"
+                                                            disabled={currentPage === 1}
+                                                            onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                                                        >
+                                                            Sebelumnya
+                                                        </Button>
+                                                        <span className="text-[11px] font-medium px-2">
+                                                            {currentPage} / {totalPages}
+                                                        </span>
+                                                        <Button
+                                                            type="button"
+                                                            variant="outline"
+                                                            size="sm"
+                                                            className="h-7 text-xs px-2.5"
+                                                            disabled={currentPage >= totalPages}
+                                                            onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
+                                                        >
+                                                            Berikutnya
+                                                        </Button>
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </div>
+                                    );
+                                })()}
                             </div>
                         )}
 
