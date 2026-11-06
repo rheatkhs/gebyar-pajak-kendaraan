@@ -132,13 +132,13 @@ export default function ParticipantList(props: PageProps) {
             <LaraviltPage {...props} />
 
             <Dialog open={showModal} onOpenChange={setShowModal}>
-                <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto p-6">
+                <DialogContent className="w-full sm:max-w-4xl max-h-[92vh] overflow-y-auto p-6 md:p-8">
                     <DialogHeader className="text-start space-y-1 pb-3 border-b border-border">
-                        <DialogTitle className="text-base font-semibold text-foreground">
+                        <DialogTitle className="text-lg font-semibold text-foreground">
                             Impor Data Wajib Pajak
                         </DialogTitle>
                         <DialogDescription className="text-xs text-muted-foreground">
-                            Unggah berkas CSV atau Excel. Data nomor plat, nama pemilik, dan alamat akan dinormalisasi secara otomatis.
+                            Unggah berkas CSV atau Excel. Data nomor plat, nama pemilik, dan alamat akan dinormalisasi dan divalidasi secara otomatis.
                         </DialogDescription>
                     </DialogHeader>
 
@@ -177,42 +177,42 @@ export default function ParticipantList(props: PageProps) {
                         )}
 
                         {previewData && (
-                            <div className="space-y-3 border border-border rounded-lg p-3.5 bg-muted/20 text-start">
+                            <div className="space-y-3 border border-border rounded-lg p-4 bg-muted/20 text-start">
                                 <div className="text-xs font-semibold text-foreground flex items-center justify-between">
-                                    <span>Hasil Pratinjau & Pembersihan</span>
-                                    <span className="text-[11px] text-muted-foreground font-normal">Sampel {previewData.preview_data.length} dari {previewData.valid_rows} baris valid</span>
+                                    <span>Hasil Pratinjau & Pembersihan Data</span>
+                                    <span className="text-xs text-muted-foreground font-normal">Sampel {previewData.preview_data.length} dari {previewData.valid_rows.toLocaleString()} baris valid</span>
                                 </div>
-                                <div className="grid grid-cols-3 gap-2.5 text-center">
-                                    <div className="bg-background p-2.5 rounded-md border border-border shadow-xs">
-                                        <div className="text-[10px] text-muted-foreground font-medium">Total Baris</div>
-                                        <div className="text-sm font-semibold text-foreground mt-0.5">{previewData.total_rows.toLocaleString()}</div>
+                                <div className="grid grid-cols-3 gap-3 text-center">
+                                    <div className="bg-background p-3 rounded-lg border border-border shadow-xs">
+                                        <div className="text-xs text-muted-foreground font-medium">Total Baris</div>
+                                        <div className="text-lg font-bold text-foreground mt-0.5">{previewData.total_rows.toLocaleString()}</div>
                                     </div>
-                                    <div className="bg-background p-2.5 rounded-md border border-border shadow-xs">
-                                        <div className="text-[10px] text-muted-foreground font-medium">Data Valid</div>
-                                        <div className="text-sm font-semibold text-emerald-600 mt-0.5">{previewData.valid_rows.toLocaleString()}</div>
+                                    <div className="bg-background p-3 rounded-lg border border-border shadow-xs">
+                                        <div className="text-xs text-muted-foreground font-medium">Data Valid (Siap Impor)</div>
+                                        <div className="text-lg font-bold text-emerald-600 mt-0.5">{previewData.valid_rows.toLocaleString()}</div>
                                     </div>
-                                    <div className="bg-background p-2.5 rounded-md border border-border shadow-xs">
-                                        <div className="text-[10px] text-muted-foreground font-medium">Dilewati / Invalid</div>
-                                        <div className="text-sm font-semibold text-destructive mt-0.5">{previewData.skipped_rows.toLocaleString()}</div>
+                                    <div className="bg-background p-3 rounded-lg border border-border shadow-xs">
+                                        <div className="text-xs text-muted-foreground font-medium">Dilewati / Invalid</div>
+                                        <div className="text-lg font-bold text-destructive mt-0.5">{previewData.skipped_rows.toLocaleString()}</div>
                                     </div>
                                 </div>
 
                                 {previewData.preview_data.length > 0 && (
-                                    <div className="max-h-48 overflow-y-auto rounded-md border border-border bg-background">
+                                    <div className="max-h-64 overflow-y-auto rounded-lg border border-border bg-background">
                                         <Table>
                                             <TableHeader>
                                                 <TableRow>
-                                                    <TableHead className="text-[11px] py-1.5 bg-muted/40 font-medium">TNKB (No. Polisi)</TableHead>
-                                                    <TableHead className="text-[11px] py-1.5 bg-muted/40 font-medium">Nama Pemilik</TableHead>
-                                                    <TableHead className="text-[11px] py-1.5 bg-muted/40 font-medium">Alamat</TableHead>
+                                                    <TableHead className="text-xs py-2.5 bg-muted/40 font-semibold w-40">TNKB (No. Polisi)</TableHead>
+                                                    <TableHead className="text-xs py-2.5 bg-muted/40 font-semibold w-64">Nama Pemilik</TableHead>
+                                                    <TableHead className="text-xs py-2.5 bg-muted/40 font-semibold">Alamat</TableHead>
                                                 </TableRow>
                                             </TableHeader>
                                             <TableBody>
                                                 {previewData.preview_data.map((row, idx) => (
                                                     <TableRow key={idx}>
-                                                        <TableCell className="text-[11px] font-mono py-1.5 font-semibold text-foreground">{row.tnkb}</TableCell>
-                                                        <TableCell className="text-[11px] py-1.5">{row.nama_pemilik}</TableCell>
-                                                        <TableCell className="text-[11px] text-muted-foreground py-1.5 truncate max-w-[220px]">{row.alamat}</TableCell>
+                                                        <TableCell className="text-xs font-mono py-2 font-semibold text-foreground whitespace-nowrap">{row.tnkb}</TableCell>
+                                                        <TableCell className="text-xs py-2 font-medium">{row.nama_pemilik}</TableCell>
+                                                        <TableCell className="text-xs text-muted-foreground py-2 leading-relaxed">{row.alamat}</TableCell>
                                                     </TableRow>
                                                 ))}
                                             </TableBody>
