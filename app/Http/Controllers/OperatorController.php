@@ -193,6 +193,40 @@ class OperatorController extends Controller
     }
 
     /**
+     * Import a batch of rows streamed from frontend.
+     */
+    public function importBatch(Request $request): JsonResponse
+    {
+        $request->validate([
+            'rows' => 'required|array',
+            'is_first_batch' => 'nullable|boolean',
+            'is_last_batch' => 'nullable|boolean',
+            'truncate' => 'nullable|boolean',
+            'file_name' => 'nullable|string',
+        ]);
+
+        $rows = $request->input('rows', []);
+        $isFirst = filter_var($request->input('is_first_batch', false), FILTER_VALIDATE_BOOLEAN);
+        $isLast = filter_var($request->input('is_last_batch', false), FILTER_VALIDATE_BOOLEAN);
+        $truncate = filter_var($request->input('truncate', false), FILTER_VALIDATE_BOOLEAN);
+        $fileName = (string) $request->input('file_name', 'upload.csv');
+
+        try {
+            $result = $this->importService->importBatch($rows, $isFirst, $isLast, $truncate, $fileName);
+
+            return response()->json([
+                'success' => true,
+                'result' => $result,
+            ]);
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal mengimpor batch: '.$e->getMessage(),
+            ], 500);
+        }
+    }
+
+    /**
      * Update prize configuration (toggle active, change quantity).
      */
     public function updatePrize(Request $request, Prize $prize): JsonResponse

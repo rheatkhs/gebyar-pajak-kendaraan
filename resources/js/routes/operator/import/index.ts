@@ -54,8 +54,64 @@ preview.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
         })
     
     preview.form = previewForm
+/**
+* @see \App\Http\Controllers\OperatorController::batch
+ * @see app/Http/Controllers/OperatorController.php:198
+ * @route '/operator/import/batch'
+ */
+export const batch = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: batch.url(options),
+    method: 'post',
+})
+
+batch.definition = {
+    methods: ["post"],
+    url: '/operator/import/batch',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\OperatorController::batch
+ * @see app/Http/Controllers/OperatorController.php:198
+ * @route '/operator/import/batch'
+ */
+batch.url = (options?: RouteQueryOptions) => {
+    return batch.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\OperatorController::batch
+ * @see app/Http/Controllers/OperatorController.php:198
+ * @route '/operator/import/batch'
+ */
+batch.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: batch.url(options),
+    method: 'post',
+})
+
+    /**
+* @see \App\Http\Controllers\OperatorController::batch
+ * @see app/Http/Controllers/OperatorController.php:198
+ * @route '/operator/import/batch'
+ */
+    const batchForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: batch.url(options),
+        method: 'post',
+    })
+
+            /**
+* @see \App\Http\Controllers\OperatorController::batch
+ * @see app/Http/Controllers/OperatorController.php:198
+ * @route '/operator/import/batch'
+ */
+        batchForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: batch.url(options),
+            method: 'post',
+        })
+    
+    batch.form = batchForm
 const importMethod = {
     preview: Object.assign(preview, preview),
+batch: Object.assign(batch, batch),
 }
 
 export default importMethod

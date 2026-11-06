@@ -25,6 +25,7 @@ Route::prefix('operator')->group(function () {
     Route::post('/cancel/{winner}', [OperatorController::class, 'cancelWinner'])->name('operator.cancel');
     Route::post('/import', [OperatorController::class, 'import'])->name('operator.import');
     Route::post('/import/preview', [OperatorController::class, 'previewImport'])->name('operator.import.preview');
+    Route::post('/import/batch', [OperatorController::class, 'importBatch'])->name('operator.import.batch');
     Route::patch('/prizes/{prize}', [OperatorController::class, 'updatePrize'])->name('operator.prize.update');
     Route::post('/reset-winners', [OperatorController::class, 'resetWinners'])->name('operator.reset-winners');
 });

@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\OperatorController::update
- * @see app/Http/Controllers/OperatorController.php:198
+ * @see app/Http/Controllers/OperatorController.php:232
  * @route '/operator/prizes/{prize}'
  */
 export const update = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -16,7 +16,7 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\OperatorController::update
- * @see app/Http/Controllers/OperatorController.php:198
+ * @see app/Http/Controllers/OperatorController.php:232
  * @route '/operator/prizes/{prize}'
  */
 update.url = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ update.url = (args: { prize: number | { id: number } } | [prize: number | { id: 
 
 /**
 * @see \App\Http\Controllers\OperatorController::update
- * @see app/Http/Controllers/OperatorController.php:198
+ * @see app/Http/Controllers/OperatorController.php:232
  * @route '/operator/prizes/{prize}'
  */
 update.patch = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -59,7 +59,7 @@ update.patch = (args: { prize: number | { id: number } } | [prize: number | { id
 
     /**
 * @see \App\Http\Controllers\OperatorController::update
- * @see app/Http/Controllers/OperatorController.php:198
+ * @see app/Http/Controllers/OperatorController.php:232
  * @route '/operator/prizes/{prize}'
  */
     const updateForm = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -74,7 +74,7 @@ update.patch = (args: { prize: number | { id: number } } | [prize: number | { id
 
             /**
 * @see \App\Http\Controllers\OperatorController::update
- * @see app/Http/Controllers/OperatorController.php:198
+ * @see app/Http/Controllers/OperatorController.php:232
  * @route '/operator/prizes/{prize}'
  */
         updateForm.patch = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

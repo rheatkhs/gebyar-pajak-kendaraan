@@ -247,7 +247,7 @@ importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     importMethod.form = importMethodForm
 /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
- * @see app/Http/Controllers/OperatorController.php:230
+ * @see app/Http/Controllers/OperatorController.php:264
  * @route '/operator/reset-winners'
  */
 export const resetWinners = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -262,7 +262,7 @@ resetWinners.definition = {
 
 /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
- * @see app/Http/Controllers/OperatorController.php:230
+ * @see app/Http/Controllers/OperatorController.php:264
  * @route '/operator/reset-winners'
  */
 resetWinners.url = (options?: RouteQueryOptions) => {
@@ -271,7 +271,7 @@ resetWinners.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
- * @see app/Http/Controllers/OperatorController.php:230
+ * @see app/Http/Controllers/OperatorController.php:264
  * @route '/operator/reset-winners'
  */
 resetWinners.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -281,7 +281,7 @@ resetWinners.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
- * @see app/Http/Controllers/OperatorController.php:230
+ * @see app/Http/Controllers/OperatorController.php:264
  * @route '/operator/reset-winners'
  */
     const resetWinnersForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -291,7 +291,7 @@ resetWinners.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
- * @see app/Http/Controllers/OperatorController.php:230
+ * @see app/Http/Controllers/OperatorController.php:264
  * @route '/operator/reset-winners'
  */
         resetWinnersForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

@@ -5,8 +5,27 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Input } from '@/components/ui/input';
-import { UploadSimple, CheckCircle, Warning } from '@phosphor-icons/react';
+import { UploadSimple, CheckCircle, Warning, CircleNotch } from '@phosphor-icons/react';
 import axios from 'axios';
+
+function parseCSVLine(line: string): string[] {
+    const result: string[] = [];
+    let cur = '';
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+        const char = line[i];
+        if (char === '"') {
+            inQuotes = !inQuotes;
+        } else if (char === ',' && !inQuotes) {
+            result.push(cur.trim());
+            cur = '';
+        } else {
+            cur += char;
+        }
+    }
+    result.push(cur.trim());
+    return result;
+}
 interface PreviewRowItem {
     row?: number;
     tnkb: string;
@@ -21,6 +40,22 @@ export default function ParticipantList(props: PageProps) {
     const [truncateOnImport, setTruncateOnImport] = useState<boolean>(false);
     const [importLoading, setImportLoading] = useState<boolean>(false);
     const [previewLoading, setPreviewLoading] = useState<boolean>(false);
+    const [isStreaming, setIsStreaming] = useState<boolean>(false);
+    const [streamProgress, setStreamProgress] = useState<{
+        current: number;
+        total: number;
+        percent: number;
+        currentBatch: number;
+        totalBatches: number;
+        statusText: string;
+    }>({
+        current: 0,
+        total: 0,
+        percent: 0,
+        currentBatch: 0,
+        totalBatches: 0,
+        statusText: '',
+    });
     const [previewTab, setPreviewTab] = useState<'valid' | 'duplicate'>('valid');
     const [currentPage, setCurrentPage] = useState<number>(1);
     const pageSize = 6;
@@ -103,13 +138,129 @@ export default function ParticipantList(props: PageProps) {
             return;
         }
 
-        const formData = new FormData();
-        formData.append('file', importFile);
-        formData.append('truncate', truncateOnImport ? '1' : '0');
-
         setImportLoading(true);
         setSuccessMessage(null);
         setErrorMessage(null);
+
+        const isCsv = importFile.name.toLowerCase().endsWith('.csv');
+
+        if (isCsv) {
+            setIsStreaming(true);
+            setStreamProgress({
+                current: 0,
+                total: 0,
+                percent: 0,
+                currentBatch: 0,
+                totalBatches: 0,
+                statusText: 'Membaca dan menyiapkan baris data CSV...',
+            });
+
+            try {
+                const text = await importFile.text();
+                const rawLines = text.split(/\r?\n/);
+                const lines = rawLines.filter((l) => l.trim().length > 0);
+
+                if (lines.length < 2) {
+                    throw new Error('Berkas CSV kosong atau tidak memiliki baris data.');
+                }
+
+                const headerLine = lines[0];
+                const headerCols = parseCSVLine(headerLine);
+
+                let tnkbCol = -1;
+                let namaCol = -1;
+                let alamatCol = -1;
+
+                headerCols.forEach((col, idx) => {
+                    const val = col.toUpperCase().trim();
+                    if (val.includes('NO_POLISI') || val.includes('NO POLISI') || val.includes('PLAT')) {
+                        tnkbCol = idx;
+                    } else if (tnkbCol === -1 && val.includes('TNKB')) {
+                        tnkbCol = idx;
+                    } else if (val.includes('NAMA') || val.includes('PEMILIK')) {
+                        namaCol = idx;
+                    } else if (val.includes('ALAMAT')) {
+                        alamatCol = idx;
+                    }
+                });
+
+                if (tnkbCol === -1 || namaCol === -1) {
+                    tnkbCol = 0;
+                    namaCol = 1;
+                    alamatCol = 2;
+                }
+
+                const dataRows: Array<[string, string, string]> = [];
+                for (let i = 1; i < lines.length; i++) {
+                    const cols = parseCSVLine(lines[i]);
+                    const tnkb = cols[tnkbCol] || '';
+                    const nama = cols[namaCol] || '';
+                    const alamat = alamatCol !== -1 && cols[alamatCol] ? cols[alamatCol] : '-';
+                    dataRows.push([tnkb, nama, alamat]);
+                }
+
+                const batchSize = 3000;
+                const totalBatches = Math.ceil(dataRows.length / batchSize);
+                let totalProcessed = 0;
+
+                for (let b = 0; b < totalBatches; b++) {
+                    const batchSlice = dataRows.slice(b * batchSize, (b + 1) * batchSize);
+                    const isFirst = b === 0;
+                    const isLast = b === totalBatches - 1;
+
+                    setStreamProgress({
+                        current: totalProcessed,
+                        total: dataRows.length,
+                        percent: Math.round((b / totalBatches) * 100),
+                        currentBatch: b + 1,
+                        totalBatches,
+                        statusText: `Mengimpor batch ${b + 1} dari ${totalBatches}...`,
+                    });
+
+                    await axios.post('/operator/import/batch', {
+                        rows: batchSlice,
+                        is_first_batch: isFirst,
+                        is_last_batch: isLast,
+                        truncate: truncateOnImport,
+                        file_name: importFile.name,
+                    });
+
+                    totalProcessed += batchSlice.length;
+
+                    setStreamProgress({
+                        current: totalProcessed,
+                        total: dataRows.length,
+                        percent: Math.round(((b + 1) / totalBatches) * 100),
+                        currentBatch: b + 1,
+                        totalBatches,
+                        statusText: isLast ? 'Selesai!' : `Batch ${b + 1} berhasil disimpan.`,
+                    });
+                }
+
+                setSuccessMessage(`Berhasil mengimpor seluruh ${totalProcessed.toLocaleString()} data Wajib Pajak.`);
+                setTimeout(() => {
+                    setShowModal(false);
+                    router.reload();
+                }, 1500);
+            } catch (err: unknown) {
+                let msg = 'Gagal memproses batch impor berkas.';
+                if (axios.isAxiosError(err) && err.response?.data?.message) {
+                    msg = err.response.data.message;
+                } else if (err instanceof Error) {
+                    msg = err.message;
+                }
+                setErrorMessage(msg);
+            } finally {
+                setImportLoading(false);
+                setIsStreaming(false);
+            }
+            return;
+        }
+
+        // Fallback for XLSX/XLS files
+        const formData = new FormData();
+        formData.append('file', importFile);
+        formData.append('truncate', truncateOnImport ? '1' : '0');
 
         try {
             const resp = await axios.post<{
@@ -121,7 +272,7 @@ export default function ParticipantList(props: PageProps) {
             });
 
             if (resp.data.success) {
-                setSuccessMessage(`Berhasil mengimpor ${resp.data.stats.total_inserted} data Wajib Pajak.`);
+                setSuccessMessage(`Berhasil mengimpor ${resp.data.stats.total_inserted.toLocaleString()} data Wajib Pajak.`);
                 setTimeout(() => {
                     setShowModal(false);
                     router.reload();
@@ -334,13 +485,44 @@ export default function ParticipantList(props: PageProps) {
                                 })()}
                             </div>
                         )}
+                        {isStreaming && (
+                            <div className="space-y-3 p-4 rounded-lg border border-primary/30 bg-primary/5 text-start animate-in fade-in">
+                                <div className="flex items-center justify-between text-xs">
+                                    <span className="font-semibold text-foreground flex items-center gap-2">
+                                        <CircleNotch size={16} className="animate-spin text-primary shrink-0" />
+                                        <span>Sedang Mengimpor Data Wajib Pajak...</span>
+                                    </span>
+                                    <span className="font-mono font-bold text-primary text-sm">
+                                        {streamProgress.percent}%
+                                    </span>
+                                </div>
+
+                                <div className="w-full bg-muted rounded-full h-3 overflow-hidden border border-border/80">
+                                    <div
+                                        className="bg-primary h-full transition-all duration-300 ease-out rounded-full"
+                                        style={{ width: `${streamProgress.percent}%` }}
+                                    />
+                                </div>
+
+                                <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-0.5">
+                                    <span>Batch {streamProgress.currentBatch} dari {streamProgress.totalBatches}</span>
+                                    <span className="font-medium text-foreground font-mono">
+                                        {streamProgress.current.toLocaleString()} / {streamProgress.total.toLocaleString()} baris
+                                    </span>
+                                </div>
+                                <div className="text-[11px] text-muted-foreground italic">
+                                    {streamProgress.statusText}
+                                </div>
+                            </div>
+                        )}
 
                         <label className="flex items-start gap-3 p-3 rounded-lg border border-border bg-muted/20 hover:bg-muted/30 cursor-pointer transition-colors text-start">
                             <input
                                 type="checkbox"
                                 checked={truncateOnImport}
+                                disabled={importLoading || isStreaming}
                                 onChange={(e) => setTruncateOnImport(e.target.checked)}
-                                className="mt-0.5 size-4 rounded border-border text-primary focus:ring-primary"
+                                className="mt-0.5 size-4 rounded border-border text-primary focus:ring-primary disabled:opacity-50"
                             />
                             <div className="text-xs space-y-0.5">
                                 <div className="font-medium text-foreground">Kosongkan Data Lama (Reset)</div>
@@ -349,11 +531,20 @@ export default function ParticipantList(props: PageProps) {
                         </label>
 
                         <DialogFooter className="sm:justify-end gap-2 pt-3 border-t border-border">
-                            <Button type="button" variant="outline" size="sm" onClick={() => setShowModal(false)}>
+                            <Button type="button" variant="outline" size="sm" disabled={isStreaming} onClick={() => setShowModal(false)}>
                                 Batal
                             </Button>
-                            <Button type="submit" variant="default" size="sm" disabled={importLoading || !importFile || previewLoading}>
-                                {importLoading ? 'Memproses Impor...' : 'Mulai Impor Data'}
+                            <Button type="submit" variant="default" size="sm" disabled={importLoading || !importFile || previewLoading || isStreaming}>
+                                {isStreaming ? (
+                                    <span className="flex items-center gap-1.5">
+                                        <CircleNotch size={14} className="animate-spin" />
+                                        <span>Mengimpor ({streamProgress.percent}%)...</span>
+                                    </span>
+                                ) : importLoading ? (
+                                    'Memproses Impor...'
+                                ) : (
+                                    'Mulai Impor Data'
+                                )}
                             </Button>
                         </DialogFooter>
                     </form>

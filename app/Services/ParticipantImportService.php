@@ -270,4 +270,77 @@ class ParticipantImportService
             'skipped_data' => $skippedData,
         ];
     }
+
+    /**
+     * Import a chunk/batch of rows streamed from frontend.
+     */
+    public function importBatch(array $rows, bool $isFirstBatch = false, bool $isLastBatch = false, bool $truncate = false, string $fileName = 'upload.csv'): array
+    {
+        ini_set('memory_limit', '1024M');
+
+        if ($isFirstBatch && $truncate) {
+            Schema::disableForeignKeyConstraints();
+            DB::table('winners')->truncate();
+            DB::table('participants')->truncate();
+            Schema::enableForeignKeyConstraints();
+
+            DB::table('prizes')->update([
+                'remaining_quantity' => DB::raw('total_quantity'),
+            ]);
+        }
+
+        $batch = [];
+        $now = now();
+        $totalSkipped = 0;
+
+        foreach ($rows as $item) {
+            $rawTnkb = is_array($item) ? ($item[0] ?? '') : ($item['tnkb'] ?? '');
+            $rawNama = is_array($item) ? ($item[1] ?? '') : ($item['nama_pemilik'] ?? '');
+            $rawAlamat = is_array($item) ? ($item[2] ?? '-') : ($item['alamat'] ?? '-');
+
+            $cleanTnkb = strtoupper(trim(preg_replace('/\s+/', ' ', (string) $rawTnkb)));
+            $cleanTnkb = preg_replace('/[^A-Z0-9\s]/', '', $cleanTnkb);
+            $cleanNama = trim(preg_replace('/\s+/', ' ', (string) $rawNama));
+            $cleanAlamat = trim(preg_replace('/\s+/', ' ', (string) $rawAlamat));
+
+            if (strlen($cleanTnkb) < 3 || empty($cleanNama)) {
+                $totalSkipped++;
+
+                continue;
+            }
+
+            $batch[] = [
+                'tnkb' => $cleanTnkb,
+                'nama_pemilik' => $cleanNama,
+                'alamat' => $cleanAlamat ?: '-',
+                'is_winner' => false,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ];
+        }
+
+        $inserted = 0;
+        if (count($batch) > 0) {
+            $inserted = DB::table('participants')->insertOrIgnore($batch);
+        }
+
+        if ($isLastBatch) {
+            DrawLog::create([
+                'action' => 'import_batch_stream',
+                'payload' => [
+                    'file_name' => $fileName,
+                    'truncated' => $truncate,
+                    'total_count' => Participant::count(),
+                ],
+                'ip_address' => request()->ip() ?? '127.0.0.1',
+                'user_agent' => request()->userAgent() ?? 'CLI/System',
+            ]);
+        }
+
+        return [
+            'inserted' => $inserted,
+            'skipped' => $totalSkipped,
+            'total_current' => Participant::count(),
+        ];
+    }
 }
