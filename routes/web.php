@@ -24,8 +24,12 @@ Route::prefix('operator')->group(function () {
     Route::post('/confirm', [OperatorController::class, 'confirm'])->name('operator.confirm');
     Route::post('/cancel/{winner}', [OperatorController::class, 'cancelWinner'])->name('operator.cancel');
     Route::post('/import', [OperatorController::class, 'import'])->name('operator.import');
+    Route::post('/import/preview', [OperatorController::class, 'previewImport'])->name('operator.import.preview');
     Route::patch('/prizes/{prize}', [OperatorController::class, 'updatePrize'])->name('operator.prize.update');
     Route::post('/reset-winners', [OperatorController::class, 'resetWinners'])->name('operator.reset-winners');
 });
+Route::get('/panduan', function () {
+    return Inertia\Inertia::render('Panduan');
+})->name('panduan');
 
 Route::get('/stage', [StageController::class, 'index'])->name('stage');

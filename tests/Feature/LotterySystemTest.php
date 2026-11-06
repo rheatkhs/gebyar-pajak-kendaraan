@@ -32,6 +32,8 @@ class LotterySystemTest extends TestCase
 
         $stageResponse = $this->get('/stage');
         $stageResponse->assertStatus(200);
+        $panduanResponse = $this->get('/panduan');
+        $panduanResponse->assertStatus(200);
     }
 
     public function test_dashboard_loads_successfully_with_stats(): void

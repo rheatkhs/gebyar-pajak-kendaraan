@@ -1,4 +1,5 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../wayfinder'
+import importMethod7367d2 from './import'
 import prize from './prize'
 /**
 * @see \App\Http\Controllers\OperatorController::draw
@@ -246,7 +247,7 @@ importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     importMethod.form = importMethodForm
 /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
- * @see app/Http/Controllers/OperatorController.php:198
+ * @see app/Http/Controllers/OperatorController.php:229
  * @route '/operator/reset-winners'
  */
 export const resetWinners = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -261,7 +262,7 @@ resetWinners.definition = {
 
 /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
- * @see app/Http/Controllers/OperatorController.php:198
+ * @see app/Http/Controllers/OperatorController.php:229
  * @route '/operator/reset-winners'
  */
 resetWinners.url = (options?: RouteQueryOptions) => {
@@ -270,7 +271,7 @@ resetWinners.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
- * @see app/Http/Controllers/OperatorController.php:198
+ * @see app/Http/Controllers/OperatorController.php:229
  * @route '/operator/reset-winners'
  */
 resetWinners.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -280,7 +281,7 @@ resetWinners.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
- * @see app/Http/Controllers/OperatorController.php:198
+ * @see app/Http/Controllers/OperatorController.php:229
  * @route '/operator/reset-winners'
  */
     const resetWinnersForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -290,7 +291,7 @@ resetWinners.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
- * @see app/Http/Controllers/OperatorController.php:198
+ * @see app/Http/Controllers/OperatorController.php:229
  * @route '/operator/reset-winners'
  */
         resetWinnersForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -303,7 +304,7 @@ const operator = {
     draw: Object.assign(draw, draw),
 confirm: Object.assign(confirm, confirm),
 cancel: Object.assign(cancel, cancel),
-import: Object.assign(importMethod, importMethod),
+import: Object.assign(importMethod, importMethod7367d2),
 prize: Object.assign(prize, prize),
 resetWinners: Object.assign(resetWinners, resetWinners),
 }

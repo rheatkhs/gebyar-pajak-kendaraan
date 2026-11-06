@@ -113,7 +113,9 @@ void createInertiaApp({
             case lower === 'stage':
             case lower === 'operator':
             case lower === 'dashboard':
+            case lower === 'panduan':
             case lower === 'berita-acara':
+            case lower === 'participantlist':
                 return null;
             case name.startsWith('auth/'):
                 return AuthLayout;

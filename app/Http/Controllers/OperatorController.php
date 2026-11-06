@@ -161,6 +161,37 @@ class OperatorController extends Controller
     }
 
     /**
+     * Preview Excel/CSV participants before import.
+     */
+    public function previewImport(Request $request): JsonResponse
+    {
+        $request->validate([
+            'file' => 'required|file|mimes:xlsx,xls,csv|max:51200',
+        ]);
+
+        $file = $request->file('file');
+        $tempPath = $file->storeAs('imports', 'preview_'.time().'.'.$file->getClientOriginalExtension());
+        $fullPath = storage_path('app/'.$tempPath);
+
+        try {
+            $preview = $this->importService->preview($fullPath);
+            @unlink($fullPath);
+
+            return response()->json([
+                'success' => true,
+                'preview' => $preview,
+            ]);
+        } catch (Exception $e) {
+            @unlink($fullPath);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Gagal membaca pratinjau file: '.$e->getMessage(),
+            ], 500);
+        }
+    }
+
+    /**
      * Update prize configuration (toggle active, change quantity).
      */
     public function updatePrize(Request $request, Prize $prize): JsonResponse

@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +20,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        if (
+            request()->server('HTTP_X_FORWARDED_PROTO') === 'https' ||
+            request()->isSecure() ||
+            str_contains(config('app.url'), 'https://')
+        ) {
+            URL::forceScheme('https');
+        }
     }
 }

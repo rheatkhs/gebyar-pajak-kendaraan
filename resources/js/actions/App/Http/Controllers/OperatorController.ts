@@ -244,8 +244,63 @@ importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     
     importMethod.form = importMethodForm
 /**
-* @see \App\Http\Controllers\OperatorController::updatePrize
+* @see \App\Http\Controllers\OperatorController::previewImport
  * @see app/Http/Controllers/OperatorController.php:166
+ * @route '/operator/import/preview'
+ */
+export const previewImport = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: previewImport.url(options),
+    method: 'post',
+})
+
+previewImport.definition = {
+    methods: ["post"],
+    url: '/operator/import/preview',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\OperatorController::previewImport
+ * @see app/Http/Controllers/OperatorController.php:166
+ * @route '/operator/import/preview'
+ */
+previewImport.url = (options?: RouteQueryOptions) => {
+    return previewImport.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\OperatorController::previewImport
+ * @see app/Http/Controllers/OperatorController.php:166
+ * @route '/operator/import/preview'
+ */
+previewImport.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: previewImport.url(options),
+    method: 'post',
+})
+
+    /**
+* @see \App\Http\Controllers\OperatorController::previewImport
+ * @see app/Http/Controllers/OperatorController.php:166
+ * @route '/operator/import/preview'
+ */
+    const previewImportForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+        action: previewImport.url(options),
+        method: 'post',
+    })
+
+            /**
+* @see \App\Http\Controllers\OperatorController::previewImport
+ * @see app/Http/Controllers/OperatorController.php:166
+ * @route '/operator/import/preview'
+ */
+        previewImportForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+            action: previewImport.url(options),
+            method: 'post',
+        })
+    
+    previewImport.form = previewImportForm
+/**
+* @see \App\Http\Controllers\OperatorController::updatePrize
+ * @see app/Http/Controllers/OperatorController.php:197
  * @route '/operator/prizes/{prize}'
  */
 export const updatePrize = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -260,7 +315,7 @@ updatePrize.definition = {
 
 /**
 * @see \App\Http\Controllers\OperatorController::updatePrize
- * @see app/Http/Controllers/OperatorController.php:166
+ * @see app/Http/Controllers/OperatorController.php:197
  * @route '/operator/prizes/{prize}'
  */
 updatePrize.url = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -293,7 +348,7 @@ updatePrize.url = (args: { prize: number | { id: number } } | [prize: number | {
 
 /**
 * @see \App\Http\Controllers\OperatorController::updatePrize
- * @see app/Http/Controllers/OperatorController.php:166
+ * @see app/Http/Controllers/OperatorController.php:197
  * @route '/operator/prizes/{prize}'
  */
 updatePrize.patch = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -303,7 +358,7 @@ updatePrize.patch = (args: { prize: number | { id: number } } | [prize: number |
 
     /**
 * @see \App\Http\Controllers\OperatorController::updatePrize
- * @see app/Http/Controllers/OperatorController.php:166
+ * @see app/Http/Controllers/OperatorController.php:197
  * @route '/operator/prizes/{prize}'
  */
     const updatePrizeForm = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -318,7 +373,7 @@ updatePrize.patch = (args: { prize: number | { id: number } } | [prize: number |
 
             /**
 * @see \App\Http\Controllers\OperatorController::updatePrize
- * @see app/Http/Controllers/OperatorController.php:166
+ * @see app/Http/Controllers/OperatorController.php:197
  * @route '/operator/prizes/{prize}'
  */
         updatePrizeForm.patch = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -334,7 +389,7 @@ updatePrize.patch = (args: { prize: number | { id: number } } | [prize: number |
     updatePrize.form = updatePrizeForm
 /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
- * @see app/Http/Controllers/OperatorController.php:198
+ * @see app/Http/Controllers/OperatorController.php:229
  * @route '/operator/reset-winners'
  */
 export const resetWinners = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -349,7 +404,7 @@ resetWinners.definition = {
 
 /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
- * @see app/Http/Controllers/OperatorController.php:198
+ * @see app/Http/Controllers/OperatorController.php:229
  * @route '/operator/reset-winners'
  */
 resetWinners.url = (options?: RouteQueryOptions) => {
@@ -358,7 +413,7 @@ resetWinners.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
- * @see app/Http/Controllers/OperatorController.php:198
+ * @see app/Http/Controllers/OperatorController.php:229
  * @route '/operator/reset-winners'
  */
 resetWinners.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -368,7 +423,7 @@ resetWinners.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
- * @see app/Http/Controllers/OperatorController.php:198
+ * @see app/Http/Controllers/OperatorController.php:229
  * @route '/operator/reset-winners'
  */
     const resetWinnersForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -378,7 +433,7 @@ resetWinners.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
- * @see app/Http/Controllers/OperatorController.php:198
+ * @see app/Http/Controllers/OperatorController.php:229
  * @route '/operator/reset-winners'
  */
         resetWinnersForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -387,6 +442,6 @@ resetWinners.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
         })
     
     resetWinners.form = resetWinnersForm
-const OperatorController = { draw, confirm, cancelWinner, importMethod, updatePrize, resetWinners, import: importMethod }
+const OperatorController = { draw, confirm, cancelWinner, importMethod, previewImport, updatePrize, resetWinners, import: importMethod }
 
 export default OperatorController

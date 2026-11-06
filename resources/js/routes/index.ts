@@ -417,6 +417,77 @@ operator.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     
     operator.form = operatorForm
 /**
+ * @see routes/web.php:31
+ * @route '/panduan'
+ */
+export const panduan = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: panduan.url(options),
+    method: 'get',
+})
+
+panduan.definition = {
+    methods: ["get","head"],
+    url: '/panduan',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+ * @see routes/web.php:31
+ * @route '/panduan'
+ */
+panduan.url = (options?: RouteQueryOptions) => {
+    return panduan.definition.url + queryParams(options)
+}
+
+/**
+ * @see routes/web.php:31
+ * @route '/panduan'
+ */
+panduan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: panduan.url(options),
+    method: 'get',
+})
+/**
+ * @see routes/web.php:31
+ * @route '/panduan'
+ */
+panduan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: panduan.url(options),
+    method: 'head',
+})
+
+    /**
+ * @see routes/web.php:31
+ * @route '/panduan'
+ */
+    const panduanForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: panduan.url(options),
+        method: 'get',
+    })
+
+            /**
+ * @see routes/web.php:31
+ * @route '/panduan'
+ */
+        panduanForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: panduan.url(options),
+            method: 'get',
+        })
+            /**
+ * @see routes/web.php:31
+ * @route '/panduan'
+ */
+        panduanForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: panduan.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    panduan.form = panduanForm
+/**
 * @see \App\Http\Controllers\StageController::stage
  * @see app/Http/Controllers/StageController.php:15
  * @route '/stage'

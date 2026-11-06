@@ -56,7 +56,9 @@ class ParticipantImportService
                 if (! $headerFound) {
                     foreach ($cells as $idx => $cellValue) {
                         $val = strtoupper(trim((string) $cellValue));
-                        if (str_contains($val, 'TNKB') || str_contains($val, 'PLAT') || str_contains($val, 'NO POLISI')) {
+                        if (str_contains($val, 'NO_POLISI') || str_contains($val, 'NO POLISI') || str_contains($val, 'PLAT')) {
+                            $tnkbCol = $idx;
+                        } elseif ($tnkbCol === null && str_contains($val, 'TNKB')) {
                             $tnkbCol = $idx;
                         } elseif (str_contains($val, 'NAMA') || str_contains($val, 'PEMILIK')) {
                             $namaCol = $idx;
@@ -147,6 +149,103 @@ class ParticipantImportService
             'total_inserted' => $totalInserted,
             'total_skipped' => $totalSkipped,
             'total_count' => Participant::count(),
+        ];
+    }
+
+    /**
+     * Preview participants from an uploaded file (XLSX, XLS, CSV).
+     */
+    public function preview(string $filePath, int $previewLimit = 15): array
+    {
+        ini_set('memory_limit', '1024M');
+        set_time_limit(300);
+
+        $extension = strtolower(pathinfo($filePath, PATHINFO_EXTENSION));
+        $reader = ($extension === 'csv') ? new CSVReader : new XLSXReader;
+
+        $reader->open($filePath);
+
+        $headerFound = false;
+        $tnkbCol = null;
+        $namaCol = null;
+        $alamatCol = null;
+
+        $totalRows = 0;
+        $validRows = 0;
+        $skippedRows = 0;
+        $previewData = [];
+        $seenTnkb = [];
+
+        foreach ($reader->getSheetIterator() as $sheet) {
+            foreach ($sheet->getRowIterator() as $row) {
+                $cells = $row->toArray();
+
+                if (! $headerFound) {
+                    foreach ($cells as $idx => $cellValue) {
+                        $val = strtoupper(trim((string) $cellValue));
+                        if (str_contains($val, 'NO_POLISI') || str_contains($val, 'NO POLISI') || str_contains($val, 'PLAT')) {
+                            $tnkbCol = $idx;
+                        } elseif ($tnkbCol === null && str_contains($val, 'TNKB')) {
+                            $tnkbCol = $idx;
+                        } elseif (str_contains($val, 'NAMA') || str_contains($val, 'PEMILIK')) {
+                            $namaCol = $idx;
+                        } elseif (str_contains($val, 'ALAMAT')) {
+                            $alamatCol = $idx;
+                        }
+                    }
+
+                    if ($tnkbCol !== null && $namaCol !== null) {
+                        $headerFound = true;
+                    }
+
+                    continue;
+                }
+
+                $totalRows++;
+
+                $rawTnkb = isset($cells[$tnkbCol]) ? (string) $cells[$tnkbCol] : '';
+                $rawNama = isset($cells[$namaCol]) ? (string) $cells[$namaCol] : '';
+                $rawAlamat = ($alamatCol !== null && isset($cells[$alamatCol])) ? (string) $cells[$alamatCol] : '-';
+
+                $cleanTnkb = strtoupper(trim(preg_replace('/\s+/', ' ', $rawTnkb)));
+                $cleanTnkb = preg_replace('/[^A-Z0-9\s]/', '', $cleanTnkb);
+                $cleanNama = trim(preg_replace('/\s+/', ' ', $rawNama));
+                $cleanAlamat = trim(preg_replace('/\s+/', ' ', $rawAlamat));
+
+                if (strlen($cleanTnkb) < 3 || empty($cleanNama)) {
+                    $skippedRows++;
+
+                    continue;
+                }
+
+                $compactKey = str_replace(' ', '', $cleanTnkb);
+                if (isset($seenTnkb[$compactKey])) {
+                    $skippedRows++;
+
+                    continue;
+                }
+                $seenTnkb[$compactKey] = true;
+
+                $validRows++;
+
+                if (count($previewData) < $previewLimit) {
+                    $previewData[] = [
+                        'tnkb' => $cleanTnkb,
+                        'nama_pemilik' => $cleanNama,
+                        'alamat' => $cleanAlamat ?: '-',
+                    ];
+                }
+            }
+            break;
+        }
+
+        $reader->close();
+
+        return [
+            'total_rows' => $totalRows,
+            'valid_rows' => $validRows,
+            'skipped_rows' => $skippedRows,
+            'preview_data' => $previewData,
         ];
     }
 }

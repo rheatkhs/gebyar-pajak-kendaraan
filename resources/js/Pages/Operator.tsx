@@ -89,6 +89,13 @@ export default function Operator({
     const [showResetModal, setShowResetModal] = useState<boolean>(false);
     const [importLoading, setImportLoading] = useState<boolean>(false);
     const [importFile, setImportFile] = useState<File | null>(null);
+    const [previewLoading, setPreviewLoading] = useState<boolean>(false);
+    const [previewData, setPreviewData] = useState<{
+        total_rows: number;
+        valid_rows: number;
+        skipped_rows: number;
+        preview_data: Array<{ tnkb: string; nama_pemilik: string; alamat: string }>;
+    } | null>(null);
     const [truncateOnImport, setTruncateOnImport] = useState<boolean>(false);
     const [statusMessage, setStatusMessage] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
 
@@ -322,6 +329,46 @@ export default function Operator({
             }
         } catch {
             showToast('Gagal mereset data pemenang.', 'error');
+        }
+    };
+
+    const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0] || null;
+        setImportFile(file);
+        setPreviewData(null);
+
+        if (!file) {
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append('file', file);
+        setPreviewLoading(true);
+
+        try {
+            const resp = await axios.post<{
+                success: boolean;
+                preview: {
+                    total_rows: number;
+                    valid_rows: number;
+                    skipped_rows: number;
+                    preview_data: Array<{ tnkb: string; nama_pemilik: string; alamat: string }>;
+                };
+            }>('/operator/import/preview', formData, {
+                headers: { 'Content-Type': 'multipart/form-data' },
+            });
+
+            if (resp.data.success) {
+                setPreviewData(resp.data.preview);
+            }
+        } catch (err: unknown) {
+            let msg = 'Gagal memuat pratinjau berkas.';
+            if (axios.isAxiosError(err) && err.response?.data?.message) {
+                msg = err.response.data.message;
+            }
+            showToast(msg, 'error');
+        } finally {
+            setPreviewLoading(false);
         }
     };
 
@@ -696,31 +743,83 @@ export default function Operator({
 
             {/* Import Excel Dialog */}
             <Dialog open={showImportModal} onOpenChange={setShowImportModal}>
-                <DialogContent className="max-w-md">
+                <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
                     <DialogHeader className="text-center sm:text-center">
                         <div className="mx-auto mb-3 flex size-14 items-center justify-center rounded-full bg-primary/10 text-primary">
                             <UploadSimple size={26} weight="bold" />
                         </div>
                         <DialogTitle className="text-center text-lg font-bold text-foreground">
-                            Impor Data Wajib Pajak
+                            Impor & Pratinjau Data Wajib Pajak
                         </DialogTitle>
                         <DialogDescription className="text-center text-xs text-muted-foreground leading-relaxed mt-1">
-                            Unggah berkas Excel (.xlsx, .xls, .csv) yang berisi data nomor plat (TNKB), nama pemilik, dan alamat.
+                            Unggah berkas CSV/Excel. Data akan dibersihkan secara otomatis (normalisasi TNKB, pembersihan spasi, validasi data).
                         </DialogDescription>
                     </DialogHeader>
                     <form onSubmit={handleUploadExcel} className="space-y-4 pt-1">
                         <div className="space-y-1.5 text-start">
-                            <label className="text-xs font-semibold text-foreground">Pilih Berkas Excel</label>
+                            <label className="text-xs font-semibold text-foreground">Pilih Berkas CSV / Excel</label>
                             <Input
                                 type="file"
                                 accept=".xlsx,.xls,.csv"
-                                onChange={(e) => setImportFile(e.target.files?.[0] || null)}
+                                onChange={handleFileChange}
                                 className="text-xs cursor-pointer"
                             />
                             <p className="text-[11px] text-muted-foreground">
                                 Kolom acuan: <span className="font-mono font-bold text-foreground">TNKB</span>, <span className="font-mono font-bold text-foreground">NAMA PEMILIK</span>, <span className="font-mono font-bold text-foreground">ALAMAT</span>.
                             </p>
                         </div>
+
+                        {previewLoading && (
+                            <div className="text-center py-4 text-xs text-muted-foreground animate-pulse">
+                                Menganalisis & membersihkan data berkas...
+                            </div>
+                        )}
+
+                        {previewData && (
+                            <div className="space-y-3 border border-border rounded-lg p-3 bg-muted/10 text-start">
+                                <div className="text-xs font-bold text-foreground flex items-center justify-between">
+                                    <span>Hasil Pratinjau & Pembersihan Data</span>
+                                    <span className="text-[11px] text-muted-foreground font-normal">Menampilkan sampel {previewData.preview_data.length} dari {previewData.valid_rows} data valid</span>
+                                </div>
+                                <div className="grid grid-cols-3 gap-2 text-center">
+                                    <div className="bg-background p-2 rounded border border-border">
+                                        <div className="text-[10px] text-muted-foreground">Total Baris</div>
+                                        <div className="text-sm font-bold text-foreground">{previewData.total_rows}</div>
+                                    </div>
+                                    <div className="bg-background p-2 rounded border border-border">
+                                        <div className="text-[10px] text-muted-foreground">Data Valid</div>
+                                        <div className="text-sm font-bold text-emerald-600">{previewData.valid_rows}</div>
+                                    </div>
+                                    <div className="bg-background p-2 rounded border border-border">
+                                        <div className="text-[10px] text-muted-foreground">Dilewati / Invalid</div>
+                                        <div className="text-sm font-bold text-destructive">{previewData.skipped_rows}</div>
+                                    </div>
+                                </div>
+
+                                {previewData.preview_data.length > 0 && (
+                                    <div className="max-h-48 overflow-y-auto rounded border border-border bg-background">
+                                        <Table>
+                                            <TableHeader>
+                                                <TableRow>
+                                                    <TableHead className="text-[11px] py-1.5">TNKB (No. Polisi)</TableHead>
+                                                    <TableHead className="text-[11px] py-1.5">Nama Pemilik</TableHead>
+                                                    <TableHead className="text-[11px] py-1.5">Alamat</TableHead>
+                                                </TableRow>
+                                            </TableHeader>
+                                            <TableBody>
+                                                {previewData.preview_data.map((row, idx) => (
+                                                    <TableRow key={idx}>
+                                                        <TableCell className="text-[11px] font-mono py-1.5 font-semibold">{row.tnkb}</TableCell>
+                                                        <TableCell className="text-[11px] py-1.5">{row.nama_pemilik}</TableCell>
+                                                        <TableCell className="text-[11px] text-muted-foreground text-[10px] py-1.5 truncate max-w-[200px]">{row.alamat}</TableCell>
+                                                    </TableRow>
+                                                ))}
+                                            </TableBody>
+                                        </Table>
+                                    </div>
+                                )}
+                            </div>
+                        )}
 
                         <label className="flex items-center gap-2.5 p-3 rounded-lg border border-border bg-muted/20 cursor-pointer text-start">
                             <input
@@ -739,8 +838,8 @@ export default function Operator({
                             <Button type="button" variant="outline" className="px-6" onClick={() => setShowImportModal(false)}>
                                 Batal
                             </Button>
-                            <Button type="submit" variant="default" className="px-6" disabled={importLoading || !importFile}>
-                                {importLoading ? 'Memproses...' : 'Mulai Impor'}
+                            <Button type="submit" variant="default" className="px-6" disabled={importLoading || !importFile || previewLoading}>
+                                {importLoading ? 'Memproses Impor...' : 'Mulai Impor Data'}
                             </Button>
                         </DialogFooter>
                     </form>
