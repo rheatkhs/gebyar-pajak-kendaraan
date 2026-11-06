@@ -12,6 +12,7 @@ use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -139,11 +140,11 @@ class OperatorController extends Controller
         $truncate = filter_var($request->input('truncate', false), FILTER_VALIDATE_BOOLEAN);
 
         $tempPath = $file->storeAs('imports', 'import_'.time().'.'.$file->getClientOriginalExtension());
-        $fullPath = storage_path('app/'.$tempPath);
+        $fullPath = Storage::path($tempPath);
 
         try {
             $stats = $this->importService->import($fullPath, $truncate);
-            @unlink($fullPath);
+            Storage::delete($tempPath);
 
             return response()->json([
                 'success' => true,
@@ -151,7 +152,7 @@ class OperatorController extends Controller
                 'stats' => $stats,
             ]);
         } catch (Exception $e) {
-            @unlink($fullPath);
+            Storage::delete($tempPath);
 
             return response()->json([
                 'success' => false,
@@ -171,18 +172,18 @@ class OperatorController extends Controller
 
         $file = $request->file('file');
         $tempPath = $file->storeAs('imports', 'preview_'.time().'.'.$file->getClientOriginalExtension());
-        $fullPath = storage_path('app/'.$tempPath);
+        $fullPath = Storage::path($tempPath);
 
         try {
             $preview = $this->importService->preview($fullPath);
-            @unlink($fullPath);
+            Storage::delete($tempPath);
 
             return response()->json([
                 'success' => true,
                 'preview' => $preview,
             ]);
         } catch (Exception $e) {
-            @unlink($fullPath);
+            Storage::delete($tempPath);
 
             return response()->json([
                 'success' => false,

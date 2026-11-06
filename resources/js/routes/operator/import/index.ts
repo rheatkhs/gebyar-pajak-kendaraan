@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\OperatorController::preview
- * @see app/Http/Controllers/OperatorController.php:166
+ * @see app/Http/Controllers/OperatorController.php:167
  * @route '/operator/import/preview'
  */
 export const preview = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ preview.definition = {
 
 /**
 * @see \App\Http\Controllers\OperatorController::preview
- * @see app/Http/Controllers/OperatorController.php:166
+ * @see app/Http/Controllers/OperatorController.php:167
  * @route '/operator/import/preview'
  */
 preview.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ preview.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\OperatorController::preview
- * @see app/Http/Controllers/OperatorController.php:166
+ * @see app/Http/Controllers/OperatorController.php:167
  * @route '/operator/import/preview'
  */
 preview.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ preview.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\OperatorController::preview
- * @see app/Http/Controllers/OperatorController.php:166
+ * @see app/Http/Controllers/OperatorController.php:167
  * @route '/operator/import/preview'
  */
     const previewForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -45,7 +45,7 @@ preview.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\OperatorController::preview
- * @see app/Http/Controllers/OperatorController.php:166
+ * @see app/Http/Controllers/OperatorController.php:167
  * @route '/operator/import/preview'
  */
         previewForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
