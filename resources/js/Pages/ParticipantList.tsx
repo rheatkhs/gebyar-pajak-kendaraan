@@ -192,11 +192,17 @@ export default function ParticipantList(props: PageProps) {
                                         <div className="text-base sm:text-lg font-bold text-emerald-600 mt-0.5">{previewData.valid_rows.toLocaleString()}</div>
                                     </div>
                                     <div className="bg-background p-2.5 sm:p-3 rounded-lg border border-border shadow-xs">
-                                        <div className="text-[11px] text-muted-foreground font-medium">Dilewati / Invalid</div>
+                                        <div className="text-[11px] text-muted-foreground font-medium">Dilewati (Duplikat)</div>
                                         <div className="text-base sm:text-lg font-bold text-destructive mt-0.5">{previewData.skipped_rows.toLocaleString()}</div>
+                                        <div className="text-[10px] text-muted-foreground">Nomor plat duplikat</div>
                                     </div>
                                 </div>
 
+                                {previewData.skipped_rows > 0 && (
+                                    <div className="text-[11px] text-muted-foreground bg-background/80 p-2.5 rounded-md border border-border/60 leading-relaxed">
+                                        <span className="font-semibold text-foreground">Catatan:</span> Sebanyak <strong>{previewData.skipped_rows.toLocaleString()} data dilewati</strong> secara otomatis karena nomor polisi (TNKB) sudah terdaftar pada baris sebelumnya di dalam berkas.
+                                    </div>
+                                )}
                                 {previewData.preview_data.length > 0 && (
                                     <div className="max-h-60 overflow-y-auto overflow-x-auto rounded-lg border border-border bg-background w-full">
                                         <Table className="w-full min-w-[550px]">
