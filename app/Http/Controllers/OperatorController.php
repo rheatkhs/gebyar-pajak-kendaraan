@@ -7,6 +7,7 @@ use App\Models\Participant;
 use App\Models\Prize;
 use App\Models\Winner;
 use App\Services\DrawService;
+use App\Services\EventNotificationService;
 use App\Services\ParticipantImportService;
 use Exception;
 use Illuminate\Http\JsonResponse;
@@ -88,6 +89,7 @@ class OperatorController extends Controller
                 (int) $validated['participant_id'],
                 $validated['notes'] ?? null
             );
+            EventNotificationService::winnerConfirmed($winner);
 
             return response()->json([
                 'success' => true,
@@ -112,6 +114,7 @@ class OperatorController extends Controller
         ]);
 
         try {
+            EventNotificationService::winnerCanceled($winner, $validated['reason']);
             $this->drawService->cancelWinner($winner->id, $validated['reason']);
 
             return response()->json([
@@ -145,6 +148,13 @@ class OperatorController extends Controller
         try {
             $stats = $this->importService->import($fullPath, $truncate);
             Storage::delete($tempPath);
+
+            EventNotificationService::importCompleted(
+                $stats['total_processed'],
+                $stats['total_inserted'],
+                $stats['total_skipped'],
+                $file->getClientOriginalName()
+            );
 
             return response()->json([
                 'success' => true,
@@ -279,6 +289,8 @@ class OperatorController extends Controller
             'ip_address' => $request->ip() ?? '127.0.0.1',
             'user_agent' => $request->userAgent() ?? 'CLI/System',
         ]);
+
+        EventNotificationService::winnersReset();
 
         return response()->json([
             'success' => true,

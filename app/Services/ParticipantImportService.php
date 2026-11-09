@@ -335,6 +335,8 @@ class ParticipantImportService
                 'ip_address' => request()->ip() ?? '127.0.0.1',
                 'user_agent' => request()->userAgent() ?? 'CLI/System',
             ]);
+
+            EventNotificationService::importCompleted(Participant::count(), Participant::count(), 0, $fileName);
         }
 
         return [
