@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 import { useLatest } from '@laravilt/support/composables/hooks';
 import { useLocalization } from '@laravilt/support/composables/useLocalization';
 import { notify } from '@laravilt/notifications/composables/useNotification';
+import axios from 'axios';
 
 export interface DatabaseNotification {
     id: string;
@@ -55,9 +56,6 @@ const getStatusColor = (status: string): string => {
     }
 };
 
-function getCsrfToken(): string {
-    return document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
-}
 
 export default function NotificationCenter({ pollingInterval = '30s' }: NotificationCenterProps) {
     const { trans } = useLocalization();
@@ -118,10 +116,9 @@ export default function NotificationCenter({ pollingInterval = '30s' }: Notifica
         }
 
         try {
-            const response = await fetch(`/${latest.current.panelPath}/notifications`);
-            const data = await response.json();
-            setNotifications(data.notifications || []);
-            setUnreadCount(data.unreadCount || 0);
+            const resp = await axios.get(`/${latest.current.panelPath}/notifications`);
+            setNotifications(resp.data.notifications || []);
+            setUnreadCount(resp.data.unreadCount || 0);
         } catch (error) {
             console.error('Failed to fetch notifications:', error);
         }
@@ -129,17 +126,7 @@ export default function NotificationCenter({ pollingInterval = '30s' }: Notifica
 
     const markAsRead = async (id: string) => {
         try {
-            const response = await fetch(`/${latest.current.panelPath}/notifications/${id}/read`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': csrfToken(),
-                },
-            });
-
-            if (!response.ok) {
-                throw new Error(`HTTP ${response.status}`);
-            }
+            await axios.post(`/${latest.current.panelPath}/notifications/${id}/read`);
 
             const notification = notificationsRef.current.find((n) => n.id === id);
 
@@ -156,17 +143,7 @@ export default function NotificationCenter({ pollingInterval = '30s' }: Notifica
 
     const markAllAsRead = async () => {
         try {
-            const response = await fetch(`/${latest.current.panelPath}/notifications/read-all`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': csrfToken(),
-                },
-            });
-
-            if (!response.ok) {
-                throw new Error(`HTTP ${response.status}`);
-            }
+            await axios.post(`/${latest.current.panelPath}/notifications/read-all`);
 
             const readAt = new Date().toISOString();
             setNotifications(notificationsRef.current.map((n) => ({ ...n, readAt })));
@@ -242,14 +219,14 @@ export default function NotificationCenter({ pollingInterval = '30s' }: Notifica
             </SheetTrigger>
 
             <SheetContent className="w-full sm:max-w-md flex flex-col p-0">
-                <SheetHeader className="border-b p-4 pb-3">
-                    <div className="flex items-center justify-between">
+                <SheetHeader className="border-b p-4 pb-3 pr-12">
+                    <div className="flex items-center justify-between gap-2">
                         <SheetTitle className="flex items-center gap-2 text-base font-semibold">
                             <Bell className="h-4 w-4" />
-                            {trans('notifications::notifications.title') || 'Notifikasi'}
+                            <span>{trans('notifications::notifications.title') || 'Notifikasi'}</span>
                             {unreadCount > 0 && (
                                 <Badge variant="secondary" className="text-xs">
-                                    {unreadCount} belum dibaca
+                                    {unreadCount}
                                 </Badge>
                             )}
                         </SheetTitle>
@@ -259,7 +236,7 @@ export default function NotificationCenter({ pollingInterval = '30s' }: Notifica
                                     variant="ghost"
                                     size="sm"
                                     onClick={markAllAsRead}
-                                    className="h-8 gap-1.5 text-xs text-muted-foreground hover:text-foreground cursor-pointer"
+                                    className="h-8 gap-1.5 text-xs text-muted-foreground hover:text-foreground cursor-pointer px-2"
                                     title="Tandai semua sudah dibaca"
                                 >
                                     <CheckCheck className="h-4 w-4 text-emerald-600" />
