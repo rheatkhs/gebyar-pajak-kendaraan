@@ -1,6 +1,6 @@
 import { usePage } from '@inertiajs/react';
 import GlobalSearch from '@laravilt/ai/components/GlobalSearch';
-import NotificationCenter from '@laravilt/notifications/components/NotificationCenter';
+import NotificationCenter from '@/components/notification-center';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import type { BreadcrumbItem as BreadcrumbItemType } from '@/types';

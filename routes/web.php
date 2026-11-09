@@ -34,3 +34,10 @@ Route::get('/panduan', function () {
 })->name('panduan');
 
 Route::get('/stage', [StageController::class, 'index'])->name('stage');
+// Prevent deletion of database notifications (read-only audit history)
+Route::delete('/admin/notifications/{id}', function () {
+    return response()->json(['message' => 'Notifikasi bersifat riwayat permanen dan tidak dapat dihapus.'], 403);
+});
+Route::delete('/admin/notifications', function () {
+    return response()->json(['message' => 'Notifikasi bersifat riwayat permanen dan tidak dapat dihapus.'], 403);
+});

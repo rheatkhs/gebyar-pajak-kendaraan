@@ -36,6 +36,9 @@ function laraviltResolver() {
             if (id === '@laravilt/panel/components/PanelSidebar') {
                 return resolve(__dirname, 'resources/js/components/app-sidebar.tsx').replace(/\\/g, '/');
             }
+            if (id === '@laravilt/notifications/components/NotificationCenter') {
+                return resolve(__dirname, 'resources/js/components/notification-center.tsx').replace(/\\/g, '/');
+            }
             const match = id.match(/^@laravilt\/([^/]+)(?:\/(.*))?$/);
             if (!match) return null;
             const [, pkg, subpath] = match;
