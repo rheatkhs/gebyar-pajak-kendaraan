@@ -78,8 +78,27 @@ export default function Operator({
 
     // Dialog states
     const [showCancelRollDialog, setShowCancelRollDialog] = useState<boolean>(false);
+    const [showConfirmModal, setShowConfirmModal] = useState<boolean>(false);
     const [winnerToCancel, setWinnerToCancel] = useState<Winner | null>(null);
 
+    // Dewan Saksi states
+    const [witnessDinsos, setWitnessDinsos] = useState<{ checked: boolean; name: string }>({
+        checked: true,
+        name: 'Dinas Sosial Kota Pekalongan',
+    });
+    const [witnessNotaris, setWitnessNotaris] = useState<{ checked: boolean; name: string }>({
+        checked: true,
+        name: 'Notaris PPAT',
+    });
+    const [witnessPolisi, setWitnessPolisi] = useState<{ checked: boolean; name: string }>({
+        checked: true,
+        name: 'Polres Pekalongan Kota',
+    });
+    const [witnessPanitia, setWitnessPanitia] = useState<{ checked: boolean; name: string }>({
+        checked: true,
+        name: 'Panitia Samsat / BPKAD',
+    });
+    const [confirmNotes, setConfirmNotes] = useState<string>('');
     // Audio & Stage status
     const [isMuted, setIsMuted] = useState<boolean>(false);
     const [stageConnected, setStageConnected] = useState<boolean>(false);
@@ -214,14 +233,33 @@ export default function Operator({
     const handleConfirmWinner = async () => {
         if (!currentCandidate || !selectedPrize) return;
 
+        const witnessesList = [
+            witnessDinsos.checked ? `Dinas Sosial (${witnessDinsos.name})` : null,
+            witnessNotaris.checked ? `Notaris (${witnessNotaris.name})` : null,
+            witnessPolisi.checked ? `Kepolisian (${witnessPolisi.name})` : null,
+            witnessPanitia.checked ? `Panitia (${witnessPanitia.name})` : null,
+        ].filter(Boolean);
+
+        const formattedNotes = [
+            `Disahkan Dewan Saksi: ${witnessesList.join(', ')}.`,
+            confirmNotes ? `Catatan: ${confirmNotes}` : null,
+        ].filter(Boolean).join(' ');
+
+        const witnessesPayload = [
+            witnessDinsos.checked ? { agency: 'Dinas Sosial', name: witnessDinsos.name } : null,
+            witnessNotaris.checked ? { agency: 'Notaris', name: witnessNotaris.name } : null,
+            witnessPolisi.checked ? { agency: 'Kepolisian', name: witnessPolisi.name } : null,
+            witnessPanitia.checked ? { agency: 'Panitia', name: witnessPanitia.name } : null,
+        ].filter(Boolean);
+
         setConfirmingWinner(true);
         try {
             const resp = await axios.post<{ success: boolean; winner: Winner; message: string }>('/operator/confirm', {
                 prize_id: selectedPrize.id,
                 participant_id: currentCandidate.id,
-                notes: 'Disahkan sebagai Pemenang Sah.',
+                notes: formattedNotes,
+                witnesses: witnessesPayload,
             });
-
             if (resp.data.success && resp.data.winner) {
                 const newWinner = resp.data.winner;
 
@@ -251,8 +289,8 @@ export default function Operator({
                 showToast(`Pemenang ${newWinner.tnkb} resmi disahkan!`);
                 setCurrentCandidate(null);
                 setCurrentAuditSignature('');
+                setShowConfirmModal(false);
             }
-        } catch (err: unknown) {
             let msg = 'Gagal mengesahkan pemenang.';
             if (axios.isAxiosError(err) && err.response?.data?.message) {
                 msg = err.response.data.message;
@@ -649,7 +687,7 @@ export default function Operator({
                                 <Button
                                     variant="secondary"
                                     size="lg"
-                                    onClick={handleConfirmWinner}
+                                    onClick={() => setShowConfirmModal(true)}
                                     disabled={!currentCandidate || isRolling || confirmingWinner}
                                     className="font-semibold bg-emerald-600 text-white hover:bg-emerald-500 disabled:opacity-50"
                                 >
@@ -918,6 +956,173 @@ export default function Operator({
                             Konfirmasi
                         </Button>
                     </DialogFooter>
+                </DialogContent>
+            </Dialog>
+            {/* Modal Pengesahan Pemenang & Verifikasi Dewan Saksi */}
+            <Dialog open={showConfirmModal} onOpenChange={setShowConfirmModal}>
+                <DialogContent className="w-[calc(100vw-2rem)] sm:max-w-xl max-h-[92vh] overflow-y-auto p-6">
+                    <DialogHeader className="text-start space-y-1 pb-3 border-b border-border">
+                        <DialogTitle className="text-base font-semibold text-foreground flex items-center gap-2">
+                            <CheckCircle size={18} className="text-emerald-600 shrink-0" weight="fill" />
+                            <span>Pengesahan Pemenang & Verifikasi Saksi</span>
+                        </DialogTitle>
+                        <DialogDescription className="text-xs text-muted-foreground leading-relaxed">
+                            Verifikasi keabsahan data pemenang bersama 4 unsur saksi resmi sesuai ketentuan Undian Gratis Berhadiah (UGB).
+                        </DialogDescription>
+                    </DialogHeader>
+
+                    {currentCandidate && selectedPrize && (
+                        <div className="space-y-4 pt-2 text-start">
+                            {/* Ringkasan Calon Pemenang */}
+                            <div className="p-3.5 rounded-lg border border-border bg-muted/20 space-y-2">
+                                <div className="flex items-center justify-between">
+                                    <span className="text-[11px] font-medium text-muted-foreground">Hadiah yang Diundi</span>
+                                    <Badge variant="outline" className="text-[11px] font-semibold text-primary">
+                                        {selectedPrize.name} ({selectedPrize.category.toUpperCase()})
+                                    </Badge>
+                                </div>
+                                <div className="border-t border-border/60 pt-2 flex items-baseline justify-between">
+                                    <span className="text-xs text-muted-foreground">Plat Nomor (TNKB)</span>
+                                    <span className="font-mono text-base font-bold text-foreground tracking-wider">{currentCandidate.tnkb}</span>
+                                </div>
+                                <div className="flex items-baseline justify-between text-xs">
+                                    <span className="text-muted-foreground">Nama Pemilik</span>
+                                    <span className="font-semibold text-foreground">{currentCandidate.nama_pemilik}</span>
+                                </div>
+                                <div className="flex items-baseline justify-between text-xs">
+                                    <span className="text-muted-foreground">Alamat</span>
+                                    <span className="text-muted-foreground text-[11px] text-right max-w-xs truncate" title={currentCandidate.alamat}>{currentCandidate.alamat}</span>
+                                </div>
+                            </div>
+
+                            {/* Checklist Dewan Saksi Resmi */}
+                            <div className="space-y-2.5">
+                                <div className="flex items-center justify-between">
+                                    <span className="text-xs font-semibold text-foreground">Verifikasi Kehadiran Saksi Resmi (4 Pihak)</span>
+                                    <span className="text-[10px] text-muted-foreground font-normal">Wajib disaksikan minimal 1 pihak</span>
+                                </div>
+
+                                <div className="space-y-2">
+                                    {/* 1. Dinsos */}
+                                    <div className="p-2.5 rounded-lg border border-border bg-background space-y-1.5">
+                                        <label className="flex items-center gap-2 cursor-pointer">
+                                            <input
+                                                type="checkbox"
+                                                checked={witnessDinsos.checked}
+                                                onChange={(e) => setWitnessDinsos(prev => ({ ...prev, checked: e.target.checked }))}
+                                                className="size-4 rounded border-border text-emerald-600 focus:ring-emerald-600 cursor-pointer"
+                                            />
+                                            <span className="text-xs font-semibold text-foreground">1. Dinas Sosial (Dinsos)</span>
+                                        </label>
+                                        <Input
+                                            type="text"
+                                            value={witnessDinsos.name}
+                                            onChange={(e) => setWitnessDinsos(prev => ({ ...prev, name: e.target.value }))}
+                                            placeholder="Nama Perwakilan Dinas Sosial"
+                                            className="text-xs h-8"
+                                            disabled={!witnessDinsos.checked}
+                                        />
+                                    </div>
+
+                                    {/* 2. Notaris */}
+                                    <div className="p-2.5 rounded-lg border border-border bg-background space-y-1.5">
+                                        <label className="flex items-center gap-2 cursor-pointer">
+                                            <input
+                                                type="checkbox"
+                                                checked={witnessNotaris.checked}
+                                                onChange={(e) => setWitnessNotaris(prev => ({ ...prev, checked: e.target.checked }))}
+                                                className="size-4 rounded border-border text-emerald-600 focus:ring-emerald-600 cursor-pointer"
+                                            />
+                                            <span className="text-xs font-semibold text-foreground">2. Notaris (PPAT)</span>
+                                        </label>
+                                        <Input
+                                            type="text"
+                                            value={witnessNotaris.name}
+                                            onChange={(e) => setWitnessNotaris(prev => ({ ...prev, name: e.target.value }))}
+                                            placeholder="Nama Notaris Pembuat Akta"
+                                            className="text-xs h-8"
+                                            disabled={!witnessNotaris.checked}
+                                        />
+                                    </div>
+
+                                    {/* 3. Kepolisian */}
+                                    <div className="p-2.5 rounded-lg border border-border bg-background space-y-1.5">
+                                        <label className="flex items-center gap-2 cursor-pointer">
+                                            <input
+                                                type="checkbox"
+                                                checked={witnessPolisi.checked}
+                                                onChange={(e) => setWitnessPolisi(prev => ({ ...prev, checked: e.target.checked }))}
+                                                className="size-4 rounded border-border text-emerald-600 focus:ring-emerald-600 cursor-pointer"
+                                            />
+                                            <span className="text-xs font-semibold text-foreground">3. Kepolisian RI (Polres)</span>
+                                        </label>
+                                        <Input
+                                            type="text"
+                                            value={witnessPolisi.name}
+                                            onChange={(e) => setWitnessPolisi(prev => ({ ...prev, name: e.target.value }))}
+                                            placeholder="Nama / Pangkat Perwakilan Polres"
+                                            className="text-xs h-8"
+                                            disabled={!witnessPolisi.checked}
+                                        />
+                                    </div>
+
+                                    {/* 4. Panitia Samsat / BPKAD */}
+                                    <div className="p-2.5 rounded-lg border border-border bg-background space-y-1.5">
+                                        <label className="flex items-center gap-2 cursor-pointer">
+                                            <input
+                                                type="checkbox"
+                                                checked={witnessPanitia.checked}
+                                                onChange={(e) => setWitnessPanitia(prev => ({ ...prev, checked: e.target.checked }))}
+                                                className="size-4 rounded border-border text-emerald-600 focus:ring-emerald-600 cursor-pointer"
+                                            />
+                                            <span className="text-xs font-semibold text-foreground">4. Panitia Penyelenggara (Samsat / BPKAD)</span>
+                                        </label>
+                                        <Input
+                                            type="text"
+                                            value={witnessPanitia.name}
+                                            onChange={(e) => setWitnessPanitia(prev => ({ ...prev, name: e.target.value }))}
+                                            placeholder="Nama Ketua / Perwakilan Panitia"
+                                            className="text-xs h-8"
+                                            disabled={!witnessPanitia.checked}
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Catatan Tambahan */}
+                            <div className="space-y-1">
+                                <label className="text-[11px] font-medium text-muted-foreground">Catatan Verifikasi (Opsional)</label>
+                                <Input
+                                    type="text"
+                                    value={confirmNotes}
+                                    onChange={(e) => setConfirmNotes(e.target.value)}
+                                    placeholder="Contoh: Berkas identitas valid, disetujui dewan saksi."
+                                    className="text-xs h-8"
+                                />
+                            </div>
+
+                            <DialogFooter className="sm:justify-end gap-2 pt-3 border-t border-border">
+                                <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => setShowConfirmModal(false)}
+                                    disabled={confirmingWinner}
+                                >
+                                    Batal
+                                </Button>
+                                <Button
+                                    type="button"
+                                    size="sm"
+                                    onClick={handleConfirmWinner}
+                                    disabled={confirmingWinner || (!witnessDinsos.checked && !witnessNotaris.checked && !witnessPolisi.checked && !witnessPanitia.checked)}
+                                    className="bg-emerald-600 text-white hover:bg-emerald-500 font-semibold px-4 cursor-pointer"
+                                >
+                                    {confirmingWinner ? 'Mengesahkan...' : 'Sahkan Pemenang Resmi'}
+                                </Button>
+                            </DialogFooter>
+                        </div>
+                    )}
                 </DialogContent>
             </Dialog>
         </PanelLayout>

@@ -144,6 +144,7 @@ class DrawService
                     'nama_pemilik' => $participant->nama_pemilik,
                     'remaining_prizes' => $prize->remaining_quantity,
                     'notes' => $notes,
+                    'witnesses' => request()->input('witnesses', []),
                 ],
                 'ip_address' => request()->ip() ?? '127.0.0.1',
                 'user_agent' => request()->userAgent() ?? 'CLI/System',

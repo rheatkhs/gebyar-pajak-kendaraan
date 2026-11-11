@@ -80,7 +80,8 @@ class OperatorController extends Controller
         $validated = $request->validate([
             'prize_id' => 'required|exists:prizes,id',
             'participant_id' => 'required|exists:participants,id',
-            'notes' => 'nullable|string|max:500',
+            'notes' => 'nullable|string|max:1000',
+            'witnesses' => 'nullable|array',
         ]);
 
         try {
