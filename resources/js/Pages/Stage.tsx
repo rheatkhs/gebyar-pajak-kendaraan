@@ -455,15 +455,12 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                         </div>
                     </div>
 
-                    {/* Bottom Legal Seal & Verification Notice */}
+                    {/* Bottom Legal Seal */}
                     <div className="relative z-10 text-center space-y-2 pb-2">
                         <div className="inline-flex items-center gap-2.5 px-8 py-2.5 rounded-full bg-emerald-50 border-2 border-emerald-400 text-emerald-800 text-xs md:text-sm font-black shadow-md">
                             <CheckCircle size={20} weight="fill" className="text-emerald-600" />
                             <span>PEMENANG RESMI & SAH</span>
                         </div>
-                        <p className="text-[11px] text-slate-400 font-medium">
-                            Klik di mana saja atau tekan Spasi untuk kembali ke layar undian
-                        </p>
                     </div>
                 </div>
             )}
