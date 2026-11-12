@@ -960,11 +960,10 @@ export default function Operator({
             </Dialog>
             {/* Modal Pengesahan Pemenang & Verifikasi Dewan Saksi */}
             <Dialog open={showConfirmModal} onOpenChange={setShowConfirmModal}>
-                <DialogContent className="w-[calc(100vw-2rem)] sm:max-w-xl max-h-[92vh] overflow-y-auto p-6">
+                <DialogContent className="w-[calc(100vw-2rem)] sm:max-w-2xl lg:max-w-3xl max-h-[90vh] overflow-y-auto p-6 md:p-7">
                     <DialogHeader className="text-start space-y-1 pb-3 border-b border-border">
-                        <DialogTitle className="text-base font-semibold text-foreground flex items-center gap-2">
-                            <CheckCircle size={18} className="text-emerald-600 shrink-0" weight="fill" />
-                            <span>Pengesahan Pemenang & Verifikasi Saksi</span>
+                        <DialogTitle className="text-base sm:text-lg font-semibold text-foreground">
+                            Pengesahan Pemenang & Verifikasi Saksi
                         </DialogTitle>
                         <DialogDescription className="text-xs text-muted-foreground leading-relaxed">
                             Verifikasi keabsahan data pemenang bersama 4 unsur saksi resmi sesuai ketentuan Undian Gratis Berhadiah (UGB).
@@ -972,45 +971,50 @@ export default function Operator({
                     </DialogHeader>
 
                     {currentCandidate && selectedPrize && (
-                        <div className="space-y-4 pt-2 text-start">
+                        <div className="space-y-4 pt-1 text-start">
                             {/* Ringkasan Calon Pemenang */}
-                            <div className="p-3.5 rounded-lg border border-border bg-muted/20 space-y-2">
-                                <div className="flex items-center justify-between">
-                                    <span className="text-[11px] font-medium text-muted-foreground">Hadiah yang Diundi</span>
-                                    <Badge variant="outline" className="text-[11px] font-semibold text-primary">
-                                        {selectedPrize.name} ({selectedPrize.category.toUpperCase()})
+                            <div className="p-4 rounded-lg border border-border bg-muted/20 space-y-3">
+                                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-2.5">
+                                    <div>
+                                        <span className="text-[11px] font-medium text-muted-foreground block">Hadiah yang Dimenangkan</span>
+                                        <span className="text-sm font-bold text-foreground">{selectedPrize.name}</span>
+                                    </div>
+                                    <Badge variant="outline" className="text-xs font-semibold uppercase tracking-wider text-primary border-primary/30 bg-primary/5">
+                                        Kategori {selectedPrize.category}
                                     </Badge>
                                 </div>
-                                <div className="border-t border-border/60 pt-2 flex items-baseline justify-between">
-                                    <span className="text-xs text-muted-foreground">Plat Nomor (TNKB)</span>
-                                    <span className="font-mono text-base font-bold text-foreground tracking-wider">{currentCandidate.tnkb}</span>
-                                </div>
-                                <div className="flex items-baseline justify-between text-xs">
-                                    <span className="text-muted-foreground">Nama Pemilik</span>
-                                    <span className="font-semibold text-foreground">{currentCandidate.nama_pemilik}</span>
-                                </div>
-                                <div className="flex items-baseline justify-between text-xs">
-                                    <span className="text-muted-foreground">Alamat</span>
-                                    <span className="text-muted-foreground text-[11px] text-right max-w-xs truncate" title={currentCandidate.alamat}>{currentCandidate.alamat}</span>
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-0.5">
+                                    <div>
+                                        <span className="text-[11px] text-muted-foreground block">Plat Nomor (TNKB)</span>
+                                        <span className="font-mono text-base font-bold text-foreground tracking-wider">{currentCandidate.tnkb}</span>
+                                    </div>
+                                    <div>
+                                        <span className="text-[11px] text-muted-foreground block">Nama Pemilik</span>
+                                        <span className="text-xs sm:text-sm font-semibold text-foreground">{currentCandidate.nama_pemilik}</span>
+                                    </div>
+                                    <div>
+                                        <span className="text-[11px] text-muted-foreground block">Alamat</span>
+                                        <span className="text-xs text-muted-foreground line-clamp-2 leading-relaxed" title={currentCandidate.alamat}>{currentCandidate.alamat}</span>
+                                    </div>
                                 </div>
                             </div>
 
-                            {/* Checklist Dewan Saksi Resmi */}
+                            {/* Checklist Dewan Saksi Resmi (2x2 Grid) */}
                             <div className="space-y-2.5">
                                 <div className="flex items-center justify-between">
                                     <span className="text-xs font-semibold text-foreground">Verifikasi Kehadiran Saksi Resmi (4 Pihak)</span>
-                                    <span className="text-[10px] text-muted-foreground font-normal">Wajib disaksikan minimal 1 pihak</span>
+                                    <span className="text-[11px] text-muted-foreground font-normal">Wajib disaksikan minimal 1 pihak</span>
                                 </div>
 
-                                <div className="space-y-2">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                     {/* 1. Dinsos */}
-                                    <div className="p-2.5 rounded-lg border border-border bg-background space-y-1.5">
-                                        <label className="flex items-center gap-2 cursor-pointer">
+                                    <div className="p-3 rounded-lg border border-border bg-background space-y-1.5 shadow-2xs">
+                                        <label className="flex items-center gap-2 cursor-pointer select-none">
                                             <input
                                                 type="checkbox"
                                                 checked={witnessDinsos.checked}
                                                 onChange={(e) => setWitnessDinsos(prev => ({ ...prev, checked: e.target.checked }))}
-                                                className="size-4 rounded border-border text-emerald-600 focus:ring-emerald-600 cursor-pointer"
+                                                className="size-4 rounded border-border text-primary focus:ring-primary cursor-pointer"
                                             />
                                             <span className="text-xs font-semibold text-foreground">1. Dinas Sosial (Dinsos)</span>
                                         </label>
@@ -1019,19 +1023,19 @@ export default function Operator({
                                             value={witnessDinsos.name}
                                             onChange={(e) => setWitnessDinsos(prev => ({ ...prev, name: e.target.value }))}
                                             placeholder="Nama Perwakilan Dinas Sosial"
-                                            className="text-xs h-8"
+                                            className="text-xs h-8 bg-muted/10"
                                             disabled={!witnessDinsos.checked}
                                         />
                                     </div>
 
                                     {/* 2. Notaris */}
-                                    <div className="p-2.5 rounded-lg border border-border bg-background space-y-1.5">
-                                        <label className="flex items-center gap-2 cursor-pointer">
+                                    <div className="p-3 rounded-lg border border-border bg-background space-y-1.5 shadow-2xs">
+                                        <label className="flex items-center gap-2 cursor-pointer select-none">
                                             <input
                                                 type="checkbox"
                                                 checked={witnessNotaris.checked}
                                                 onChange={(e) => setWitnessNotaris(prev => ({ ...prev, checked: e.target.checked }))}
-                                                className="size-4 rounded border-border text-emerald-600 focus:ring-emerald-600 cursor-pointer"
+                                                className="size-4 rounded border-border text-primary focus:ring-primary cursor-pointer"
                                             />
                                             <span className="text-xs font-semibold text-foreground">2. Notaris (PPAT)</span>
                                         </label>
@@ -1040,19 +1044,19 @@ export default function Operator({
                                             value={witnessNotaris.name}
                                             onChange={(e) => setWitnessNotaris(prev => ({ ...prev, name: e.target.value }))}
                                             placeholder="Nama Notaris Pembuat Akta"
-                                            className="text-xs h-8"
+                                            className="text-xs h-8 bg-muted/10"
                                             disabled={!witnessNotaris.checked}
                                         />
                                     </div>
 
                                     {/* 3. Kepolisian */}
-                                    <div className="p-2.5 rounded-lg border border-border bg-background space-y-1.5">
-                                        <label className="flex items-center gap-2 cursor-pointer">
+                                    <div className="p-3 rounded-lg border border-border bg-background space-y-1.5 shadow-2xs">
+                                        <label className="flex items-center gap-2 cursor-pointer select-none">
                                             <input
                                                 type="checkbox"
                                                 checked={witnessPolisi.checked}
                                                 onChange={(e) => setWitnessPolisi(prev => ({ ...prev, checked: e.target.checked }))}
-                                                className="size-4 rounded border-border text-emerald-600 focus:ring-emerald-600 cursor-pointer"
+                                                className="size-4 rounded border-border text-primary focus:ring-primary cursor-pointer"
                                             />
                                             <span className="text-xs font-semibold text-foreground">3. Kepolisian RI (Polres)</span>
                                         </label>
@@ -1061,28 +1065,28 @@ export default function Operator({
                                             value={witnessPolisi.name}
                                             onChange={(e) => setWitnessPolisi(prev => ({ ...prev, name: e.target.value }))}
                                             placeholder="Nama / Pangkat Perwakilan Polres"
-                                            className="text-xs h-8"
+                                            className="text-xs h-8 bg-muted/10"
                                             disabled={!witnessPolisi.checked}
                                         />
                                     </div>
 
                                     {/* 4. Panitia Samsat / BPKAD */}
-                                    <div className="p-2.5 rounded-lg border border-border bg-background space-y-1.5">
-                                        <label className="flex items-center gap-2 cursor-pointer">
+                                    <div className="p-3 rounded-lg border border-border bg-background space-y-1.5 shadow-2xs">
+                                        <label className="flex items-center gap-2 cursor-pointer select-none">
                                             <input
                                                 type="checkbox"
                                                 checked={witnessPanitia.checked}
                                                 onChange={(e) => setWitnessPanitia(prev => ({ ...prev, checked: e.target.checked }))}
-                                                className="size-4 rounded border-border text-emerald-600 focus:ring-emerald-600 cursor-pointer"
+                                                className="size-4 rounded border-border text-primary focus:ring-primary cursor-pointer"
                                             />
-                                            <span className="text-xs font-semibold text-foreground">4. Panitia Penyelenggara (Samsat / BPKAD)</span>
+                                            <span className="text-xs font-semibold text-foreground">4. Panitia (Samsat / BPKAD)</span>
                                         </label>
                                         <Input
                                             type="text"
                                             value={witnessPanitia.name}
                                             onChange={(e) => setWitnessPanitia(prev => ({ ...prev, name: e.target.value }))}
                                             placeholder="Nama Ketua / Perwakilan Panitia"
-                                            className="text-xs h-8"
+                                            className="text-xs h-8 bg-muted/10"
                                             disabled={!witnessPanitia.checked}
                                         />
                                     </div>
@@ -1116,7 +1120,7 @@ export default function Operator({
                                     size="sm"
                                     onClick={handleConfirmWinner}
                                     disabled={confirmingWinner || (!witnessDinsos.checked && !witnessNotaris.checked && !witnessPolisi.checked && !witnessPanitia.checked)}
-                                    className="bg-emerald-600 text-white hover:bg-emerald-500 font-semibold px-4 cursor-pointer"
+                                    className="bg-emerald-600 text-white hover:bg-emerald-500 font-semibold px-5 cursor-pointer"
                                 >
                                     {confirmingWinner ? 'Mengesahkan...' : 'Sahkan Pemenang Resmi'}
                                 </Button>
