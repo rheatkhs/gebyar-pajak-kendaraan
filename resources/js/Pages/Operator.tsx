@@ -24,7 +24,8 @@ import {
     House,
     Gift,
     Car,
-    Check
+    Check,
+    Desktop,
 } from '@phosphor-icons/react';
 import type { 
     OperatorPageProps, 
@@ -610,11 +611,26 @@ export default function Operator({
                                         )}
                                     </CardTitle>
                                 </div>
-                                <div className="text-right">
-                                    <span className="text-xs text-muted-foreground">Sisa Kuota</span>
-                                    <div className="text-2xl font-bold font-mono text-emerald-500">
-                                        {selectedPrize?.remaining_quantity ?? 0} <span className="text-xs font-normal text-muted-foreground">{selectedPrize?.unit}</span>
+                                <div className="text-right flex items-center gap-3">
+                                    <div>
+                                        <span className="text-xs text-muted-foreground">Sisa Kuota</span>
+                                        <div className="text-2xl font-bold font-mono text-emerald-500">
+                                            {selectedPrize?.remaining_quantity ?? 0} <span className="text-xs font-normal text-muted-foreground">{selectedPrize?.unit}</span>
+                                        </div>
                                     </div>
+                                    <Button
+                                        variant="outline"
+                                        size="sm"
+                                        onClick={() => {
+                                            sync.send({ type: 'RESET_DISPLAY' });
+                                            showToast('Layar Stage dikembalikan ke mode standby.');
+                                        }}
+                                        title="Reset Layar Penonton (Stage)"
+                                        className="gap-1.5 text-xs h-9 cursor-pointer"
+                                    >
+                                        <Desktop size={14} weight="bold" />
+                                        <span className="hidden sm:inline">Reset Layar</span>
+                                    </Button>
                                 </div>
                             </div>
                         </CardHeader>
