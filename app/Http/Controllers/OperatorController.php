@@ -316,6 +316,6 @@ class OperatorController extends Controller
             'dateString' => $dateString,
         ]);
 
-        return $pdf->download('BAST-Hadiah-'.$winner->tnkb.'.pdf');
+        return $pdf->stream('BAST-Hadiah-'.$winner->tnkb.'.pdf');
     }
 }
