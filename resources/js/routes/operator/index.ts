@@ -2,6 +2,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFo
 import importMethod7367d2 from './import'
 import prize from './prize'
 import winner from './winner'
+import winners from './winners'
 /**
 * @see \App\Http\Controllers\OperatorController::draw
  * @see app/Http/Controllers/OperatorController.php:56
@@ -309,6 +310,7 @@ import: Object.assign(importMethod, importMethod7367d2),
 prize: Object.assign(prize, prize),
 resetWinners: Object.assign(resetWinners, resetWinners),
 winner: Object.assign(winner, winner),
+winners: Object.assign(winners, winners),
 }
 
 export default operator

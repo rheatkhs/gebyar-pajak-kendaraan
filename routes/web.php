@@ -29,6 +29,7 @@ Route::prefix('operator')->group(function () {
     Route::patch('/prizes/{prize}', [OperatorController::class, 'updatePrize'])->name('operator.prize.update');
     Route::post('/reset-winners', [OperatorController::class, 'resetWinners'])->name('operator.reset-winners');
     Route::get('/winners/{winner}/bast', [OperatorController::class, 'printBast'])->name('operator.winner.bast');
+    Route::get('/winners-bast-global', [OperatorController::class, 'printGlobalBast'])->name('operator.winners.bast-global');
 });
 Route::get('/panduan', function () {
     return Inertia\Inertia::render('Panduan');

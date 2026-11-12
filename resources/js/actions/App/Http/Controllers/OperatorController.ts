@@ -599,6 +599,84 @@ printBast.head = (args: { winner: number | { id: number } } | [winner: number | 
         })
     
     printBast.form = printBastForm
-const OperatorController = { draw, confirm, cancelWinner, importMethod, previewImport, importBatch, updatePrize, resetWinners, printBast, import: importMethod }
+/**
+* @see \App\Http\Controllers\OperatorController::printGlobalBast
+ * @see app/Http/Controllers/OperatorController.php:325
+ * @route '/operator/winners-bast-global'
+ */
+export const printGlobalBast = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: printGlobalBast.url(options),
+    method: 'get',
+})
+
+printGlobalBast.definition = {
+    methods: ["get","head"],
+    url: '/operator/winners-bast-global',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\OperatorController::printGlobalBast
+ * @see app/Http/Controllers/OperatorController.php:325
+ * @route '/operator/winners-bast-global'
+ */
+printGlobalBast.url = (options?: RouteQueryOptions) => {
+    return printGlobalBast.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\OperatorController::printGlobalBast
+ * @see app/Http/Controllers/OperatorController.php:325
+ * @route '/operator/winners-bast-global'
+ */
+printGlobalBast.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: printGlobalBast.url(options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\OperatorController::printGlobalBast
+ * @see app/Http/Controllers/OperatorController.php:325
+ * @route '/operator/winners-bast-global'
+ */
+printGlobalBast.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: printGlobalBast.url(options),
+    method: 'head',
+})
+
+    /**
+* @see \App\Http\Controllers\OperatorController::printGlobalBast
+ * @see app/Http/Controllers/OperatorController.php:325
+ * @route '/operator/winners-bast-global'
+ */
+    const printGlobalBastForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: printGlobalBast.url(options),
+        method: 'get',
+    })
+
+            /**
+* @see \App\Http\Controllers\OperatorController::printGlobalBast
+ * @see app/Http/Controllers/OperatorController.php:325
+ * @route '/operator/winners-bast-global'
+ */
+        printGlobalBastForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: printGlobalBast.url(options),
+            method: 'get',
+        })
+            /**
+* @see \App\Http\Controllers\OperatorController::printGlobalBast
+ * @see app/Http/Controllers/OperatorController.php:325
+ * @route '/operator/winners-bast-global'
+ */
+        printGlobalBastForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: printGlobalBast.url({
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    printGlobalBast.form = printGlobalBastForm
+const OperatorController = { draw, confirm, cancelWinner, importMethod, previewImport, importBatch, updatePrize, resetWinners, printBast, printGlobalBast, import: importMethod }
 
 export default OperatorController

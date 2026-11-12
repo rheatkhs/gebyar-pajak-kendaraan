@@ -318,4 +318,25 @@ class OperatorController extends Controller
 
         return $pdf->stream('BAST-Hadiah-'.$winner->tnkb.'.pdf');
     }
+
+    /**
+     * Print Global Berita Acara Pengundian for all confirmed winners.
+     */
+    public function printGlobalBast(Request $request)
+    {
+        $winners = Winner::with(['prize', 'participant'])
+            ->where('is_confirmed', true)
+            ->orderBy('drawn_at', 'asc')
+            ->get();
+
+        Carbon::setLocale('id');
+        $dateString = Carbon::now()->translatedFormat('l, d F Y');
+
+        $pdf = Pdf::loadView('berita-acara-global-pdf', [
+            'winners' => $winners,
+            'dateString' => $dateString,
+        ]);
+
+        return $pdf->stream('Berita-Acara-Pengundian-Global.pdf');
+    }
 }
