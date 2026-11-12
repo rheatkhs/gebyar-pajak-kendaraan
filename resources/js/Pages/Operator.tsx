@@ -960,8 +960,8 @@ export default function Operator({
             </Dialog>
             {/* Modal Pengesahan Pemenang & Verifikasi Dewan Saksi */}
             <Dialog open={showConfirmModal} onOpenChange={setShowConfirmModal}>
-                <DialogContent className="w-[calc(100vw-2rem)] sm:max-w-2xl lg:max-w-3xl max-h-[90vh] overflow-y-auto p-6 md:p-7">
-                    <DialogHeader className="text-start space-y-1 pb-3 border-b border-border">
+                <DialogContent className="w-[calc(100vw-2rem)] sm:max-w-2xl lg:max-w-3xl max-h-[95vh] overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden p-5 sm:p-6">
+                    <DialogHeader className="text-start space-y-0.5 pb-2.5 border-b border-border">
                         <DialogTitle className="text-base sm:text-lg font-semibold text-foreground">
                             Pengesahan Pemenang & Verifikasi Saksi
                         </DialogTitle>
@@ -971,10 +971,10 @@ export default function Operator({
                     </DialogHeader>
 
                     {currentCandidate && selectedPrize && (
-                        <div className="space-y-4 pt-1 text-start">
+                        <div className="space-y-3 pt-0.5 text-start">
                             {/* Ringkasan Calon Pemenang */}
-                            <div className="p-4 rounded-lg border border-border bg-muted/20 space-y-3">
-                                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-2.5">
+                            <div className="p-3 sm:p-3.5 rounded-lg border border-border bg-muted/20 space-y-2">
+                                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-2">
                                     <div>
                                         <span className="text-[11px] font-medium text-muted-foreground block">Hadiah yang Dimenangkan</span>
                                         <span className="text-sm font-bold text-foreground">{selectedPrize.name}</span>
@@ -983,7 +983,7 @@ export default function Operator({
                                         Kategori {selectedPrize.category}
                                     </Badge>
                                 </div>
-                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-0.5">
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-0.5">
                                     <div>
                                         <span className="text-[11px] text-muted-foreground block">Plat Nomor (TNKB)</span>
                                         <span className="font-mono text-base font-bold text-foreground tracking-wider">{currentCandidate.tnkb}</span>
@@ -994,21 +994,21 @@ export default function Operator({
                                     </div>
                                     <div>
                                         <span className="text-[11px] text-muted-foreground block">Alamat</span>
-                                        <span className="text-xs text-muted-foreground line-clamp-2 leading-relaxed" title={currentCandidate.alamat}>{currentCandidate.alamat}</span>
+                                        <span className="text-xs text-muted-foreground line-clamp-1 leading-relaxed" title={currentCandidate.alamat}>{currentCandidate.alamat}</span>
                                     </div>
                                 </div>
                             </div>
 
                             {/* Checklist Dewan Saksi Resmi (2x2 Grid) */}
-                            <div className="space-y-2.5">
+                            <div className="space-y-2">
                                 <div className="flex items-center justify-between">
                                     <span className="text-xs font-semibold text-foreground">Verifikasi Kehadiran Saksi Resmi (4 Pihak)</span>
                                     <span className="text-[11px] text-muted-foreground font-normal">Wajib disaksikan minimal 1 pihak</span>
                                 </div>
 
-                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                     {/* 1. Dinsos */}
-                                    <div className="p-3 rounded-lg border border-border bg-background space-y-1.5 shadow-2xs">
+                                    <div className="p-2.5 rounded-lg border border-border bg-background space-y-1 shadow-2xs">
                                         <label className="flex items-center gap-2 cursor-pointer select-none">
                                             <input
                                                 type="checkbox"
@@ -1029,7 +1029,7 @@ export default function Operator({
                                     </div>
 
                                     {/* 2. Notaris */}
-                                    <div className="p-3 rounded-lg border border-border bg-background space-y-1.5 shadow-2xs">
+                                    <div className="p-2.5 rounded-lg border border-border bg-background space-y-1 shadow-2xs">
                                         <label className="flex items-center gap-2 cursor-pointer select-none">
                                             <input
                                                 type="checkbox"
@@ -1050,7 +1050,7 @@ export default function Operator({
                                     </div>
 
                                     {/* 3. Kepolisian */}
-                                    <div className="p-3 rounded-lg border border-border bg-background space-y-1.5 shadow-2xs">
+                                    <div className="p-2.5 rounded-lg border border-border bg-background space-y-1 shadow-2xs">
                                         <label className="flex items-center gap-2 cursor-pointer select-none">
                                             <input
                                                 type="checkbox"
@@ -1071,7 +1071,7 @@ export default function Operator({
                                     </div>
 
                                     {/* 4. Panitia Samsat / BPKAD */}
-                                    <div className="p-3 rounded-lg border border-border bg-background space-y-1.5 shadow-2xs">
+                                    <div className="p-2.5 rounded-lg border border-border bg-background space-y-1 shadow-2xs">
                                         <label className="flex items-center gap-2 cursor-pointer select-none">
                                             <input
                                                 type="checkbox"
@@ -1105,7 +1105,7 @@ export default function Operator({
                                 />
                             </div>
 
-                            <DialogFooter className="sm:justify-end gap-2 pt-3 border-t border-border">
+                            <DialogFooter className="sm:justify-end gap-2 pt-2.5 border-t border-border">
                                 <Button
                                     type="button"
                                     variant="outline"
