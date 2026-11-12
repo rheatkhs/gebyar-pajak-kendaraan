@@ -97,6 +97,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                 const candidate = drawResult.candidate;
                 const samplePool = drawResult.sample_pool;
 
+                targetCandidateRef.current = candidate;
                 sound.startDrumroll();
                 startSlotRoll(candidate, samplePool);
 
@@ -118,11 +119,14 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
 
     const handleStageStopRoll = () => {
         if (!isRolling) return;
-        stopSlotRoll(lockedCandidate ?? undefined);
+        const candidateToLock = targetCandidateRef.current;
+        if (!candidateToLock) return;
+
+        stopSlotRoll(candidateToLock);
         sync.send({
             type: 'STOP_ROLL',
             payload: {
-                candidate: lockedCandidate,
+                candidate: candidateToLock,
             },
         });
     };
@@ -306,6 +310,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                 setDisplayedAlamat('KOTA PEKALONGAN');
             } else if (msg.type === 'START_ROLL') {
                 setActivePrize(msg.payload.prize);
+                targetCandidateRef.current = msg.payload.candidate;
                 sound.startDrumroll();
                 startSlotRoll(msg.payload.candidate, msg.payload.samplePool);
             } else if (msg.type === 'STOP_ROLL') {
@@ -465,19 +470,19 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                                     onClick={handleStageStartRoll}
                                     disabled={stageLoading || (activePrize.remaining_quantity ?? 0) <= 0}
                                     size="lg"
-                                    className="px-10 py-7 text-lg md:text-xl font-black rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl hover:shadow-2xl transition-all scale-100 hover:scale-105 cursor-pointer disabled:opacity-50"
+                                    className="px-12 py-7 text-xl font-black rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl hover:shadow-2xl transition-all scale-100 hover:scale-105 cursor-pointer disabled:opacity-50"
                                 >
                                     <Play size={24} weight="fill" className="mr-2" />
-                                    <span>{stageLoading ? 'MEMPERSIAPKAN...' : 'MULAI PUTAR ROLL (SPASI)'}</span>
+                                    <span>{stageLoading ? '...' : 'MULAI'}</span>
                                 </Button>
                             ) : isRolling ? (
                                 <Button
                                     onClick={handleStageStopRoll}
                                     size="lg"
-                                    className="px-10 py-7 text-lg md:text-xl font-black rounded-2xl bg-rose-600 hover:bg-rose-500 text-white shadow-xl hover:shadow-2xl transition-all scale-100 hover:scale-105 animate-pulse cursor-pointer"
+                                    className="px-12 py-7 text-xl font-black rounded-2xl bg-rose-600 hover:bg-rose-500 text-white shadow-xl hover:shadow-2xl transition-all scale-100 hover:scale-105 animate-pulse cursor-pointer"
                                 >
                                     <Stop size={24} weight="fill" className="mr-2" />
-                                    <span>HENTIKAN & KUNCI (SPASI)</span>
+                                    <span>STOP</span>
                                 </Button>
                             ) : (
                                 <div className="px-6 py-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-700 text-xs md:text-sm font-bold">
