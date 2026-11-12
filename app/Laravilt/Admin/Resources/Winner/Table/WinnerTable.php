@@ -2,6 +2,7 @@
 
 namespace App\Laravilt\Admin\Resources\Winner\Table;
 
+use Laravilt\Actions\Action;
 use Laravilt\Actions\BulkActionGroup;
 use Laravilt\Actions\DeleteAction;
 use Laravilt\Actions\DeleteBulkAction;
@@ -58,6 +59,12 @@ class WinnerTable
                 // Add filters here
             ])
             ->recordActions([
+                Action::make('print_bast')
+                    ->label('Cetak BAST')
+                    ->icon('FileText')
+                    ->color('success')
+                    ->url(fn ($record) => route('operator.winner.bast', $record))
+                    ->openUrlInNewTab(true),
                 ViewAction::make(),
                 EditAction::make(),
                 DeleteAction::make(),

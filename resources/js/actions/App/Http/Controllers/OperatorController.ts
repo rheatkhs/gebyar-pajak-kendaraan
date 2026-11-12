@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\OperatorController::draw
- * @see app/Http/Controllers/OperatorController.php:54
+ * @see app/Http/Controllers/OperatorController.php:56
  * @route '/operator/draw'
  */
 export const draw = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ draw.definition = {
 
 /**
 * @see \App\Http\Controllers\OperatorController::draw
- * @see app/Http/Controllers/OperatorController.php:54
+ * @see app/Http/Controllers/OperatorController.php:56
  * @route '/operator/draw'
  */
 draw.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ draw.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\OperatorController::draw
- * @see app/Http/Controllers/OperatorController.php:54
+ * @see app/Http/Controllers/OperatorController.php:56
  * @route '/operator/draw'
  */
 draw.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ draw.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\OperatorController::draw
- * @see app/Http/Controllers/OperatorController.php:54
+ * @see app/Http/Controllers/OperatorController.php:56
  * @route '/operator/draw'
  */
     const drawForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -45,7 +45,7 @@ draw.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\OperatorController::draw
- * @see app/Http/Controllers/OperatorController.php:54
+ * @see app/Http/Controllers/OperatorController.php:56
  * @route '/operator/draw'
  */
         drawForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -56,7 +56,7 @@ draw.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     draw.form = drawForm
 /**
 * @see \App\Http\Controllers\OperatorController::confirm
- * @see app/Http/Controllers/OperatorController.php:78
+ * @see app/Http/Controllers/OperatorController.php:80
  * @route '/operator/confirm'
  */
 export const confirm = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -71,7 +71,7 @@ confirm.definition = {
 
 /**
 * @see \App\Http\Controllers\OperatorController::confirm
- * @see app/Http/Controllers/OperatorController.php:78
+ * @see app/Http/Controllers/OperatorController.php:80
  * @route '/operator/confirm'
  */
 confirm.url = (options?: RouteQueryOptions) => {
@@ -80,7 +80,7 @@ confirm.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\OperatorController::confirm
- * @see app/Http/Controllers/OperatorController.php:78
+ * @see app/Http/Controllers/OperatorController.php:80
  * @route '/operator/confirm'
  */
 confirm.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -90,7 +90,7 @@ confirm.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\OperatorController::confirm
- * @see app/Http/Controllers/OperatorController.php:78
+ * @see app/Http/Controllers/OperatorController.php:80
  * @route '/operator/confirm'
  */
     const confirmForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -100,7 +100,7 @@ confirm.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\OperatorController::confirm
- * @see app/Http/Controllers/OperatorController.php:78
+ * @see app/Http/Controllers/OperatorController.php:80
  * @route '/operator/confirm'
  */
         confirmForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -111,7 +111,7 @@ confirm.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     confirm.form = confirmForm
 /**
 * @see \App\Http\Controllers\OperatorController::cancelWinner
- * @see app/Http/Controllers/OperatorController.php:111
+ * @see app/Http/Controllers/OperatorController.php:113
  * @route '/operator/cancel/{winner}'
  */
 export const cancelWinner = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -126,7 +126,7 @@ cancelWinner.definition = {
 
 /**
 * @see \App\Http\Controllers\OperatorController::cancelWinner
- * @see app/Http/Controllers/OperatorController.php:111
+ * @see app/Http/Controllers/OperatorController.php:113
  * @route '/operator/cancel/{winner}'
  */
 cancelWinner.url = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -159,7 +159,7 @@ cancelWinner.url = (args: { winner: number | { id: number } } | [winner: number 
 
 /**
 * @see \App\Http\Controllers\OperatorController::cancelWinner
- * @see app/Http/Controllers/OperatorController.php:111
+ * @see app/Http/Controllers/OperatorController.php:113
  * @route '/operator/cancel/{winner}'
  */
 cancelWinner.post = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -169,7 +169,7 @@ cancelWinner.post = (args: { winner: number | { id: number } } | [winner: number
 
     /**
 * @see \App\Http\Controllers\OperatorController::cancelWinner
- * @see app/Http/Controllers/OperatorController.php:111
+ * @see app/Http/Controllers/OperatorController.php:113
  * @route '/operator/cancel/{winner}'
  */
     const cancelWinnerForm = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -179,7 +179,7 @@ cancelWinner.post = (args: { winner: number | { id: number } } | [winner: number
 
             /**
 * @see \App\Http\Controllers\OperatorController::cancelWinner
- * @see app/Http/Controllers/OperatorController.php:111
+ * @see app/Http/Controllers/OperatorController.php:113
  * @route '/operator/cancel/{winner}'
  */
         cancelWinnerForm.post = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -190,7 +190,7 @@ cancelWinner.post = (args: { winner: number | { id: number } } | [winner: number
     cancelWinner.form = cancelWinnerForm
 /**
 * @see \App\Http\Controllers\OperatorController::importMethod
- * @see app/Http/Controllers/OperatorController.php:136
+ * @see app/Http/Controllers/OperatorController.php:138
  * @route '/operator/import'
  */
 export const importMethod = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -205,7 +205,7 @@ importMethod.definition = {
 
 /**
 * @see \App\Http\Controllers\OperatorController::importMethod
- * @see app/Http/Controllers/OperatorController.php:136
+ * @see app/Http/Controllers/OperatorController.php:138
  * @route '/operator/import'
  */
 importMethod.url = (options?: RouteQueryOptions) => {
@@ -214,7 +214,7 @@ importMethod.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\OperatorController::importMethod
- * @see app/Http/Controllers/OperatorController.php:136
+ * @see app/Http/Controllers/OperatorController.php:138
  * @route '/operator/import'
  */
 importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -224,7 +224,7 @@ importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\OperatorController::importMethod
- * @see app/Http/Controllers/OperatorController.php:136
+ * @see app/Http/Controllers/OperatorController.php:138
  * @route '/operator/import'
  */
     const importMethodForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -234,7 +234,7 @@ importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\OperatorController::importMethod
- * @see app/Http/Controllers/OperatorController.php:136
+ * @see app/Http/Controllers/OperatorController.php:138
  * @route '/operator/import'
  */
         importMethodForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -245,7 +245,7 @@ importMethod.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     importMethod.form = importMethodForm
 /**
 * @see \App\Http\Controllers\OperatorController::previewImport
- * @see app/Http/Controllers/OperatorController.php:178
+ * @see app/Http/Controllers/OperatorController.php:180
  * @route '/operator/import/preview'
  */
 export const previewImport = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -260,7 +260,7 @@ previewImport.definition = {
 
 /**
 * @see \App\Http\Controllers\OperatorController::previewImport
- * @see app/Http/Controllers/OperatorController.php:178
+ * @see app/Http/Controllers/OperatorController.php:180
  * @route '/operator/import/preview'
  */
 previewImport.url = (options?: RouteQueryOptions) => {
@@ -269,7 +269,7 @@ previewImport.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\OperatorController::previewImport
- * @see app/Http/Controllers/OperatorController.php:178
+ * @see app/Http/Controllers/OperatorController.php:180
  * @route '/operator/import/preview'
  */
 previewImport.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -279,7 +279,7 @@ previewImport.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => (
 
     /**
 * @see \App\Http\Controllers\OperatorController::previewImport
- * @see app/Http/Controllers/OperatorController.php:178
+ * @see app/Http/Controllers/OperatorController.php:180
  * @route '/operator/import/preview'
  */
     const previewImportForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -289,7 +289,7 @@ previewImport.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => (
 
             /**
 * @see \App\Http\Controllers\OperatorController::previewImport
- * @see app/Http/Controllers/OperatorController.php:178
+ * @see app/Http/Controllers/OperatorController.php:180
  * @route '/operator/import/preview'
  */
         previewImportForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -300,7 +300,7 @@ previewImport.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => (
     previewImport.form = previewImportForm
 /**
 * @see \App\Http\Controllers\OperatorController::importBatch
- * @see app/Http/Controllers/OperatorController.php:209
+ * @see app/Http/Controllers/OperatorController.php:211
  * @route '/operator/import/batch'
  */
 export const importBatch = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -315,7 +315,7 @@ importBatch.definition = {
 
 /**
 * @see \App\Http\Controllers\OperatorController::importBatch
- * @see app/Http/Controllers/OperatorController.php:209
+ * @see app/Http/Controllers/OperatorController.php:211
  * @route '/operator/import/batch'
  */
 importBatch.url = (options?: RouteQueryOptions) => {
@@ -324,7 +324,7 @@ importBatch.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\OperatorController::importBatch
- * @see app/Http/Controllers/OperatorController.php:209
+ * @see app/Http/Controllers/OperatorController.php:211
  * @route '/operator/import/batch'
  */
 importBatch.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -334,7 +334,7 @@ importBatch.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\OperatorController::importBatch
- * @see app/Http/Controllers/OperatorController.php:209
+ * @see app/Http/Controllers/OperatorController.php:211
  * @route '/operator/import/batch'
  */
     const importBatchForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -344,7 +344,7 @@ importBatch.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\OperatorController::importBatch
- * @see app/Http/Controllers/OperatorController.php:209
+ * @see app/Http/Controllers/OperatorController.php:211
  * @route '/operator/import/batch'
  */
         importBatchForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -355,7 +355,7 @@ importBatch.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     importBatch.form = importBatchForm
 /**
 * @see \App\Http\Controllers\OperatorController::updatePrize
- * @see app/Http/Controllers/OperatorController.php:243
+ * @see app/Http/Controllers/OperatorController.php:245
  * @route '/operator/prizes/{prize}'
  */
 export const updatePrize = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -370,7 +370,7 @@ updatePrize.definition = {
 
 /**
 * @see \App\Http\Controllers\OperatorController::updatePrize
- * @see app/Http/Controllers/OperatorController.php:243
+ * @see app/Http/Controllers/OperatorController.php:245
  * @route '/operator/prizes/{prize}'
  */
 updatePrize.url = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -403,7 +403,7 @@ updatePrize.url = (args: { prize: number | { id: number } } | [prize: number | {
 
 /**
 * @see \App\Http\Controllers\OperatorController::updatePrize
- * @see app/Http/Controllers/OperatorController.php:243
+ * @see app/Http/Controllers/OperatorController.php:245
  * @route '/operator/prizes/{prize}'
  */
 updatePrize.patch = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
@@ -413,7 +413,7 @@ updatePrize.patch = (args: { prize: number | { id: number } } | [prize: number |
 
     /**
 * @see \App\Http\Controllers\OperatorController::updatePrize
- * @see app/Http/Controllers/OperatorController.php:243
+ * @see app/Http/Controllers/OperatorController.php:245
  * @route '/operator/prizes/{prize}'
  */
     const updatePrizeForm = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -428,7 +428,7 @@ updatePrize.patch = (args: { prize: number | { id: number } } | [prize: number |
 
             /**
 * @see \App\Http\Controllers\OperatorController::updatePrize
- * @see app/Http/Controllers/OperatorController.php:243
+ * @see app/Http/Controllers/OperatorController.php:245
  * @route '/operator/prizes/{prize}'
  */
         updatePrizeForm.patch = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -444,7 +444,7 @@ updatePrize.patch = (args: { prize: number | { id: number } } | [prize: number |
     updatePrize.form = updatePrizeForm
 /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
- * @see app/Http/Controllers/OperatorController.php:275
+ * @see app/Http/Controllers/OperatorController.php:277
  * @route '/operator/reset-winners'
  */
 export const resetWinners = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -459,7 +459,7 @@ resetWinners.definition = {
 
 /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
- * @see app/Http/Controllers/OperatorController.php:275
+ * @see app/Http/Controllers/OperatorController.php:277
  * @route '/operator/reset-winners'
  */
 resetWinners.url = (options?: RouteQueryOptions) => {
@@ -468,7 +468,7 @@ resetWinners.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
- * @see app/Http/Controllers/OperatorController.php:275
+ * @see app/Http/Controllers/OperatorController.php:277
  * @route '/operator/reset-winners'
  */
 resetWinners.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -478,7 +478,7 @@ resetWinners.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
     /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
- * @see app/Http/Controllers/OperatorController.php:275
+ * @see app/Http/Controllers/OperatorController.php:277
  * @route '/operator/reset-winners'
  */
     const resetWinnersForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -488,7 +488,7 @@ resetWinners.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
             /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
- * @see app/Http/Controllers/OperatorController.php:275
+ * @see app/Http/Controllers/OperatorController.php:277
  * @route '/operator/reset-winners'
  */
         resetWinnersForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -497,6 +497,108 @@ resetWinners.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
         })
     
     resetWinners.form = resetWinnersForm
-const OperatorController = { draw, confirm, cancelWinner, importMethod, previewImport, importBatch, updatePrize, resetWinners, import: importMethod }
+/**
+* @see \App\Http\Controllers\OperatorController::printBast
+ * @see app/Http/Controllers/OperatorController.php:307
+ * @route '/operator/winners/{winner}/bast'
+ */
+export const printBast = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: printBast.url(args, options),
+    method: 'get',
+})
+
+printBast.definition = {
+    methods: ["get","head"],
+    url: '/operator/winners/{winner}/bast',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\OperatorController::printBast
+ * @see app/Http/Controllers/OperatorController.php:307
+ * @route '/operator/winners/{winner}/bast'
+ */
+printBast.url = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
+    if (typeof args === 'string' || typeof args === 'number') {
+        args = { winner: args }
+    }
+
+            if (typeof args === 'object' && !Array.isArray(args) && 'id' in args) {
+            args = { winner: args.id }
+        }
+    
+    if (Array.isArray(args)) {
+        args = {
+                    winner: args[0],
+                }
+    }
+
+    args = applyUrlDefaults(args)
+
+    const parsedArgs = {
+                        winner: typeof args.winner === 'object'
+                ? args.winner.id
+                : args.winner,
+                }
+
+    return printBast.definition.url
+            .replace('{winner}', parsedArgs.winner.toString())
+            .replace(/\/+$/, '') + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\OperatorController::printBast
+ * @see app/Http/Controllers/OperatorController.php:307
+ * @route '/operator/winners/{winner}/bast'
+ */
+printBast.get = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: printBast.url(args, options),
+    method: 'get',
+})
+/**
+* @see \App\Http\Controllers\OperatorController::printBast
+ * @see app/Http/Controllers/OperatorController.php:307
+ * @route '/operator/winners/{winner}/bast'
+ */
+printBast.head = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: printBast.url(args, options),
+    method: 'head',
+})
+
+    /**
+* @see \App\Http\Controllers\OperatorController::printBast
+ * @see app/Http/Controllers/OperatorController.php:307
+ * @route '/operator/winners/{winner}/bast'
+ */
+    const printBastForm = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+        action: printBast.url(args, options),
+        method: 'get',
+    })
+
+            /**
+* @see \App\Http\Controllers\OperatorController::printBast
+ * @see app/Http/Controllers/OperatorController.php:307
+ * @route '/operator/winners/{winner}/bast'
+ */
+        printBastForm.get = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: printBast.url(args, options),
+            method: 'get',
+        })
+            /**
+* @see \App\Http\Controllers\OperatorController::printBast
+ * @see app/Http/Controllers/OperatorController.php:307
+ * @route '/operator/winners/{winner}/bast'
+ */
+        printBastForm.head = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+            action: printBast.url(args, {
+                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+                            _method: 'HEAD',
+                            ...(options?.query ?? options?.mergeQuery ?? {}),
+                        }
+                    }),
+            method: 'get',
+        })
+    
+    printBast.form = printBastForm
+const OperatorController = { draw, confirm, cancelWinner, importMethod, previewImport, importBatch, updatePrize, resetWinners, printBast, import: importMethod }
 
 export default OperatorController

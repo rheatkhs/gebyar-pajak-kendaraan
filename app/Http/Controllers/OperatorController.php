@@ -9,6 +9,8 @@ use App\Models\Winner;
 use App\Services\DrawService;
 use App\Services\EventNotificationService;
 use App\Services\ParticipantImportService;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -297,5 +299,23 @@ class OperatorController extends Controller
             'success' => true,
             'message' => 'Semua data pemenang telah direset. Kuota hadiah dikembalikan penuh.',
         ]);
+    }
+
+    /**
+     * Print Berita Acara Penyerahan Hadiah (BAST) for a specific winner.
+     */
+    public function printBast(Request $request, Winner $winner)
+    {
+        $winner->load(['prize', 'participant']);
+
+        Carbon::setLocale('id');
+        $dateString = Carbon::now()->translatedFormat('l, d F Y');
+
+        $pdf = Pdf::loadView('berita-acara-penyerahan-pdf', [
+            'winner' => $winner,
+            'dateString' => $dateString,
+        ]);
+
+        return $pdf->download('BAST-Hadiah-'.$winner->tnkb.'.pdf');
     }
 }

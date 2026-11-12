@@ -417,7 +417,7 @@ operator.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     
     operator.form = operatorForm
 /**
- * @see routes/web.php:32
+ * @see routes/web.php:33
  * @route '/panduan'
  */
 export const panduan = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -431,7 +431,7 @@ panduan.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
- * @see routes/web.php:32
+ * @see routes/web.php:33
  * @route '/panduan'
  */
 panduan.url = (options?: RouteQueryOptions) => {
@@ -439,7 +439,7 @@ panduan.url = (options?: RouteQueryOptions) => {
 }
 
 /**
- * @see routes/web.php:32
+ * @see routes/web.php:33
  * @route '/panduan'
  */
 panduan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -447,7 +447,7 @@ panduan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     method: 'get',
 })
 /**
- * @see routes/web.php:32
+ * @see routes/web.php:33
  * @route '/panduan'
  */
 panduan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -456,7 +456,7 @@ panduan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
     /**
- * @see routes/web.php:32
+ * @see routes/web.php:33
  * @route '/panduan'
  */
     const panduanForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -465,7 +465,7 @@ panduan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     })
 
             /**
- * @see routes/web.php:32
+ * @see routes/web.php:33
  * @route '/panduan'
  */
         panduanForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -473,7 +473,7 @@ panduan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
             method: 'get',
         })
             /**
- * @see routes/web.php:32
+ * @see routes/web.php:33
  * @route '/panduan'
  */
         panduanForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
