@@ -13,6 +13,7 @@ import {
     BookOpen,
     ArrowRight,
     Check,
+    CheckCircle,
     LockKey,
     Database,
     Shuffle,
