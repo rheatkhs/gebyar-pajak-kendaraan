@@ -582,29 +582,6 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                     </div>
                 </div>
             )}
-
-            {/* Bottom Running Text Ticker */}
-            <footer className="absolute bottom-0 inset-x-0 z-20 bg-slate-900 text-slate-300 py-2 px-4 text-xs font-medium border-t border-slate-800 flex items-center gap-3 overflow-hidden shadow-inner">
-                <div className="flex items-center gap-1.5 font-bold text-amber-400 shrink-0 px-2.5 py-0.5 rounded bg-amber-400/10 border border-amber-400/20 text-[11px]">
-                    <span>INFO RESMI:</span>
-                </div>
-                <div className="flex-1 overflow-hidden relative whitespace-nowrap">
-                    <div className="inline-block animate-marquee text-slate-300 font-medium text-xs">
-                        ★ Pengundian Hadiah Gebyar Pajak Kendaraan Bermotor Kota Pekalongan diselenggarakan secara transparan dan berkeadilan menggunakan teknologi kriptografi CSPRNG &bull; Setiap nomor TNKB memiliki probabilitas acak yang sama &bull; Pajak Anda untuk Pembangunan Kota Pekalongan ★
-                    </div>
-                </div>
-            </footer>
-
-            <style>{`
-                @keyframes marquee {
-                    0% { transform: translateX(100%); }
-                    100% { transform: translateX(-100%); }
-                }
-                .animate-marquee {
-                    display: inline-block;
-                    animation: marquee 32s linear infinite;
-                }
-            `}</style>
         </div>
     );
 }
