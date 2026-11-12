@@ -61,10 +61,11 @@ class WinnerTable
             ->recordActions([
                 Action::make('print_bast')
                     ->label('Cetak BAST')
-                    ->icon('FileText')
-                    ->color('success')
+                    ->tooltip('Cetak Berita Acara Penyerahan (BAST)')
+                    ->icon('Printer')
                     ->url(fn ($record) => route('operator.winner.bast', $record))
-                    ->openUrlInNewTab(true),
+                    ->openUrlInNewTab(true)
+                    ->method('GET'),
                 ViewAction::make(),
                 EditAction::make(),
                 DeleteAction::make(),
