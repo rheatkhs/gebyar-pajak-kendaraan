@@ -373,13 +373,37 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
     }, [showCelebration, isRolling, activePrize, lockedCandidate]);
 
     return (
-        <div className="min-h-screen w-full bg-slate-100 text-slate-900 flex flex-col items-center justify-center p-6 md:p-12 select-none font-sans overflow-hidden relative bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white via-slate-50 to-slate-100">
+        <div className="min-h-screen w-full bg-slate-100 text-slate-900 flex flex-col items-center justify-center p-6 md:p-12 pt-20 pb-16 select-none font-sans overflow-hidden relative bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white via-slate-50 to-slate-100">
             <Head title="Layar Undian - Gebyar Pajak Kendaraan Bermotor Kota Pekalongan" />
+
+            {/* Top Official Event Ribbon */}
+            <header className="absolute top-0 inset-x-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200/85 px-6 py-3 flex items-center justify-between shadow-xs">
+                <div className="flex items-center gap-3">
+                    <img src="/images/logo-pekalongan.png" alt="Logo Pekalongan" className="size-10 object-contain" />
+                    <div>
+                        <div className="text-xs font-black uppercase tracking-wider text-slate-900">
+                            Pemerintah Kota Pekalongan &bull; BPKAD & SAMSAT
+                        </div>
+                        <div className="text-[11px] font-semibold text-primary">
+                            Gebyar Pajak Kendaraan Bermotor Tahun {new Date().getFullYear()}
+                        </div>
+                    </div>
+                </div>
+                <div className="flex items-center gap-2">
+                    <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-300 text-xs font-bold px-3 py-1 animate-pulse">
+                        ● LIVE STAGE BROADCAST
+                    </Badge>
+                </div>
+            </header>
+
+            {/* Rolling Stage Flash Effect Overlay */}
+            {isRolling && (
+                <div className="absolute inset-0 bg-primary/10 pointer-events-none animate-pulse z-0" />
+            )}
 
             {/* Ambient Background Glows */}
             <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[350px] bg-gradient-to-b from-primary/15 via-amber-400/5 to-transparent rounded-full blur-3xl pointer-events-none" />
             <div className="absolute -bottom-32 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-gradient-to-t from-slate-200/60 to-transparent rounded-full blur-3xl pointer-events-none" />
-
             {/* Central Stage Showcase Display */}
             <main className="relative z-10 flex-1 flex flex-col items-center justify-center my-auto max-w-5xl mx-auto w-full">
                 
@@ -558,6 +582,29 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                     </div>
                 </div>
             )}
+
+            {/* Bottom Running Text Ticker */}
+            <footer className="absolute bottom-0 inset-x-0 z-20 bg-slate-900 text-slate-300 py-2 px-4 text-xs font-medium border-t border-slate-800 flex items-center gap-3 overflow-hidden shadow-inner">
+                <div className="flex items-center gap-1.5 font-bold text-amber-400 shrink-0 px-2.5 py-0.5 rounded bg-amber-400/10 border border-amber-400/20 text-[11px]">
+                    <span>INFO RESMI:</span>
+                </div>
+                <div className="flex-1 overflow-hidden relative whitespace-nowrap">
+                    <div className="inline-block animate-marquee text-slate-300 font-medium text-xs">
+                        ★ Pengundian Hadiah Gebyar Pajak Kendaraan Bermotor Kota Pekalongan diselenggarakan secara transparan dan berkeadilan menggunakan teknologi kriptografi CSPRNG &bull; Setiap nomor TNKB memiliki probabilitas acak yang sama &bull; Pajak Anda untuk Pembangunan Kota Pekalongan ★
+                    </div>
+                </div>
+            </footer>
+
+            <style>{`
+                @keyframes marquee {
+                    0% { transform: translateX(100%); }
+                    100% { transform: translateX(-100%); }
+                }
+                .animate-marquee {
+                    display: inline-block;
+                    animation: marquee 32s linear infinite;
+                }
+            `}</style>
         </div>
     );
 }
