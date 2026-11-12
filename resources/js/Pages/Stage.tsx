@@ -1,11 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Head } from '@inertiajs/react';
 import confetti from 'canvas-confetti';
+import axios from 'axios';
+import { Button } from '@/components/ui/button';
 import { 
     Trophy, 
     ShieldCheck, 
     CheckCircle,
-    Sparkle
+    Sparkle,
+    Play,
+    Stop
 } from '@phosphor-icons/react';
 import type { 
     StagePageProps, 
@@ -71,7 +75,57 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
     const [lockedCandidate, setLockedCandidate] = useState<Participant | null>(null);
     const [confirmedWinner, setConfirmedWinner] = useState<Winner | null>(null);
     const [showCelebration, setShowCelebration] = useState<boolean>(false);
+    const [stageLoading, setStageLoading] = useState<boolean>(false);
 
+    const handleStageStartRoll = async () => {
+        if (!activePrize || isRolling || lockedCandidate) return;
+
+        setStageLoading(true);
+        try {
+            const resp = await axios.post<{
+                success: boolean;
+                data: {
+                    candidate: Participant;
+                    sample_pool: Participant[];
+                };
+            }>('/operator/draw', {
+                prize_id: activePrize.id,
+            });
+
+            if (resp.data.success) {
+                const drawResult = resp.data.data;
+                const candidate = drawResult.candidate;
+                const samplePool = drawResult.sample_pool;
+
+                sound.startDrumroll();
+                startSlotRoll(candidate, samplePool);
+
+                sync.send({
+                    type: 'START_ROLL',
+                    payload: {
+                        prize: activePrize,
+                        candidate,
+                        samplePool,
+                    },
+                });
+            }
+        } catch (err: unknown) {
+            console.error('Stage draw failed:', err);
+        } finally {
+            setStageLoading(false);
+        }
+    };
+
+    const handleStageStopRoll = () => {
+        if (!isRolling) return;
+        stopSlotRoll(lockedCandidate ?? undefined);
+        sync.send({
+            type: 'STOP_ROLL',
+            payload: {
+                candidate: lockedCandidate,
+            },
+        });
+    };
     const parsedPlate = parseTnkb(displayedTnkb);
     const winPlate = confirmedWinner ? parseTnkb(confirmedWinner.tnkb) : { prefix: 'G', number: '----', suffix: '--' };
 
@@ -298,15 +352,20 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
     }, []);
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
+            if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
                 if (showCelebration) {
                     setShowCelebration(false);
+                } else if (!isRolling && activePrize && !lockedCandidate) {
+                    handleStageStartRoll();
+                } else if (isRolling) {
+                    handleStageStopRoll();
                 }
             }
         };
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [showCelebration]);
+    }, [showCelebration, isRolling, activePrize, lockedCandidate]);
 
     return (
         <div className="min-h-screen w-full bg-slate-100 text-slate-900 flex flex-col items-center justify-center p-6 md:p-12 select-none font-sans overflow-hidden relative bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white via-slate-50 to-slate-100">
@@ -397,6 +456,36 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                             </div>
                         )}
                     </div>
+
+                    {/* Podium Stage Controls (Start / Stop for Officials / Spacebar) */}
+                    {!showCelebration && activePrize && (
+                        <div className="pt-2 flex items-center justify-center gap-4">
+                            {!isRolling && !lockedCandidate ? (
+                                <Button
+                                    onClick={handleStageStartRoll}
+                                    disabled={stageLoading || (activePrize.remaining_quantity ?? 0) <= 0}
+                                    size="lg"
+                                    className="px-10 py-7 text-lg md:text-xl font-black rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl hover:shadow-2xl transition-all scale-100 hover:scale-105 cursor-pointer disabled:opacity-50"
+                                >
+                                    <Play size={24} weight="fill" className="mr-2" />
+                                    <span>{stageLoading ? 'MEMPERSIAPKAN...' : 'MULAI PUTAR ROLL (SPASI)'}</span>
+                                </Button>
+                            ) : isRolling ? (
+                                <Button
+                                    onClick={handleStageStopRoll}
+                                    size="lg"
+                                    className="px-10 py-7 text-lg md:text-xl font-black rounded-2xl bg-rose-600 hover:bg-rose-500 text-white shadow-xl hover:shadow-2xl transition-all scale-100 hover:scale-105 animate-pulse cursor-pointer"
+                                >
+                                    <Stop size={24} weight="fill" className="mr-2" />
+                                    <span>HENTIKAN & KUNCI (SPASI)</span>
+                                </Button>
+                            ) : (
+                                <div className="px-6 py-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-700 text-xs md:text-sm font-bold">
+                                    Kandidat terkunci. Menunggu pengesahan resmi oleh Operator di balik meja.
+                                </div>
+                            )}
+                        </div>
+                    )}
                 </div>
             </main>
 
