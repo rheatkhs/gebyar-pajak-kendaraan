@@ -376,25 +376,6 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
         <div className="min-h-screen w-full bg-slate-100 text-slate-900 flex flex-col items-center justify-center p-6 md:p-12 pt-20 pb-16 select-none font-sans overflow-hidden relative bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white via-slate-50 to-slate-100">
             <Head title="Layar Undian - Gebyar Pajak Kendaraan Bermotor Kota Pekalongan" />
 
-            {/* Top Official Event Ribbon */}
-            <header className="absolute top-0 inset-x-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-200/85 px-6 py-3 flex items-center justify-between shadow-xs">
-                <div className="flex items-center gap-3">
-                    <img src="/images/logo-pekalongan.png" alt="Logo Pekalongan" className="size-10 object-contain" />
-                    <div>
-                        <div className="text-xs font-black uppercase tracking-wider text-slate-900">
-                            Pemerintah Kota Pekalongan &bull; BPKAD & SAMSAT
-                        </div>
-                        <div className="text-[11px] font-semibold text-primary">
-                            Gebyar Pajak Kendaraan Bermotor Tahun {new Date().getFullYear()}
-                        </div>
-                    </div>
-                </div>
-                <div className="flex items-center gap-2">
-                    <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-300 text-xs font-bold px-3 py-1 animate-pulse">
-                        ● LIVE STAGE BROADCAST
-                    </Badge>
-                </div>
-            </header>
 
             {/* Rolling Stage Flash Effect Overlay */}
             {isRolling && (
