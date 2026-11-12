@@ -121,15 +121,16 @@
     <div class="header">
         <table style="width: 100%; border-collapse: collapse;">
             <tr>
-                <td style="width: 14%; text-align: left; vertical-align: middle;">
+                <td style="width: 15%; text-align: left; vertical-align: middle;">
                     <img src="{{ public_path('images/logo-pekalongan.png') }}" style="width: 55px; height: auto;" />
                 </td>
-                <td style="width: 86%; text-align: center; vertical-align: middle;">
+                <td style="width: 70%; text-align: center; vertical-align: middle;">
                     <h3 style="margin: 0; font-size: 11pt; font-weight: bold; text-transform: uppercase;">Pemerintah Kota Pekalongan</h3>
                     <h2 style="margin: 3px 0; font-size: 13pt; font-weight: bold; text-transform: uppercase;">Badan Pengelola Keuangan dan Aset Daerah (BPKAD) Kota Pekalongan</h2>
                     <p style="margin: 1px 0; font-size: 8pt; color: #333;">Jl. Sriwijaya No.44, Podosugih, Kec. Pekalongan Bar., Kota Pekalongan, Jawa Tengah 51111</p>
                     <p style="margin: 1px 0; font-size: 8.5pt; color: #111;">Bekerjasama dengan <strong>UPPD/SAMSAT KOTA PEKALONGAN</strong></p>
                 </td>
+                <td style="width: 15%;"></td>
             </tr>
         </table>
     </div>
