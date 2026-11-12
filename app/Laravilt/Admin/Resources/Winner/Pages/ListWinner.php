@@ -17,7 +17,6 @@ class ListWinner extends ListRecords
             Action::make('print_global_bast')
                 ->label('Cetak Berita Acara Utama')
                 ->icon('FileText')
-                ->color('success')
                 ->url(route('operator.winners.bast-global'))
                 ->openUrlInNewTab(true)
                 ->method('GET'),
