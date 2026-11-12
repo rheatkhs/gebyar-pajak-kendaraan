@@ -324,6 +324,46 @@ export default function Panduan() {
                                     GPKB menerapkan <strong>CSPRNG (Cryptographically Secure Pseudo-Random Number Generator)</strong> kernel OS melalui fungsi PHP <code className="bg-slate-100 text-emerald-700 px-1 py-0.5 rounded font-bold font-mono">random_int()</code>. Fungsi ini memanfaatkan <em>entropy pool</em> tingkat perangkat keras, sehingga angka acak yang dihasilkan tidak memiliki bias atau pola berulang.
                                 </p>
 
+                                {/* Comparative Analysis Table */}
+                                <div className="space-y-2 pt-2">
+                                    <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wide">
+                                        Analisis Komparatif: CSPRNG vs. Algoritma Pengacakan Konvensional
+                                    </h3>
+                                    <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
+                                        <table className="w-full text-left text-xs">
+                                            <thead>
+                                                <tr className="bg-slate-100/80 text-slate-900 font-bold border-b border-slate-200">
+                                                    <th className="p-3">Parameter Evaluasi</th>
+                                                    <th className="p-3 text-emerald-700">CSPRNG (Digunakan GPKB)</th>
+                                                    <th className="p-3 text-rose-600">PRNG Standar (rand / mt_rand)</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody className="divide-y divide-slate-200">
+                                                <tr>
+                                                    <td className="p-3 font-semibold text-slate-900">Sumber Angka</td>
+                                                    <td className="p-3">Entropy Pool Kernel OS (Hardware Noise)</td>
+                                                    <td className="p-3">Rumus Matematika Linier (Waktu Server)</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="p-3 font-semibold text-slate-900">Prediktabilitas</td>
+                                                    <td className="p-3 font-medium text-emerald-700">Mustahil diprediksi (Cryptographically Secure)</td>
+                                                    <td className="p-3 text-rose-600">Rentan ditebak jika diketahui state awal</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="p-3 font-semibold text-slate-900">Kepatuhan Hukum & UGB</td>
+                                                    <td className="p-3 font-medium text-emerald-700">Sangat Ideal & Sah secara Hukum Publik</td>
+                                                    <td className="p-3 text-rose-600">Berisiko gugatan hukum & manipulasi</td>
+                                                </tr>
+                                                <tr>
+                                                    <td className="p-3 font-semibold text-slate-900">Distribusi Peluang</td>
+                                                    <td className="p-3">Seragam mutlak (Uniform Distribution $1/N$)</td>
+                                                    <td className="p-3">Potensi bias modulo pada rentang besar</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
                                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-2">
                                     <div className="font-semibold text-slate-900 flex items-center gap-1.5">
                                         <Check size={14} className="text-emerald-600 font-bold" />
@@ -333,7 +373,6 @@ export default function Panduan() {
                                         P(Pemenang = Peserta ke-i) = 1 / N_eligible
                                     </p>
                                 </div>
-
                                 <div className="space-y-2 pt-2">
                                     <h3 className="text-base font-bold text-slate-900">
                                         Tanda Tangan Digital Hash (HMAC-SHA256)
