@@ -15,8 +15,8 @@
         }
         .header {
             text-align: center;
-            border-bottom: 3px double #000;
-            padding-bottom: 6px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 8px;
             margin-bottom: 14px;
         }
         .header h3 {
