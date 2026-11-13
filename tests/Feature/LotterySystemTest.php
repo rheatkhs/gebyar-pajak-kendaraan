@@ -22,6 +22,20 @@ class LotterySystemTest extends TestCase
         $this->seed(PrizeSeeder::class);
     }
 
+    public function test_prizes_match_prd_specification(): void
+    {
+        $this->assertEquals(8, Prize::count());
+        $this->assertEquals(23, Prize::sum('total_quantity'));
+        $this->assertEquals(23, Prize::sum('remaining_quantity'));
+
+        $kompor = Prize::where('name', 'Kompor Gas')->first();
+        $this->assertNotNull($kompor);
+        $this->assertEquals('hiburan', $kompor->category);
+        $this->assertEquals(6, $kompor->total_quantity);
+        $this->assertEquals(6, $kompor->remaining_quantity);
+        $this->assertEquals(6, $kompor->order_num);
+    }
+
     public function test_operator_and_stage_screens_load_successfully(): void
     {
         $operatorResponse = $this->get('/operator');
