@@ -1,0 +1,16 @@
+.git
+.github
+.agents
+.claude
+.cursor
+.idea
+.vscode
+node_modules
+vendor
+public/build
+public/hot
+storage/*.key
+storage/logs/*.log
+storage/framework/cache/data/*
+storage/framework/sessions/*
+storage/framework/views/*

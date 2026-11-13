@@ -99,6 +99,8 @@ export default defineConfig({
         include: ['@inertiajs/react', 'react', 'react-dom'],
     },
     server: {
+        host: '0.0.0.0',
+        port: 5173,
         watch: {
             ignored: [
                 '**/.agents/**',
