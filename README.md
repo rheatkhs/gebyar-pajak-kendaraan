@@ -58,3 +58,56 @@ Aplikasi *web-based* interaktif untuk pelaksanaan undian *live stage* (panggung)
    - Panel Operator: [http://localhost:8000/operator](http://localhost:8000/operator)
    - Layar Panggung: [http://localhost:8000/stage](http://localhost:8000/stage)
    - Berita Acara: [http://localhost:8000/berita-acara](http://localhost:8000/berita-acara)
+
+---
+
+## 🐳 Docker Setup (Linux / Omarchy)
+
+Untuk pengembangan lokal menggunakan Docker Compose:
+
+### 1. Salin Environment
+```bash
+cp .env.docker.example .env
+```
+
+### 2. Jalankan Container
+```bash
+docker compose up -d
+```
+*Catatan Linux Omarchy:* Jika socket docker memerlukan izin akses non-root:
+```bash
+sudo usermod -aG docker $USER && newgrp docker
+```
+
+### 3. Install Dependensi & Setup Aplikasi
+```bash
+# Install PHP dependencies
+docker compose exec app composer install
+
+# Generate application key
+docker compose exec app php artisan key:generate
+
+# Migrasi database dan seeder data awal
+docker compose exec app php artisan migrate --seed
+
+# Link storage publik (jika diperlukan)
+docker compose exec app php artisan storage:link
+```
+
+### 4. Layanan Aktif
+- **Aplikasi Web / Nginx:** [http://localhost:8000](http://localhost:8000)
+- **Vite Dev Server (HMR):** [http://localhost:5173](http://localhost:5173)
+- **MySQL 8.4:** Port `3306` (host: `db` dalam docker network)
+- **Redis:** Port `6379` (host: `redis` dalam docker network)
+
+### Perintah Penting:
+```bash
+# Masuk ke shell container app
+docker compose exec -it app bash
+
+# Menjalankan tes
+docker compose exec app php artisan test
+
+# Menghentikan container
+docker compose down
+```
