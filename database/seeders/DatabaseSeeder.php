@@ -1,5 +1,7 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\Models\Participant;
 use App\Models\User;
 use App\Services\ParticipantImportService;
