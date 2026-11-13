@@ -55,6 +55,11 @@ RUN groupadd -g ${GID} developer || true \
 # Trust repository directory in git across all users
 RUN git config --system --add safe.directory /var/www/html
 
+# Configure PHP-FPM to run as developer user
+RUN sed -i 's/user = www-data/user = developer/g' /usr/local/etc/php-fpm.d/www.conf \
+    && sed -i 's/group = www-data/group = developer/g' /usr/local/etc/php-fpm.d/www.conf \
+    && usermod -aG developer www-data || true
+
 WORKDIR /var/www/html
 
 COPY docker/php/local.ini /usr/local/etc/php/conf.d/local.ini

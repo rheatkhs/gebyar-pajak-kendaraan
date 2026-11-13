@@ -4,7 +4,7 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFo
 * @see app/Http/Controllers/OperatorController.php:245
 * @route '/operator/prizes/{prize}'
 */
-export const update = (args: { prize: string | number | { id: string | number } } | [prize: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+export const update = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: update.url(args, options),
     method: 'patch',
 })
@@ -19,7 +19,7 @@ update.definition = {
 * @see app/Http/Controllers/OperatorController.php:245
 * @route '/operator/prizes/{prize}'
 */
-update.url = (args: { prize: string | number | { id: string | number } } | [prize: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+update.url = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { prize: args }
     }
@@ -52,7 +52,7 @@ update.url = (args: { prize: string | number | { id: string | number } } | [priz
 * @see app/Http/Controllers/OperatorController.php:245
 * @route '/operator/prizes/{prize}'
 */
-update.patch = (args: { prize: string | number | { id: string | number } } | [prize: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+update.patch = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: update.url(args, options),
     method: 'patch',
 })
@@ -62,7 +62,7 @@ update.patch = (args: { prize: string | number | { id: string | number } } | [pr
 * @see app/Http/Controllers/OperatorController.php:245
 * @route '/operator/prizes/{prize}'
 */
-const updateForm = (args: { prize: string | number | { id: string | number } } | [prize: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const updateForm = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: update.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PATCH',
@@ -77,7 +77,7 @@ const updateForm = (args: { prize: string | number | { id: string | number } } |
 * @see app/Http/Controllers/OperatorController.php:245
 * @route '/operator/prizes/{prize}'
 */
-updateForm.patch = (args: { prize: string | number | { id: string | number } } | [prize: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+updateForm.patch = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: update.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PATCH',

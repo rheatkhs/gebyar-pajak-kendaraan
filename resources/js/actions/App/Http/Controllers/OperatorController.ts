@@ -116,7 +116,7 @@ confirm.form = confirmForm
 * @see app/Http/Controllers/OperatorController.php:113
 * @route '/operator/cancel/{winner}'
 */
-export const cancelWinner = (args: { winner: string | number | { id: string | number } } | [winner: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const cancelWinner = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: cancelWinner.url(args, options),
     method: 'post',
 })
@@ -131,7 +131,7 @@ cancelWinner.definition = {
 * @see app/Http/Controllers/OperatorController.php:113
 * @route '/operator/cancel/{winner}'
 */
-cancelWinner.url = (args: { winner: string | number | { id: string | number } } | [winner: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+cancelWinner.url = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { winner: args }
     }
@@ -164,7 +164,7 @@ cancelWinner.url = (args: { winner: string | number | { id: string | number } } 
 * @see app/Http/Controllers/OperatorController.php:113
 * @route '/operator/cancel/{winner}'
 */
-cancelWinner.post = (args: { winner: string | number | { id: string | number } } | [winner: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+cancelWinner.post = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: cancelWinner.url(args, options),
     method: 'post',
 })
@@ -174,7 +174,7 @@ cancelWinner.post = (args: { winner: string | number | { id: string | number } }
 * @see app/Http/Controllers/OperatorController.php:113
 * @route '/operator/cancel/{winner}'
 */
-const cancelWinnerForm = (args: { winner: string | number | { id: string | number } } | [winner: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const cancelWinnerForm = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: cancelWinner.url(args, options),
     method: 'post',
 })
@@ -184,7 +184,7 @@ const cancelWinnerForm = (args: { winner: string | number | { id: string | numbe
 * @see app/Http/Controllers/OperatorController.php:113
 * @route '/operator/cancel/{winner}'
 */
-cancelWinnerForm.post = (args: { winner: string | number | { id: string | number } } | [winner: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+cancelWinnerForm.post = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: cancelWinner.url(args, options),
     method: 'post',
 })
@@ -364,7 +364,7 @@ importBatch.form = importBatchForm
 * @see app/Http/Controllers/OperatorController.php:245
 * @route '/operator/prizes/{prize}'
 */
-export const updatePrize = (args: { prize: string | number | { id: string | number } } | [prize: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+export const updatePrize = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: updatePrize.url(args, options),
     method: 'patch',
 })
@@ -379,7 +379,7 @@ updatePrize.definition = {
 * @see app/Http/Controllers/OperatorController.php:245
 * @route '/operator/prizes/{prize}'
 */
-updatePrize.url = (args: { prize: string | number | { id: string | number } } | [prize: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+updatePrize.url = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { prize: args }
     }
@@ -412,7 +412,7 @@ updatePrize.url = (args: { prize: string | number | { id: string | number } } | 
 * @see app/Http/Controllers/OperatorController.php:245
 * @route '/operator/prizes/{prize}'
 */
-updatePrize.patch = (args: { prize: string | number | { id: string | number } } | [prize: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+updatePrize.patch = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: updatePrize.url(args, options),
     method: 'patch',
 })
@@ -422,7 +422,7 @@ updatePrize.patch = (args: { prize: string | number | { id: string | number } } 
 * @see app/Http/Controllers/OperatorController.php:245
 * @route '/operator/prizes/{prize}'
 */
-const updatePrizeForm = (args: { prize: string | number | { id: string | number } } | [prize: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const updatePrizeForm = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: updatePrize.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PATCH',
@@ -437,7 +437,7 @@ const updatePrizeForm = (args: { prize: string | number | { id: string | number 
 * @see app/Http/Controllers/OperatorController.php:245
 * @route '/operator/prizes/{prize}'
 */
-updatePrizeForm.patch = (args: { prize: string | number | { id: string | number } } | [prize: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+updatePrizeForm.patch = (args: { prize: number | { id: number } } | [prize: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: updatePrize.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PATCH',
@@ -510,7 +510,7 @@ resetWinners.form = resetWinnersForm
 * @see app/Http/Controllers/OperatorController.php:307
 * @route '/operator/winners/{winner}/bast'
 */
-export const printBast = (args: { winner: string | number | { id: string | number } } | [winner: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const printBast = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: printBast.url(args, options),
     method: 'get',
 })
@@ -525,7 +525,7 @@ printBast.definition = {
 * @see app/Http/Controllers/OperatorController.php:307
 * @route '/operator/winners/{winner}/bast'
 */
-printBast.url = (args: { winner: string | number | { id: string | number } } | [winner: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+printBast.url = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { winner: args }
     }
@@ -558,7 +558,7 @@ printBast.url = (args: { winner: string | number | { id: string | number } } | [
 * @see app/Http/Controllers/OperatorController.php:307
 * @route '/operator/winners/{winner}/bast'
 */
-printBast.get = (args: { winner: string | number | { id: string | number } } | [winner: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+printBast.get = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: printBast.url(args, options),
     method: 'get',
 })
@@ -568,7 +568,7 @@ printBast.get = (args: { winner: string | number | { id: string | number } } | [
 * @see app/Http/Controllers/OperatorController.php:307
 * @route '/operator/winners/{winner}/bast'
 */
-printBast.head = (args: { winner: string | number | { id: string | number } } | [winner: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+printBast.head = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: printBast.url(args, options),
     method: 'head',
 })
@@ -578,7 +578,7 @@ printBast.head = (args: { winner: string | number | { id: string | number } } | 
 * @see app/Http/Controllers/OperatorController.php:307
 * @route '/operator/winners/{winner}/bast'
 */
-const printBastForm = (args: { winner: string | number | { id: string | number } } | [winner: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+const printBastForm = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: printBast.url(args, options),
     method: 'get',
 })
@@ -588,7 +588,7 @@ const printBastForm = (args: { winner: string | number | { id: string | number }
 * @see app/Http/Controllers/OperatorController.php:307
 * @route '/operator/winners/{winner}/bast'
 */
-printBastForm.get = (args: { winner: string | number | { id: string | number } } | [winner: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+printBastForm.get = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: printBast.url(args, options),
     method: 'get',
 })
@@ -598,7 +598,7 @@ printBastForm.get = (args: { winner: string | number | { id: string | number } }
 * @see app/Http/Controllers/OperatorController.php:307
 * @route '/operator/winners/{winner}/bast'
 */
-printBastForm.head = (args: { winner: string | number | { id: string | number } } | [winner: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+printBastForm.head = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: printBast.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',

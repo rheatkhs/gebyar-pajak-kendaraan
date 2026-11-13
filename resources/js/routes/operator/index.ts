@@ -120,7 +120,7 @@ confirm.form = confirmForm
 * @see app/Http/Controllers/OperatorController.php:113
 * @route '/operator/cancel/{winner}'
 */
-export const cancel = (args: { winner: string | number | { id: string | number } } | [winner: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const cancel = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: cancel.url(args, options),
     method: 'post',
 })
@@ -135,7 +135,7 @@ cancel.definition = {
 * @see app/Http/Controllers/OperatorController.php:113
 * @route '/operator/cancel/{winner}'
 */
-cancel.url = (args: { winner: string | number | { id: string | number } } | [winner: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+cancel.url = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { winner: args }
     }
@@ -168,7 +168,7 @@ cancel.url = (args: { winner: string | number | { id: string | number } } | [win
 * @see app/Http/Controllers/OperatorController.php:113
 * @route '/operator/cancel/{winner}'
 */
-cancel.post = (args: { winner: string | number | { id: string | number } } | [winner: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+cancel.post = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: cancel.url(args, options),
     method: 'post',
 })
@@ -178,7 +178,7 @@ cancel.post = (args: { winner: string | number | { id: string | number } } | [wi
 * @see app/Http/Controllers/OperatorController.php:113
 * @route '/operator/cancel/{winner}'
 */
-const cancelForm = (args: { winner: string | number | { id: string | number } } | [winner: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const cancelForm = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: cancel.url(args, options),
     method: 'post',
 })
@@ -188,7 +188,7 @@ const cancelForm = (args: { winner: string | number | { id: string | number } } 
 * @see app/Http/Controllers/OperatorController.php:113
 * @route '/operator/cancel/{winner}'
 */
-cancelForm.post = (args: { winner: string | number | { id: string | number } } | [winner: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+cancelForm.post = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: cancel.url(args, options),
     method: 'post',
 })

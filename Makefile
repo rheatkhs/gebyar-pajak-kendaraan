@@ -19,24 +19,24 @@ logs: ## Tail logs for all containers
 	docker compose logs -f
 
 bash: ## Open interactive shell inside app container
-	docker compose exec -it app bash
+	docker compose exec -it -u developer app bash
 
 tinker: ## Open Laravel Tinker REPL
-	docker compose exec -it app php artisan tinker
+	docker compose exec -it -u developer app php artisan tinker
 
 migrate: ## Run database migrations
-	docker compose exec app php artisan migrate
+	docker compose exec -u developer app php artisan migrate
 
 seed: ## Run database seeders
-	docker compose exec app php artisan db:seed
+	docker compose exec -u developer app php artisan db:seed
 
 test: ## Run test suite inside container
-	docker compose exec app php artisan test --compact
+	docker compose exec -u developer app php artisan test --compact
 
 init: ## First-time setup: install dependencies and seed database
-	docker compose exec app composer install
-	docker compose exec app php artisan key:generate
-	docker compose exec app php artisan migrate --seed
+	docker compose exec -u developer app composer install
+	docker compose exec -u developer app php artisan key:generate
+	docker compose exec -u developer app php artisan migrate --seed
 
 lazy: ## Launch lazydocker TUI
 	lazydocker
