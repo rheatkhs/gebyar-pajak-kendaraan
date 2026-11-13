@@ -12,7 +12,8 @@ mkdir -p /var/www/html/storage/framework/cache/data \
 # Adjust permissions for Linux developer workflow
 if [ "$(id -u)" = "0" ]; then
     chown -R developer:developer /var/www/html/storage /var/www/html/bootstrap/cache 2>/dev/null || true
-    chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache 2>/dev/null || true
+    find /var/www/html/storage /var/www/html/bootstrap/cache -type d -exec chmod 775 {} + 2>/dev/null || true
+    find /var/www/html/storage /var/www/html/bootstrap/cache -type f -exec chmod 664 {} + 2>/dev/null || true
 fi
 
 # Trust repository directory in git across all users
