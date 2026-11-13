@@ -15,4 +15,7 @@ if [ "$(id -u)" = "0" ]; then
     chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache 2>/dev/null || true
 fi
 
+# Trust repository directory in git across all users
+git config --system --add safe.directory /var/www/html 2>/dev/null || true
+
 exec "$@"
