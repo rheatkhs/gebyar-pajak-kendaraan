@@ -1,4 +1,4 @@
-FROM php:8.3-fpm-bookworm
+FROM php:8.4-fpm-bookworm
 
 ARG UID=1000
 ARG GID=1000
@@ -51,6 +51,9 @@ RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
 # Non-root developer user matching host UID/GID
 RUN groupadd -g ${GID} developer || true \
     && useradd -u ${UID} -g ${GID} -m -s /bin/bash developer || true
+
+# Trust repository directory in git across all users
+RUN git config --system --add safe.directory /var/www/html
 
 WORKDIR /var/www/html
 
