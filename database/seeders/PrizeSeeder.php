@@ -60,7 +60,7 @@ class PrizeSeeder extends Seeder
             ],
             [
                 'category' => 'hiburan',
-                'name' => 'Kipas Angin',
+                'name' => 'Kompor Gas',
                 'unit' => 'Buah',
                 'total_quantity' => 6,
                 'remaining_quantity' => 6,
@@ -69,11 +69,20 @@ class PrizeSeeder extends Seeder
             ],
             [
                 'category' => 'hiburan',
-                'name' => 'Magic Com',
+                'name' => 'Kipas Angin',
                 'unit' => 'Buah',
                 'total_quantity' => 6,
                 'remaining_quantity' => 6,
                 'order_num' => 7,
+                'is_active' => true,
+            ],
+            [
+                'category' => 'hiburan',
+                'name' => 'Magic Com',
+                'unit' => 'Buah',
+                'total_quantity' => 6,
+                'remaining_quantity' => 6,
+                'order_num' => 8,
                 'is_active' => true,
             ],
         ];
