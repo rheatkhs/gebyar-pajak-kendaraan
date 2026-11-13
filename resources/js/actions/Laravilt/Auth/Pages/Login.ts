@@ -1,9 +1,9 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../../../wayfinder'
 /**
 * @see \Laravilt\Auth\Pages\Login::create
- * @see vendor/laravilt/auth/src/Pages/Login.php:403
- * @route '/admin/login'
- */
+* @see vendor/laravilt/auth/src/Pages/Login.php:403
+* @route '/admin/login'
+*/
 export const create = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: create.url(options),
     method: 'get',
@@ -16,72 +16,75 @@ create.definition = {
 
 /**
 * @see \Laravilt\Auth\Pages\Login::create
- * @see vendor/laravilt/auth/src/Pages/Login.php:403
- * @route '/admin/login'
- */
+* @see vendor/laravilt/auth/src/Pages/Login.php:403
+* @route '/admin/login'
+*/
 create.url = (options?: RouteQueryOptions) => {
     return create.definition.url + queryParams(options)
 }
 
 /**
 * @see \Laravilt\Auth\Pages\Login::create
- * @see vendor/laravilt/auth/src/Pages/Login.php:403
- * @route '/admin/login'
- */
+* @see vendor/laravilt/auth/src/Pages/Login.php:403
+* @route '/admin/login'
+*/
 create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: create.url(options),
     method: 'get',
 })
+
 /**
 * @see \Laravilt\Auth\Pages\Login::create
- * @see vendor/laravilt/auth/src/Pages/Login.php:403
- * @route '/admin/login'
- */
+* @see vendor/laravilt/auth/src/Pages/Login.php:403
+* @route '/admin/login'
+*/
 create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: create.url(options),
     method: 'head',
 })
 
-    /**
+/**
 * @see \Laravilt\Auth\Pages\Login::create
- * @see vendor/laravilt/auth/src/Pages/Login.php:403
- * @route '/admin/login'
- */
-    const createForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-        action: create.url(options),
-        method: 'get',
-    })
+* @see vendor/laravilt/auth/src/Pages/Login.php:403
+* @route '/admin/login'
+*/
+const createForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: create.url(options),
+    method: 'get',
+})
 
-            /**
+/**
 * @see \Laravilt\Auth\Pages\Login::create
- * @see vendor/laravilt/auth/src/Pages/Login.php:403
- * @route '/admin/login'
- */
-        createForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-            action: create.url(options),
-            method: 'get',
-        })
-            /**
+* @see vendor/laravilt/auth/src/Pages/Login.php:403
+* @route '/admin/login'
+*/
+createForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: create.url(options),
+    method: 'get',
+})
+
+/**
 * @see \Laravilt\Auth\Pages\Login::create
- * @see vendor/laravilt/auth/src/Pages/Login.php:403
- * @route '/admin/login'
- */
-        createForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-            action: create.url({
-                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
-                            _method: 'HEAD',
-                            ...(options?.query ?? options?.mergeQuery ?? {}),
-                        }
-                    }),
-            method: 'get',
-        })
-    
-    create.form = createForm
+* @see vendor/laravilt/auth/src/Pages/Login.php:403
+* @route '/admin/login'
+*/
+createForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: create.url({
+        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+            _method: 'HEAD',
+            ...(options?.query ?? options?.mergeQuery ?? {}),
+        }
+    }),
+    method: 'get',
+})
+
+create.form = createForm
+
 /**
 * @see \Laravilt\Auth\Pages\Login::store
- * @see vendor/laravilt/auth/src/Pages/Login.php:202
- * @route '/admin/login'
- */
+* @see vendor/laravilt/auth/src/Pages/Login.php:202
+* @route '/admin/login'
+*/
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: store.url(options),
     method: 'post',
@@ -94,49 +97,50 @@ store.definition = {
 
 /**
 * @see \Laravilt\Auth\Pages\Login::store
- * @see vendor/laravilt/auth/src/Pages/Login.php:202
- * @route '/admin/login'
- */
+* @see vendor/laravilt/auth/src/Pages/Login.php:202
+* @route '/admin/login'
+*/
 store.url = (options?: RouteQueryOptions) => {
     return store.definition.url + queryParams(options)
 }
 
 /**
 * @see \Laravilt\Auth\Pages\Login::store
- * @see vendor/laravilt/auth/src/Pages/Login.php:202
- * @route '/admin/login'
- */
+* @see vendor/laravilt/auth/src/Pages/Login.php:202
+* @route '/admin/login'
+*/
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: store.url(options),
     method: 'post',
 })
 
-    /**
+/**
 * @see \Laravilt\Auth\Pages\Login::store
- * @see vendor/laravilt/auth/src/Pages/Login.php:202
- * @route '/admin/login'
- */
-    const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
-        action: store.url(options),
-        method: 'post',
-    })
+* @see vendor/laravilt/auth/src/Pages/Login.php:202
+* @route '/admin/login'
+*/
+const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: store.url(options),
+    method: 'post',
+})
 
-            /**
+/**
 * @see \Laravilt\Auth\Pages\Login::store
- * @see vendor/laravilt/auth/src/Pages/Login.php:202
- * @route '/admin/login'
- */
-        storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
-            action: store.url(options),
-            method: 'post',
-        })
-    
-    store.form = storeForm
+* @see vendor/laravilt/auth/src/Pages/Login.php:202
+* @route '/admin/login'
+*/
+storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: store.url(options),
+    method: 'post',
+})
+
+store.form = storeForm
+
 /**
 * @see \Laravilt\Auth\Pages\Login::destroy
- * @see vendor/laravilt/auth/src/Pages/Login.php:210
- * @route '/admin/logout'
- */
+* @see vendor/laravilt/auth/src/Pages/Login.php:210
+* @route '/admin/logout'
+*/
 export const destroy = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: destroy.url(options),
     method: 'post',
@@ -149,44 +153,45 @@ destroy.definition = {
 
 /**
 * @see \Laravilt\Auth\Pages\Login::destroy
- * @see vendor/laravilt/auth/src/Pages/Login.php:210
- * @route '/admin/logout'
- */
+* @see vendor/laravilt/auth/src/Pages/Login.php:210
+* @route '/admin/logout'
+*/
 destroy.url = (options?: RouteQueryOptions) => {
     return destroy.definition.url + queryParams(options)
 }
 
 /**
 * @see \Laravilt\Auth\Pages\Login::destroy
- * @see vendor/laravilt/auth/src/Pages/Login.php:210
- * @route '/admin/logout'
- */
+* @see vendor/laravilt/auth/src/Pages/Login.php:210
+* @route '/admin/logout'
+*/
 destroy.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: destroy.url(options),
     method: 'post',
 })
 
-    /**
+/**
 * @see \Laravilt\Auth\Pages\Login::destroy
- * @see vendor/laravilt/auth/src/Pages/Login.php:210
- * @route '/admin/logout'
- */
-    const destroyForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
-        action: destroy.url(options),
-        method: 'post',
-    })
+* @see vendor/laravilt/auth/src/Pages/Login.php:210
+* @route '/admin/logout'
+*/
+const destroyForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: destroy.url(options),
+    method: 'post',
+})
 
-            /**
+/**
 * @see \Laravilt\Auth\Pages\Login::destroy
- * @see vendor/laravilt/auth/src/Pages/Login.php:210
- * @route '/admin/logout'
- */
-        destroyForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
-            action: destroy.url(options),
-            method: 'post',
-        })
-    
-    destroy.form = destroyForm
+* @see vendor/laravilt/auth/src/Pages/Login.php:210
+* @route '/admin/logout'
+*/
+destroyForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: destroy.url(options),
+    method: 'post',
+})
+
+destroy.form = destroyForm
+
 const Login = { create, store, destroy }
 
 export default Login

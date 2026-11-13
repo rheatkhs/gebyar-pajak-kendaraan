@@ -1,9 +1,9 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../wayfinder'
 /**
 * @see \Laravilt\Tables\Http\Controllers\UpdateColumnStateController::__invoke
- * @see vendor/laravilt/tables/src/Http/Controllers/UpdateColumnStateController.php:23
- * @route '/admin/_tables/{resource}/{record}/column'
- */
+* @see vendor/laravilt/tables/src/Http/Controllers/UpdateColumnStateController.php:23
+* @route '/admin/_tables/{resource}/{record}/column'
+*/
 export const update = (args: { resource: string | number, record: string | number } | [resource: string | number, record: string | number ], options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: update.url(args, options),
     method: 'patch',
@@ -16,23 +16,23 @@ update.definition = {
 
 /**
 * @see \Laravilt\Tables\Http\Controllers\UpdateColumnStateController::__invoke
- * @see vendor/laravilt/tables/src/Http/Controllers/UpdateColumnStateController.php:23
- * @route '/admin/_tables/{resource}/{record}/column'
- */
+* @see vendor/laravilt/tables/src/Http/Controllers/UpdateColumnStateController.php:23
+* @route '/admin/_tables/{resource}/{record}/column'
+*/
 update.url = (args: { resource: string | number, record: string | number } | [resource: string | number, record: string | number ], options?: RouteQueryOptions) => {
     if (Array.isArray(args)) {
         args = {
-                    resource: args[0],
-                    record: args[1],
-                }
+            resource: args[0],
+            record: args[1],
+        }
     }
 
     args = applyUrlDefaults(args)
 
     const parsedArgs = {
-                        resource: args.resource,
-                                record: args.record,
-                }
+        resource: args.resource,
+        record: args.record,
+    }
 
     return update.definition.url
             .replace('{resource}', parsedArgs.resource.toString())
@@ -42,45 +42,46 @@ update.url = (args: { resource: string | number, record: string | number } | [re
 
 /**
 * @see \Laravilt\Tables\Http\Controllers\UpdateColumnStateController::__invoke
- * @see vendor/laravilt/tables/src/Http/Controllers/UpdateColumnStateController.php:23
- * @route '/admin/_tables/{resource}/{record}/column'
- */
+* @see vendor/laravilt/tables/src/Http/Controllers/UpdateColumnStateController.php:23
+* @route '/admin/_tables/{resource}/{record}/column'
+*/
 update.patch = (args: { resource: string | number, record: string | number } | [resource: string | number, record: string | number ], options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: update.url(args, options),
     method: 'patch',
 })
 
-    /**
+/**
 * @see \Laravilt\Tables\Http\Controllers\UpdateColumnStateController::__invoke
- * @see vendor/laravilt/tables/src/Http/Controllers/UpdateColumnStateController.php:23
- * @route '/admin/_tables/{resource}/{record}/column'
- */
-    const updateForm = (args: { resource: string | number, record: string | number } | [resource: string | number, record: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
-        action: update.url(args, {
-                    [options?.mergeQuery ? 'mergeQuery' : 'query']: {
-                        _method: 'PATCH',
-                        ...(options?.query ?? options?.mergeQuery ?? {}),
-                    }
-                }),
-        method: 'post',
-    })
+* @see vendor/laravilt/tables/src/Http/Controllers/UpdateColumnStateController.php:23
+* @route '/admin/_tables/{resource}/{record}/column'
+*/
+const updateForm = (args: { resource: string | number, record: string | number } | [resource: string | number, record: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: update.url(args, {
+        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+            _method: 'PATCH',
+            ...(options?.query ?? options?.mergeQuery ?? {}),
+        }
+    }),
+    method: 'post',
+})
 
-            /**
+/**
 * @see \Laravilt\Tables\Http\Controllers\UpdateColumnStateController::__invoke
- * @see vendor/laravilt/tables/src/Http/Controllers/UpdateColumnStateController.php:23
- * @route '/admin/_tables/{resource}/{record}/column'
- */
-        updateForm.patch = (args: { resource: string | number, record: string | number } | [resource: string | number, record: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
-            action: update.url(args, {
-                        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
-                            _method: 'PATCH',
-                            ...(options?.query ?? options?.mergeQuery ?? {}),
-                        }
-                    }),
-            method: 'post',
-        })
-    
-    update.form = updateForm
+* @see vendor/laravilt/tables/src/Http/Controllers/UpdateColumnStateController.php:23
+* @route '/admin/_tables/{resource}/{record}/column'
+*/
+updateForm.patch = (args: { resource: string | number, record: string | number } | [resource: string | number, record: string | number ], options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: update.url(args, {
+        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+            _method: 'PATCH',
+            ...(options?.query ?? options?.mergeQuery ?? {}),
+        }
+    }),
+    method: 'post',
+})
+
+update.form = updateForm
+
 const column = {
     update: Object.assign(update, update),
 }
