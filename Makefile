@@ -3,40 +3,41 @@
 help: ## Show available commands
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-15s\033[0m %s\n", $$1, $$2}'
 
-up: ## Start all Docker containers in background
+up: ## Start lightweight single container in background
 	docker compose up -d
 
-down: ## Stop all Docker containers
+down: ## Stop container
 	docker compose down
 
-restart: ## Restart all Docker containers
+restart: ## Restart container
 	docker compose restart
 
-build: ## Build or rebuild Docker containers
+build: ## Build lightweight container image
 	docker compose build
 
-logs: ## Tail logs for all containers
+logs: ## Tail container logs
 	docker compose logs -f
 
 bash: ## Open interactive shell inside app container
-	docker compose exec -it -u developer app bash
+	docker compose exec -it app sh
 
 tinker: ## Open Laravel Tinker REPL
-	docker compose exec -it -u developer app php artisan tinker
+	docker compose exec -it app php artisan tinker
 
 migrate: ## Run database migrations
-	docker compose exec -u developer app php artisan migrate
+	docker compose exec app php artisan migrate
 
 seed: ## Run database seeders
-	docker compose exec -u developer app php artisan db:seed
+	docker compose exec app php artisan db:seed
 
 test: ## Run test suite inside container
-	docker compose exec -u developer app php artisan test --compact
+	docker compose exec app php artisan test --compact
 
-init: ## First-time setup: install dependencies and seed database
-	docker compose exec -u developer app composer install
-	docker compose exec -u developer app php artisan key:generate
-	docker compose exec -u developer app php artisan migrate --seed
+init: ## First-time setup: install dependencies, create sqlite db, migrate & seed
+	touch database/database.sqlite
+	docker compose exec app composer install
+	docker compose exec app php artisan key:generate
+	docker compose exec app php artisan migrate --seed
 
 lazy: ## Launch lazydocker TUI
 	lazydocker
