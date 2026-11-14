@@ -1,6 +1,6 @@
 FROM php:8.4-fpm-alpine
 
-# Install Nginx, Supervisor, and required PHP extensions / tools
+# Install system dependencies, Nginx, Supervisor, and image development libraries for GD
 RUN apk add --no-cache \
     nginx \
     supervisor \
@@ -11,11 +11,26 @@ RUN apk add --no-cache \
     oniguruma-dev \
     icu-dev \
     sqlite-dev \
+    freetype-dev \
+    libjpeg-turbo-dev \
+    libpng-dev \
     nodejs \
     npm
 
-# Install PHP extensions
-RUN docker-php-ext-install bcmath intl mbstring opcache pdo_mysql pdo_sqlite zip
+# Configure and install PHP extensions (including gd)
+RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install -j$(nproc) \
+        bcmath \
+        gd \
+        intl \
+        mbstring \
+        opcache \
+        pdo_mysql \
+        pdo_sqlite \
+        zip
+
+# Trust git repository ownership inside container
+RUN git config --system --add safe.directory /var/www/html
 
 # Install Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
