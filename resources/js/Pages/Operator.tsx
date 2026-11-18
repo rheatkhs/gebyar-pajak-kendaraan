@@ -397,7 +397,10 @@ export default function Operator({
                     preview_data: Array<{ tnkb: string; nama_pemilik: string; alamat: string }>;
                 };
             }>('/operator/import/preview', formData, {
-                headers: { 'Content-Type': 'multipart/form-data' },
+                headers: {
+                    'Content-Type': 'multipart/form-data',
+                    'Accept': 'application/json',
+                },
             });
 
             if (resp.data && resp.data.success && resp.data.preview) {
@@ -434,7 +437,10 @@ export default function Operator({
                 message: string;
                 stats: { total_processed: number; total_inserted: number; total_count: number };
             }>('/operator/import', formData, {
-                headers: { 'Content-Type': 'multipart/form-data' },
+                headers: {
+                    'Content-Type': 'multipart/form-data',
+                    'Accept': 'application/json',
+                },
             });
 
             if (resp.data.success) {

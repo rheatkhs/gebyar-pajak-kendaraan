@@ -1,3 +1,4 @@
+import './bootstrap';
 import { createInertiaApp } from '@inertiajs/react';
 import LaraviltForms from '@laravilt/forms/app';
 import { notify } from '@laravilt/notifications/app';
