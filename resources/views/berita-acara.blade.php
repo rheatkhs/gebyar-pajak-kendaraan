@@ -52,6 +52,12 @@
             text-transform: uppercase;
             font-weight: bold;
         }
+        .title h3 {
+            margin: 2px 0;
+            font-size: 12pt;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
         .title span {
             font-size: 10pt;
             display: block;
@@ -86,7 +92,6 @@
             text-align: center;
             vertical-align: top;
             padding: 8px 4px;
-            width: 25%;
         }
         .sign-space {
             height: 70px;
@@ -144,31 +149,43 @@
     </div>
 
     <div class="header">
-        <h3>Pemerintah Kota Pekalongan</h3>
-        <h2>Badan Pengelola Keuangan dan Aset Daerah (BPKAD) Kota Pekalongan</h2>
-        <p>Jl. Sriwijaya No.44, Podosugih, Kec. Pekalongan Bar., Kota Pekalongan, Jawa Tengah 51111</p>
-        <p>Bekerjasama dengan <strong>UPPD/SAMSAT KOTA PEKALONGAN</strong></p>
-        <p>Jl. Gajah Mada Bar. No.125, Tirto, Kec. Pekalongan Bar., Kota Pekalongan, Jawa Tengah 51118</p>
+        <table style="width: 100%; border-collapse: collapse;">
+            <tr>
+                <td style="width: 15%; text-align: left; vertical-align: middle;">
+                    <img src="{{ asset('images/logo-pekalongan.png') }}" style="width: 65px; height: auto;" />
+                </td>
+                <td style="width: 70%; text-align: center; vertical-align: middle;">
+                    <h3>Pemerintah Kota Pekalongan</h3>
+                    <h2>Badan Pendapatan Daerah (Bapenda)</h2>
+                    <p>Jl. Sriwijaya No. 44, Podosugih, Kec. Pekalongan Barat, Kota Pekalongan, Jawa Tengah 51111</p>
+                    <p>Bekerjasama dengan <strong>UPPD / SAMSAT KOTA PEKALONGAN</strong></p>
+                </td>
+                <td style="width: 15%;"></td>
+            </tr>
+        </table>
     </div>
 
     <div class="title">
-        <h4>Berita Acara Pengundian Hadiah</h4>
-        <span>Nomor: BA.UNDIAN / {{ date('Y') }} / {{ date('m') }} / {{ rand(100, 999) }}</span>
+        <h4>BERITA ACARA</h4>
+        <h3>PENGUNDIAN HADIAH GEBYAR PAJAK DAERAH</h3>
+        <h3>KOTA PEKALONGAN TAHUN {{ date('Y') }}</h3>
+        <span>Nomor: 900.1.13.1 / {{ date('Y') }} / {{ date('m') }}</span>
     </div>
 
     <div class="content">
-        <p>Pada hari ini <strong>{{ $eventDate }}</strong> bertempat di Kota Pekalongan, telah dilaksanakan proses Pengundian Hadiah Gebyar Pajak Kendaraan Bermotor Kota Pekalongan Tahun {{ date('Y') }} menggunakan Sistem Undian Digital dengan Algoritma Kriptografis Acak Berkeadilan (CSPRNG).</p>
-        <p>Proses pengundian disaksikan dan diverifikasi secara langsung oleh para saksi yang berwenang, dengan hasil penetapan pemenang yang sah sebagai berikut:</p>
+        <p>Pada hari ini <strong>{{ $eventDate }}</strong> bertempat di Kota Pekalongan, Pemerintah Kota Pekalongan melalui Badan Pendapatan Daerah Kota Pekalongan menyelenggarakan <strong>Gebyar Pajak Kendaraan Bermotor Kota Pekalongan Tahun {{ date('Y') }}</strong>.</p>
+        <p>Acara dilaksanakan sebagai bentuk apresiasi kepada masyarakat dalam mendukung pembangunan daerah melalui pembayaran Pajak Kendaraan Bermotor. Pada acara tersebut, telah dilakukan pengundian hadiah secara terbuka dan transparan menggunakan sistem komputasi acak berkeadilan berbasis <strong>CSPRNG (Cryptographically Secure Pseudo-Random Number Generator)</strong> di hadapan Notaris dengan disaksikan oleh Petugas dari Dinsos P2KP dan Kepolisian yang dihadiri oleh Wali Kota Pekalongan, Ketua DPRD Kota Pekalongan, Pimpinan Bank Jateng Cabang Pekalongan, dan instansi terkait.</p>
+        <p>Berdasarkan hasil pengundian yang telah disahkan secara legal oleh panitia dan disaksikan oleh dewan saksi resmi, berikut adalah daftar seluruh pemenang yang sah:</p>
     </div>
 
     <table class="data">
         <thead>
             <tr>
                 <th style="width: 5%;">No</th>
-                <th style="width: 20%;">Kategori / Hadiah</th>
-                <th style="width: 18%;">TNKB (Plat No)</th>
-                <th style="width: 25%;">Nama Pemilik</th>
-                <th style="width: 32%;">Alamat Wajib Pajak</th>
+                <th style="width: 24%;">Kategori / Hadiah</th>
+                <th style="width: 18%;">Nomor Polisi (TNKB)</th>
+                <th style="width: 23%;">Nama Pemilik</th>
+                <th style="width: 30%;">Alamat Wajib Pajak</th>
             </tr>
         </thead>
         <tbody>
@@ -192,38 +209,44 @@
     </table>
 
     <div class="content">
-        <p>Demikian Berita Acara ini dibuat dengan sebenarnya dan mempunyai kekuatan hukum yang mengikat, untuk dipergunakan sebagaimana mestinya.</p>
+        <p>Demikianlah berita acara pengundian gebyar pajak daerah ini dibuat dengan sebenarnya dan dapat dipergunakan sebagaimana mestinya.</p>
     </div>
 
     <table class="signature-table">
         <tr>
-            <td>
-                Mengetahui,<br>
-                <strong>Notaris</strong>
-                <div class="sign-space"></div>
-                <div class="name">( ............................................ )</div>
-                <div>NIP/NPP.</div>
+            <td colspan="3" style="text-align: right; padding-bottom: 8px; font-size: 11pt;">
+                Pekalongan, {{ $eventDate }}
             </td>
-            <td>
-                Saksi,<br>
-                <strong>Kepolisian Resor</strong>
+        </tr>
+        <tr>
+            <td colspan="3" style="text-align: center; padding-bottom: 24px;">
+                Kepala Badan Pendapatan Daerah<br>
+                Kota Pekalongan
                 <div class="sign-space"></div>
-                <div class="name">( ............................................ )</div>
-                <div>Pangkat / NRP.</div>
+                <div class="name">Ir. ANITA HERU KUSUMORINI, M.Sc.</div>
+                <div>NIP. 19650717 199203 2 014</div>
             </td>
-            <td>
-                Saksi,<br>
-                <strong>Dinas Sosial</strong>
-                <div class="sign-space"></div>
-                <div class="name">( ............................................ )</div>
-                <div>NIP.</div>
+        </tr>
+        <tr>
+            <td colspan="3" style="text-align: left; font-weight: bold; padding-bottom: 8px;">
+                Saksi-Saksi:
             </td>
-            <td>
-                Kota Pekalongan, {{ date('d F Y') }}<br>
-                <strong>Ketua Panitia</strong>
+        </tr>
+        <tr>
+            <td style="width: 33.3%;">
+                Notaris
                 <div class="sign-space"></div>
-                <div class="name">( ............................................ )</div>
-                <div>Ketua Pelaksana</div>
+                <div class="name">EDY SUPARNO, SH., M.Kn.</div>
+            </td>
+            <td style="width: 33.3%;">
+                Saksi I (Dinsos P2KP)
+                <div class="sign-space"></div>
+                <div class="name">AHMAD HUSNI, S.Kom., M.Eng.</div>
+            </td>
+            <td style="width: 33.3%;">
+                Saksi II (Kepolisian)
+                <div class="sign-space"></div>
+                <div class="name">AKP. SLAMET MUSTAMTO, S.H., M.H.</div>
             </td>
         </tr>
     </table>

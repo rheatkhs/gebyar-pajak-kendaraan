@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-    <title>Berita Acara Pengundian Hadiah - Rekapitulasi Global</title>
+    <title>Berita Acara Pengundian Hadiah - Gebyar Pajak Kota Pekalongan</title>
     <style>
         @page {
             margin: 1.2cm 1.5cm;
@@ -19,23 +19,6 @@
             padding-bottom: 8px;
             margin-bottom: 14px;
         }
-        .header h3 {
-            margin: 0;
-            font-size: 12pt;
-            font-weight: bold;
-            text-transform: uppercase;
-        }
-        .header h2 {
-            margin: 3px 0;
-            font-size: 13pt;
-            font-weight: bold;
-            text-transform: uppercase;
-        }
-        .header p {
-            margin: 1px 0;
-            font-size: 8.5pt;
-            color: #333;
-        }
         .title {
             text-align: center;
             margin: 14px 0;
@@ -46,6 +29,12 @@
             text-decoration: underline;
             text-transform: uppercase;
             font-weight: bold;
+        }
+        .title h3 {
+            margin: 2px 0;
+            font-size: 11pt;
+            font-weight: bold;
+            text-transform: uppercase;
         }
         .title span {
             font-size: 9pt;
@@ -79,18 +68,17 @@
         }
         table.sign {
             width: 100%;
-            margin-top: 25px;
+            margin-top: 20px;
             border-collapse: collapse;
             font-size: 8.5pt;
         }
         table.sign td {
             text-align: center;
             vertical-align: top;
-            width: 25%;
             padding: 0 5px;
         }
         .sign-space {
-            height: 60px;
+            height: 55px;
         }
         .name {
             font-weight: bold;
@@ -108,9 +96,9 @@
                 </td>
                 <td style="width: 70%; text-align: center; vertical-align: middle;">
                     <h3 style="margin: 0; font-size: 11pt; font-weight: bold; text-transform: uppercase;">Pemerintah Kota Pekalongan</h3>
-                    <h2 style="margin: 3px 0; font-size: 13pt; font-weight: bold; text-transform: uppercase;">Badan Pengelola Keuangan dan Aset Daerah (BPKAD) Kota Pekalongan</h2>
-                    <p style="margin: 1px 0; font-size: 8pt; color: #333;">Jl. Sriwijaya No.44, Podosugih, Kec. Pekalongan Bar., Kota Pekalongan, Jawa Tengah 51111</p>
-                    <p style="margin: 1px 0; font-size: 8.5pt; color: #111;">Bekerjasama dengan <strong>UPPD/SAMSAT KOTA PEKALONGAN</strong></p>
+                    <h2 style="margin: 3px 0; font-size: 13pt; font-weight: bold; text-transform: uppercase;">Badan Pendapatan Daerah (Bapenda)</h2>
+                    <p style="margin: 1px 0; font-size: 8pt; color: #333;">Jl. Sriwijaya No. 44, Podosugih, Kec. Pekalongan Barat, Kota Pekalongan, Jawa Tengah 51111</p>
+                    <p style="margin: 1px 0; font-size: 8.5pt; color: #111;">Bekerjasama dengan <strong>UPPD / SAMSAT KOTA PEKALONGAN</strong></p>
                 </td>
                 <td style="width: 15%;"></td>
             </tr>
@@ -118,22 +106,25 @@
     </div>
 
     <div class="title">
-        <h4>Berita Acara Pengundian Hadiah</h4>
-        <span>Nomor: BA-GLOBAL / {{ date('Y') }} / {{ date('m') }}</span>
+        <h4>BERITA ACARA</h4>
+        <h3>PENGUNDIAN HADIAH GEBYAR PAJAK DAERAH</h3>
+        <h3>KOTA PEKALONGAN TAHUN {{ date('Y') }}</h3>
+        <span>Nomor: 900.1.13.1 / {{ date('Y') }} / {{ date('m') }}</span>
     </div>
 
     <div class="intro">
-        <p>Pada hari ini <strong>{{ $dateString }}</strong> bertempat di Kota Pekalongan, telah diselenggarakan penutupan dan pengesahan seluruh rangkaian proses Pengundian Hadiah <strong>Gebyar Pajak Kendaraan Bermotor Kota Pekalongan Tahun {{ date('Y') }}</strong>.</p>
-        <p>Pengundian dilaksanakan secara terbuka, transparan, serta menggunakan sistem komputasi acak berkeadilan berbasis <strong>CSPRNG (Cryptographically Secure Pseudo-Random Number Generator)</strong>. Berdasarkan hasil undian yang telah disahkan secara legal oleh panitia dan disaksikan oleh dewan saksi resmi, berikut adalah rekapitulasi daftar seluruh pemenang yang sah:</p>
+        <p>Pada hari ini <strong>{{ $dateString }}</strong> bertempat di Kota Pekalongan, Pemerintah Kota Pekalongan melalui Badan Pendapatan Daerah Kota Pekalongan menyelenggarakan <strong>Gebyar Pajak Kendaraan Bermotor Kota Pekalongan Tahun {{ date('Y') }}</strong>.</p>
+        <p>Acara dilaksanakan sebagai bentuk apresiasi kepada masyarakat dalam mendukung pembangunan daerah melalui pembayaran Pajak Kendaraan Bermotor. Pada acara tersebut, telah dilakukan pengundian hadiah secara terbuka dan transparan menggunakan sistem komputasi acak berkeadilan berbasis <strong>CSPRNG (Cryptographically Secure Pseudo-Random Number Generator)</strong> di hadapan Notaris dengan disaksikan oleh Petugas dari Dinsos P2KP dan Kepolisian yang dihadiri oleh Wali Kota Pekalongan, Ketua DPRD Kota Pekalongan, Pimpinan Bank Jateng Cabang Pekalongan, dan instansi terkait.</p>
+        <p>Berdasarkan hasil pengundian yang telah disahkan secara legal oleh panitia dan disaksikan oleh dewan saksi resmi, berikut adalah daftar seluruh pemenang yang sah:</p>
     </div>
 
     <table class="data">
         <thead>
             <tr>
                 <th style="width: 5%;">No</th>
-                <th style="width: 22%;">Kategori / Hadiah</th>
-                <th style="width: 18%;">TNKB (Plat No)</th>
-                <th style="width: 25%;">Nama Pemilik</th>
+                <th style="width: 24%;">Kategori / Hadiah</th>
+                <th style="width: 18%;">Nomor Polisi (TNKB)</th>
+                <th style="width: 23%;">Nama Pemilik</th>
                 <th style="width: 30%;">Alamat Wajib Pajak</th>
             </tr>
         </thead>
@@ -158,34 +149,44 @@
     </table>
 
     <div class="closing">
-        <p>Demikian Berita Acara Rekapitulasi Pengundian Hadiah ini dibuat dengan sebenarnya dalam keadaan sehat tanpa ada paksaan dari pihak manapun, serta mempunyai kekuatan hukum yang mengikat untuk dipergunakan sebagaimana mestinya.</p>
+        <p>Demikianlah berita acara pengundian gebyar pajak daerah ini dibuat dengan sebenarnya dan dapat dipergunakan sebagaimana mestinya.</p>
     </div>
 
     <table class="sign">
         <tr>
-            <td>
-                Mengetahui,<br>
-                <strong>Notaris PPAT</strong>
-                <div class="sign-space"></div>
-                <div class="name">( ............................................ )</div>
+            <td colspan="3" style="text-align: right; padding-bottom: 5px; font-size: 9pt;">
+                Pekalongan, {{ $dateString }}
             </td>
-            <td>
-                Saksi,<br>
-                <strong>Kepolisian (Polres)</strong>
+        </tr>
+        <tr>
+            <td colspan="3" style="text-align: center; padding-bottom: 20px;">
+                Kepala Badan Pendapatan Daerah<br>
+                Kota Pekalongan
                 <div class="sign-space"></div>
-                <div class="name">( ............................................ )</div>
+                <div class="name">Ir. ANITA HERU KUSUMORINI, M.Sc.</div>
+                <div>NIP. 19650717 199203 2 014</div>
             </td>
-            <td>
-                Saksi,<br>
-                <strong>Dinas Sosial</strong>
-                <div class="sign-space"></div>
-                <div class="name">( ............................................ )</div>
+        </tr>
+        <tr>
+            <td colspan="3" style="text-align: left; font-weight: bold; padding-bottom: 8px;">
+                Saksi-Saksi:
             </td>
-            <td>
-                Kota Pekalongan, {{ $dateString }}<br>
-                <strong>Ketua Panitia</strong>
+        </tr>
+        <tr>
+            <td style="width: 33.3%;">
+                Notaris
                 <div class="sign-space"></div>
-                <div class="name">( ............................................ )</div>
+                <div class="name">EDY SUPARNO, SH., M.Kn.</div>
+            </td>
+            <td style="width: 33.3%;">
+                Saksi I (Dinsos P2KP)
+                <div class="sign-space"></div>
+                <div class="name">AHMAD HUSNI, S.Kom., M.Eng.</div>
+            </td>
+            <td style="width: 33.3%;">
+                Saksi II (Kepolisian)
+                <div class="sign-space"></div>
+                <div class="name">AKP. SLAMET MUSTAMTO, S.H., M.H.</div>
             </td>
         </tr>
     </table>

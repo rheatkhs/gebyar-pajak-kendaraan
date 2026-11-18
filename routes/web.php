@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BeritaAcaraController;
 use App\Http\Controllers\OperatorController;
 use App\Http\Controllers\StageController;
 use Illuminate\Support\Facades\Route;
@@ -40,6 +41,9 @@ Route::get('/panduan', function () {
 Route::get('/stage', [StageController::class, 'index'])->name('stage');
 Route::get('/stage/stream', [StageController::class, 'stream'])->name('stage.stream');
 Route::get('/stage/poll', [StageController::class, 'poll'])->name('stage.poll');
+
+Route::get('/berita-acara', [BeritaAcaraController::class, 'view'])->name('berita-acara');
+Route::get('/berita-acara/pdf', [BeritaAcaraController::class, 'downloadPdf'])->name('berita-acara.pdf');
 // Prevent deletion of database notifications (read-only audit history)
 Route::delete('/admin/notifications/{id}', function () {
     return response()->json(['message' => 'Notifikasi bersifat riwayat permanen dan tidak dapat dihapus.'], 403);
