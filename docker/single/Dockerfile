@@ -37,7 +37,8 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
 
-# Copy Nginx & Supervisor configuration
+# Copy PHP, Nginx & Supervisor configuration
+COPY docker/php/local.ini /usr/local/etc/php/conf.d/local.ini
 COPY docker/single/nginx.conf /etc/nginx/http.d/default.conf
 COPY docker/single/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 

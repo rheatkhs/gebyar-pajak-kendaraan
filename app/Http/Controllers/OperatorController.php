@@ -143,7 +143,7 @@ class OperatorController extends Controller
     public function import(Request $request): JsonResponse
     {
         $request->validate([
-            'file' => 'required|file|mimes:xlsx,xls,csv|max:51200', // up to 50MB
+            'file' => 'required|file|mimes:xlsx,xls,csv,txt|max:102400', // up to 100MB
             'truncate' => 'nullable|boolean',
         ]);
 
@@ -185,7 +185,7 @@ class OperatorController extends Controller
     public function previewImport(Request $request): JsonResponse
     {
         $request->validate([
-            'file' => 'required|file|mimes:xlsx,xls,csv|max:51200',
+            'file' => 'required|file|mimes:xlsx,xls,csv,txt|max:102400',
         ]);
 
         $file = $request->file('file');

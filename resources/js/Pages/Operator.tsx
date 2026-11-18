@@ -389,7 +389,8 @@ export default function Operator({
         try {
             const resp = await axios.post<{
                 success: boolean;
-                preview: {
+                message?: string;
+                preview?: {
                     total_rows: number;
                     valid_rows: number;
                     skipped_rows: number;
@@ -399,8 +400,10 @@ export default function Operator({
                 headers: { 'Content-Type': 'multipart/form-data' },
             });
 
-            if (resp.data.success) {
+            if (resp.data && resp.data.success && resp.data.preview) {
                 setPreviewData(resp.data.preview);
+            } else {
+                showToast(resp.data?.message || 'Gagal memproses pratinjau berkas.', 'error');
             }
         } catch (err: unknown) {
             let msg = 'Gagal memuat pratinjau berkas.';
