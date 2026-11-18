@@ -75,8 +75,8 @@ export interface StagePageProps {
 
 export type BroadcastMessage =
     | { type: 'SELECT_PRIZE'; payload: { prize: Prize } }
-    | { type: 'START_ROLL'; payload: { prize: Prize; candidate: Participant; samplePool: Participant[]; auditSignature: string } }
-    | { type: 'STOP_ROLL'; payload: { candidate: Participant; prize: Prize } }
+    | { type: 'START_ROLL'; payload: { prize: Prize; candidate: Participant; samplePool: Participant[]; auditSignature?: string } }
+    | { type: 'STOP_ROLL'; payload: { candidate: Participant; prize?: Prize } }
     | { type: 'CONFIRM_WINNER'; payload: { winner: Winner } }
     | { type: 'CANCEL_WINNER'; payload: { winnerId: number } }
     | { type: 'RESET_DISPLAY'; payload?: Record<string, never> }

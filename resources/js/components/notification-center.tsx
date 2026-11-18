@@ -30,6 +30,8 @@ export interface NotificationCenterProps {
     pollingInterval?: string | null;
 }
 
+const csrfToken = (): string => (document.querySelector('meta[name="csrf-token"]') as HTMLMetaElement)?.content || '';
+
 const getStatusIcon = (status: string): ComponentType<{ className?: string }> => {
     switch (status) {
         case 'success':

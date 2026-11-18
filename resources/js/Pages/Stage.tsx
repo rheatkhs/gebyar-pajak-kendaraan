@@ -77,6 +77,12 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
     const [showCelebration, setShowCelebration] = useState<boolean>(false);
     const [stageLoading, setStageLoading] = useState<boolean>(false);
 
+    // Slot machine internal animation ref
+    const rollIntervalRef = useRef<number | null>(null);
+    const decelTimeoutRef = useRef<number | null>(null);
+    const targetCandidateRef = useRef<Participant | null>(null);
+    const samplePoolRef = useRef<Participant[]>([]);
+
     const handleStageStartRoll = async () => {
         if (!activePrize || isRolling || lockedCandidate) return;
 
@@ -132,12 +138,6 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
     };
     const parsedPlate = parseTnkb(displayedTnkb);
     const winPlate = confirmedWinner ? parseTnkb(confirmedWinner.tnkb) : { prefix: 'G', number: '----', suffix: '--' };
-
-    // Slot machine internal animation ref
-    const rollIntervalRef = useRef<number | null>(null);
-    const decelTimeoutRef = useRef<number | null>(null);
-    const targetCandidateRef = useRef<Participant | null>(null);
-    const samplePoolRef = useRef<Participant[]>([]);
 
     // Confetti celebration helper
     const fireCelebrationConfetti = () => {

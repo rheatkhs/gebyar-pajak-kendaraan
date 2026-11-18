@@ -16,10 +16,11 @@ Route::get('/welcome', function () {
     return Inertia\Inertia::render('welcome');
 })->name('welcome');
 
-Route::prefix('operator')->group(function () {
-    Route::get('/', function () {
-        return redirect()->route('admin.operator');
-    })->name('operator');
+Route::get('/operator', function () {
+    return redirect()->route('admin.operator');
+})->name('operator');
+
+Route::prefix('operator')->middleware('auth')->group(function () {
     Route::post('/draw', [OperatorController::class, 'draw'])->name('operator.draw');
     Route::post('/confirm', [OperatorController::class, 'confirm'])->name('operator.confirm');
     Route::post('/cancel/{winner}', [OperatorController::class, 'cancelWinner'])->name('operator.cancel');
