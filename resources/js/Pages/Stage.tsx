@@ -297,6 +297,8 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
     };
 
     useEffect(() => {
+        sync.connectSSE();
+
         const unsubscribe = sync.subscribe((msg: BroadcastMessage) => {
             if (msg.type === 'STAGE_PING') {
                 sync.send({ type: 'STAGE_PONG', payload: { isConnected: true } });
@@ -348,6 +350,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
         sync.send({ type: 'STAGE_PONG', payload: { isConnected: true } });
 
         return () => {
+            sync.disconnectSSE();
             unsubscribe();
             clearInterval(rollIntervalRef.current ?? undefined);
             if (decelTimeoutRef.current) {

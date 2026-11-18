@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\DrawLog;
 use App\Models\Participant;
 use App\Models\Prize;
+use App\Models\StageSyncEvent;
 use App\Models\Winner;
 use App\Services\DrawService;
 use App\Services\EventNotificationService;
@@ -16,6 +17,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -301,6 +303,32 @@ class OperatorController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Semua data pemenang telah direset. Kuota hadiah dikembalikan penuh.',
+        ]);
+    }
+
+    /**
+     * Broadcast a synchronization event across LAN for stage displays.
+     */
+    public function sync(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'msg_id' => 'nullable|string|max:64',
+            'type' => 'required|string|max:64',
+            'payload' => 'nullable|array',
+        ]);
+
+        $event = StageSyncEvent::create([
+            'msg_id' => $validated['msg_id'] ?? (string) Str::uuid(),
+            'type' => $validated['type'],
+            'payload' => $validated['payload'] ?? null,
+        ]);
+
+        // Keep table lightweight by purging events older than 6 hours
+        StageSyncEvent::where('created_at', '<', now()->subHours(6))->delete();
+
+        return response()->json([
+            'success' => true,
+            'event' => $event,
         ]);
     }
 
