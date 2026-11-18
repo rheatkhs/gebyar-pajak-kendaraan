@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\OperatorController::preview
-* @see app/Http/Controllers/OperatorController.php:183
+* @see app/Http/Controllers/OperatorController.php:185
 * @route '/operator/import/preview'
 */
 export const preview = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -16,7 +16,7 @@ preview.definition = {
 
 /**
 * @see \App\Http\Controllers\OperatorController::preview
-* @see app/Http/Controllers/OperatorController.php:183
+* @see app/Http/Controllers/OperatorController.php:185
 * @route '/operator/import/preview'
 */
 preview.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ preview.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\OperatorController::preview
-* @see app/Http/Controllers/OperatorController.php:183
+* @see app/Http/Controllers/OperatorController.php:185
 * @route '/operator/import/preview'
 */
 preview.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -35,7 +35,7 @@ preview.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\OperatorController::preview
-* @see app/Http/Controllers/OperatorController.php:183
+* @see app/Http/Controllers/OperatorController.php:185
 * @route '/operator/import/preview'
 */
 const previewForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -45,7 +45,7 @@ const previewForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> =
 
 /**
 * @see \App\Http\Controllers\OperatorController::preview
-* @see app/Http/Controllers/OperatorController.php:183
+* @see app/Http/Controllers/OperatorController.php:185
 * @route '/operator/import/preview'
 */
 previewForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -57,7 +57,7 @@ preview.form = previewForm
 
 /**
 * @see \App\Http\Controllers\OperatorController::batch
-* @see app/Http/Controllers/OperatorController.php:214
+* @see app/Http/Controllers/OperatorController.php:216
 * @route '/operator/import/batch'
 */
 export const batch = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -72,7 +72,7 @@ batch.definition = {
 
 /**
 * @see \App\Http\Controllers\OperatorController::batch
-* @see app/Http/Controllers/OperatorController.php:214
+* @see app/Http/Controllers/OperatorController.php:216
 * @route '/operator/import/batch'
 */
 batch.url = (options?: RouteQueryOptions) => {
@@ -81,7 +81,7 @@ batch.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\OperatorController::batch
-* @see app/Http/Controllers/OperatorController.php:214
+* @see app/Http/Controllers/OperatorController.php:216
 * @route '/operator/import/batch'
 */
 batch.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -91,7 +91,7 @@ batch.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\OperatorController::batch
-* @see app/Http/Controllers/OperatorController.php:214
+* @see app/Http/Controllers/OperatorController.php:216
 * @route '/operator/import/batch'
 */
 const batchForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -101,7 +101,7 @@ const batchForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => 
 
 /**
 * @see \App\Http\Controllers\OperatorController::batch
-* @see app/Http/Controllers/OperatorController.php:214
+* @see app/Http/Controllers/OperatorController.php:216
 * @route '/operator/import/batch'
 */
 batchForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({

@@ -29,6 +29,7 @@ Route::prefix('operator')->middleware('auth')->group(function () {
     Route::post('/import/batch', [OperatorController::class, 'importBatch'])->name('operator.import.batch');
     Route::patch('/prizes/{prize}', [OperatorController::class, 'updatePrize'])->name('operator.prize.update');
     Route::post('/reset-winners', [OperatorController::class, 'resetWinners'])->name('operator.reset-winners');
+    Route::post('/sync', [OperatorController::class, 'sync'])->name('operator.sync');
     Route::get('/winners/{winner}/bast', [OperatorController::class, 'printBast'])->name('operator.winner.bast');
     Route::get('/winners-bast-global', [OperatorController::class, 'printGlobalBast'])->name('operator.winners.bast-global');
 });
@@ -37,6 +38,8 @@ Route::get('/panduan', function () {
 })->name('panduan');
 
 Route::get('/stage', [StageController::class, 'index'])->name('stage');
+Route::get('/stage/stream', [StageController::class, 'stream'])->name('stage.stream');
+Route::get('/stage/poll', [StageController::class, 'poll'])->name('stage.poll');
 // Prevent deletion of database notifications (read-only audit history)
 Route::delete('/admin/notifications/{id}', function () {
     return response()->json(['message' => 'Notifikasi bersifat riwayat permanen dan tidak dapat dihapus.'], 403);

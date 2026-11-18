@@ -3,9 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Prize;
+use App\Models\StageSyncEvent;
 use App\Models\Winner;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class StageController extends Controller
 {
@@ -20,6 +24,85 @@ class StageController extends Controller
         return Inertia::render('Stage', [
             'prizes' => $prizes,
             'confirmedWinners' => $confirmedWinners,
+        ]);
+    }
+
+    /**
+     * Stream real-time lottery events to Stage display via Server-Sent Events (SSE).
+     */
+    public function stream(Request $request): StreamedResponse
+    {
+        $lastEventId = (int) ($request->header('Last-Event-ID', $request->query('last_id', 0)));
+
+        return response()->stream(function () use ($lastEventId) {
+            $currentId = $lastEventId;
+            $start = time();
+            $maxExecutionSeconds = 25; // 25s loop, auto-reconnected by browser EventSource
+
+            // Disable output buffering
+            while (ob_get_level() > 0) {
+                ob_end_flush();
+            }
+
+            while (time() - $start < $maxExecutionSeconds) {
+                if (connection_aborted()) {
+                    break;
+                }
+
+                $events = StageSyncEvent::where('id', '>', $currentId)
+                    ->orderBy('id', 'asc')
+                    ->take(20)
+                    ->get();
+
+                if ($events->isNotEmpty()) {
+                    foreach ($events as $event) {
+                        $currentId = $event->id;
+                        $data = json_encode([
+                            'id' => $event->id,
+                            'msg_id' => $event->msg_id,
+                            'type' => $event->type,
+                            'payload' => $event->payload,
+                            'created_at' => $event->created_at?->toIso8601String(),
+                        ]);
+
+                        echo "id: {$event->id}\n";
+                        echo "event: message\n";
+                        echo "data: {$data}\n\n";
+                    }
+
+                    flush();
+                } else {
+                    // Send periodic SSE comment heartbeat
+                    echo ": ping\n\n";
+                    flush();
+                }
+
+                usleep(100000); // 100ms pause between checks
+            }
+        }, 200, [
+            'Content-Type' => 'text/event-stream',
+            'Cache-Control' => 'no-cache, no-store, must-revalidate',
+            'Connection' => 'keep-alive',
+            'X-Accel-Buffering' => 'no',
+        ]);
+    }
+
+    /**
+     * Polling endpoint fallback for stage events.
+     */
+    public function poll(Request $request): JsonResponse
+    {
+        $lastId = (int) $request->query('last_id', 0);
+
+        $events = StageSyncEvent::where('id', '>', $lastId)
+            ->orderBy('id', 'asc')
+            ->take(50)
+            ->get();
+
+        return response()->json([
+            'success' => true,
+            'events' => $events,
+            'last_id' => $events->last()?->id ?? $lastId,
         ]);
     }
 }

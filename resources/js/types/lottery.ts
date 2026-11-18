@@ -74,11 +74,11 @@ export interface StagePageProps {
 }
 
 export type BroadcastMessage =
-    | { type: 'SELECT_PRIZE'; payload: { prize: Prize } }
-    | { type: 'START_ROLL'; payload: { prize: Prize; candidate: Participant; samplePool: Participant[]; auditSignature?: string } }
-    | { type: 'STOP_ROLL'; payload: { candidate: Participant; prize?: Prize } }
-    | { type: 'CONFIRM_WINNER'; payload: { winner: Winner } }
-    | { type: 'CANCEL_WINNER'; payload: { winnerId: number } }
-    | { type: 'RESET_DISPLAY'; payload?: Record<string, never> }
-    | { type: 'STAGE_PING'; payload: { timestamp: number } }
-    | { type: 'STAGE_PONG'; payload: { isConnected: boolean } };
+    | { type: 'SELECT_PRIZE'; payload: { prize: Prize }; msgId?: string }
+    | { type: 'START_ROLL'; payload: { prize: Prize; candidate: Participant; samplePool: Participant[]; auditSignature?: string }; msgId?: string }
+    | { type: 'STOP_ROLL'; payload: { candidate: Participant; prize?: Prize }; msgId?: string }
+    | { type: 'CONFIRM_WINNER'; payload: { winner: Winner }; msgId?: string }
+    | { type: 'CANCEL_WINNER'; payload: { winnerId: number }; msgId?: string }
+    | { type: 'RESET_DISPLAY'; payload?: Record<string, never>; msgId?: string }
+    | { type: 'STAGE_PING'; payload: { timestamp: number }; msgId?: string }
+    | { type: 'STAGE_PONG'; payload: { isConnected: boolean }; msgId?: string };

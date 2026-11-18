@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\OperatorController::bast
-* @see app/Http/Controllers/OperatorController.php:310
+* @see app/Http/Controllers/OperatorController.php:338
 * @route '/operator/winners/{winner}/bast'
 */
 export const bast = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ bast.definition = {
 
 /**
 * @see \App\Http\Controllers\OperatorController::bast
-* @see app/Http/Controllers/OperatorController.php:310
+* @see app/Http/Controllers/OperatorController.php:338
 * @route '/operator/winners/{winner}/bast'
 */
 bast.url = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
@@ -49,7 +49,7 @@ bast.url = (args: { winner: number | { id: number } } | [winner: number | { id: 
 
 /**
 * @see \App\Http\Controllers\OperatorController::bast
-* @see app/Http/Controllers/OperatorController.php:310
+* @see app/Http/Controllers/OperatorController.php:338
 * @route '/operator/winners/{winner}/bast'
 */
 bast.get = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -59,7 +59,7 @@ bast.get = (args: { winner: number | { id: number } } | [winner: number | { id: 
 
 /**
 * @see \App\Http\Controllers\OperatorController::bast
-* @see app/Http/Controllers/OperatorController.php:310
+* @see app/Http/Controllers/OperatorController.php:338
 * @route '/operator/winners/{winner}/bast'
 */
 bast.head = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -69,7 +69,7 @@ bast.head = (args: { winner: number | { id: number } } | [winner: number | { id:
 
 /**
 * @see \App\Http\Controllers\OperatorController::bast
-* @see app/Http/Controllers/OperatorController.php:310
+* @see app/Http/Controllers/OperatorController.php:338
 * @route '/operator/winners/{winner}/bast'
 */
 const bastForm = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -79,7 +79,7 @@ const bastForm = (args: { winner: number | { id: number } } | [winner: number | 
 
 /**
 * @see \App\Http\Controllers\OperatorController::bast
-* @see app/Http/Controllers/OperatorController.php:310
+* @see app/Http/Controllers/OperatorController.php:338
 * @route '/operator/winners/{winner}/bast'
 */
 bastForm.get = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -89,7 +89,7 @@ bastForm.get = (args: { winner: number | { id: number } } | [winner: number | { 
 
 /**
 * @see \App\Http\Controllers\OperatorController::bast
-* @see app/Http/Controllers/OperatorController.php:310
+* @see app/Http/Controllers/OperatorController.php:338
 * @route '/operator/winners/{winner}/bast'
 */
 bastForm.head = (args: { winner: number | { id: number } } | [winner: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
