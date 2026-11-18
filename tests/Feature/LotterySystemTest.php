@@ -275,4 +275,93 @@ class LotterySystemTest extends TestCase
             'nama_pemilik' => 'Wahyu Hidayat',
         ]);
     }
+
+    public function test_berita_acara_web_and_pdf_routes_load_successfully(): void
+    {
+        $prize = Prize::firstOrFail();
+        $participant = Participant::create([
+            'tnkb' => 'G 1111 AA',
+            'nama_pemilik' => 'Ahmad Pemenang',
+            'alamat' => 'Pekalongan Kota',
+            'is_winner' => true,
+        ]);
+
+        Winner::create([
+            'participant_id' => $participant->id,
+            'prize_id' => $prize->id,
+            'prize_name' => $prize->name,
+            'prize_category' => $prize->category,
+            'tnkb' => $participant->tnkb,
+            'nama_pemilik' => $participant->nama_pemilik,
+            'alamat' => $participant->alamat,
+            'drawn_at' => now(),
+            'is_confirmed' => true,
+        ]);
+
+        $htmlResponse = $this->get('/berita-acara');
+        $htmlResponse->assertOk()
+            ->assertSee('Badan Pendapatan Daerah (Bapenda)')
+            ->assertSee('Ir. ANITA HERU KUSUMORINI, M.Sc.')
+            ->assertSee('EDY SUPARNO, SH., M.Kn.')
+            ->assertSee('AHMAD HUSNI, S.Kom., M.Eng.')
+            ->assertSee('AKP. SLAMET MUSTAMTO, S.H., M.H.')
+            ->assertSee('G 1111 AA');
+
+        $pdfResponse = $this->get('/berita-acara/pdf');
+        $pdfResponse->assertOk();
+        $this->assertStringContainsString('application/pdf', $pdfResponse->headers->get('content-type'));
+    }
+
+    public function test_bast_single_and_global_pdf_routes_load_successfully(): void
+    {
+        $admin = User::factory()->create();
+        $prize = Prize::firstOrFail();
+        $participant = Participant::create([
+            'tnkb' => 'G 2222 BB',
+            'nama_pemilik' => 'Siti Juara',
+            'alamat' => 'Pekalongan Barat',
+            'nik' => '3375010000000001',
+            'is_winner' => true,
+        ]);
+
+        $winner = Winner::create([
+            'participant_id' => $participant->id,
+            'prize_id' => $prize->id,
+            'prize_name' => $prize->name,
+            'prize_category' => $prize->category,
+            'tnkb' => $participant->tnkb,
+            'nama_pemilik' => $participant->nama_pemilik,
+            'alamat' => $participant->alamat,
+            'drawn_at' => now(),
+            'is_confirmed' => true,
+        ]);
+
+        $bastResponse = $this->actingAs($admin)->get("/operator/winners/{$winner->id}/bast");
+        $bastResponse->assertOk();
+        $this->assertStringContainsString('application/pdf', $bastResponse->headers->get('content-type'));
+
+        $globalResponse = $this->actingAs($admin)->get('/operator/winners-bast-global');
+        $globalResponse->assertOk();
+        $this->assertStringContainsString('application/pdf', $globalResponse->headers->get('content-type'));
+    }
+
+    public function test_artisan_import_participants_command(): void
+    {
+        $tempCsv = tempnam(sys_get_temp_dir(), 'test_cmd_import_').'.csv';
+        file_put_contents($tempCsv, "TNKB,NAMA,ALAMAT\nG 7777 KL,Imam Komando,Pekalongan Timur\n");
+
+        $this->artisan('undian:import-csv', [
+            'file' => $tempCsv,
+            '--truncate' => true,
+        ])->assertExitCode(0);
+
+        $this->assertDatabaseHas('participants', [
+            'tnkb' => 'G 7777 KL',
+            'nama_pemilik' => 'Imam Komando',
+        ]);
+
+        if (file_exists($tempCsv)) {
+            @unlink($tempCsv);
+        }
+    }
 }

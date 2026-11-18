@@ -10,35 +10,18 @@
         body {
             font-family: 'Helvetica', 'Arial', sans-serif;
             color: #111;
-            font-size: 10pt;
+            font-size: 9.5pt;
             line-height: 1.4;
         }
         .header {
             text-align: center;
             border-bottom: 2px solid #000;
             padding-bottom: 8px;
-            margin-bottom: 14px;
-        }
-        .header h3 {
-            margin: 0;
-            font-size: 12pt;
-            font-weight: bold;
-            text-transform: uppercase;
-        }
-        .header h2 {
-            margin: 3px 0;
-            font-size: 13pt;
-            font-weight: bold;
-            text-transform: uppercase;
-        }
-        .header p {
-            margin: 1px 0;
-            font-size: 8.5pt;
-            color: #333;
+            margin-bottom: 12px;
         }
         .title {
             text-align: center;
-            margin: 14px 0;
+            margin: 10px 0 14px 0;
         }
         .title h4 {
             margin: 0;
@@ -47,6 +30,12 @@
             text-transform: uppercase;
             font-weight: bold;
         }
+        .title h3 {
+            margin: 2px 0;
+            font-size: 11pt;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
         .title span {
             font-size: 9pt;
             display: block;
@@ -54,40 +43,48 @@
         }
         .intro {
             text-align: justify;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             font-size: 9.5pt;
         }
-        .section-title {
-            font-weight: bold;
-            font-size: 10pt;
-            margin-top: 10px;
-            margin-bottom: 5px;
-            text-transform: uppercase;
-        }
-        table.info-table {
+        table.party {
             width: 100%;
             border-collapse: collapse;
-            margin: 10px 0;
+            margin-bottom: 10px;
             font-size: 9.5pt;
         }
-        table.info-table td {
-            padding: 6px 8px;
-            border: 1px solid #333;
+        table.party td {
+            padding: 2px 4px;
             vertical-align: top;
         }
-        table.info-table td.label {
-            width: 30%;
+        table.party td.field-label {
+            width: 22%;
+        }
+        table.party td.field-colon {
+            width: 3%;
+            text-align: center;
+        }
+        table.party td.field-val {
+            width: 75%;
+        }
+        .prize-box {
+            background-color: #f8f9fa;
+            border: 1.5px solid #333;
+            padding: 8px;
+            text-align: center;
+            font-size: 10.5pt;
             font-weight: bold;
-            background-color: #f5f5f5;
+            margin: 10px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
         .closing {
-            margin-top: 14px;
+            margin-top: 10px;
             font-size: 9.5pt;
             text-align: justify;
         }
         table.sign {
             width: 100%;
-            margin-top: 30px;
+            margin-top: 16px;
             border-collapse: collapse;
             font-size: 9pt;
         }
@@ -95,24 +92,25 @@
             text-align: center;
             vertical-align: top;
             width: 50%;
-            padding: 0 20px;
+            padding: 4px 10px;
         }
         .sign-space {
-            height: 70px;
+            height: 48px;
         }
         .name {
             font-weight: bold;
             text-decoration: underline;
         }
         .meterai-box {
-            width: 100px;
-            height: 50px;
+            width: 85px;
+            height: 38px;
             border: 1px dashed #666;
-            margin: 5px auto;
+            margin: 4px auto;
             text-align: center;
-            font-size: 8pt;
-            color: #666;
-            padding-top: 15px;
+            font-size: 7.5pt;
+            color: #555;
+            padding-top: 10px;
+            line-height: 1.2;
         }
     </style>
 </head>
@@ -126,9 +124,9 @@
                 </td>
                 <td style="width: 70%; text-align: center; vertical-align: middle;">
                     <h3 style="margin: 0; font-size: 11pt; font-weight: bold; text-transform: uppercase;">Pemerintah Kota Pekalongan</h3>
-                    <h2 style="margin: 3px 0; font-size: 13pt; font-weight: bold; text-transform: uppercase;">Badan Pengelola Keuangan dan Aset Daerah (BPKAD) Kota Pekalongan</h2>
-                    <p style="margin: 1px 0; font-size: 8pt; color: #333;">Jl. Sriwijaya No.44, Podosugih, Kec. Pekalongan Bar., Kota Pekalongan, Jawa Tengah 51111</p>
-                    <p style="margin: 1px 0; font-size: 8.5pt; color: #111;">Bekerjasama dengan <strong>UPPD/SAMSAT KOTA PEKALONGAN</strong></p>
+                    <h2 style="margin: 3px 0; font-size: 13pt; font-weight: bold; text-transform: uppercase;">Badan Pendapatan Daerah (Bapenda)</h2>
+                    <p style="margin: 1px 0; font-size: 8pt; color: #333;">Jl. Sriwijaya No. 44, Podosugih, Kec. Pekalongan Barat, Kota Pekalongan, Jawa Tengah 51111</p>
+                    <p style="margin: 1px 0; font-size: 8.5pt; color: #111;">Bekerjasama dengan <strong>UPPD / SAMSAT KOTA PEKALONGAN</strong></p>
                 </td>
                 <td style="width: 15%;"></td>
             </tr>
@@ -136,63 +134,105 @@
     </div>
 
     <div class="title">
-        <h4>Berita Acara Penyerahan Hadiah</h4>
-        <span>Nomor: BAST-HADIAH / {{ date('Y') }} / {{ $winner->id }}</span>
+        <h4>BERITA ACARA</h4>
+        <h3>PENERIMAAN HADIAH GEBYAR PAJAK KENDARAAN BERMOTOR</h3>
+        <h3>KOTA PEKALONGAN TAHUN {{ date('Y') }}</h3>
+        <span>Nomor: 900.1.13.1 / BAST-HADIAH / {{ date('Y') }} / {{ str_pad($winner->id, 4, '0', STR_PAD_LEFT) }}</span>
     </div>
 
     <div class="intro">
-        <p>Pada hari ini <strong>{{ $dateString }}</strong>, bertempat di Kantor BPKAD / SAMSAT Kota Pekalongan, telah diserahterimakan hadiah utama/hiburan program <strong>Gebyar Pajak Kendaraan Bermotor Kota Pekalongan Tahun {{ date('Y') }}</strong> kepada pemenang yang sah:</p>
+        <p>Pada hari ini <strong>{{ $dateString }}</strong>, kami yang bertanda tangan di bawah ini:</p>
     </div>
 
-    <div class="section-title">I. Identitas Penerima Hadiah (Pemenang)</div>
-    <table class="info-table">
+    <table class="party">
         <tr>
-            <td class="label">Nama Pemilik</td>
-            <td><strong>{{ $winner->nama_pemilik }}</strong></td>
+            <td class="field-label">Nama</td>
+            <td class="field-colon">:</td>
+            <td class="field-val"><strong>Ir. ANITA HERU KUSUMORINI, M.Sc.</strong></td>
         </tr>
         <tr>
-            <td class="label">Nomor Polisi (TNKB)</td>
-            <td><strong>{{ $winner->tnkb }}</strong></td>
+            <td class="field-label">Jabatan</td>
+            <td class="field-colon">:</td>
+            <td class="field-val">Kepala Badan Pendapatan Daerah Kota Pekalongan</td>
         </tr>
         <tr>
-            <td class="label">Alamat Sesuai STNK</td>
-            <td>{{ $winner->alamat }}</td>
+            <td class="field-label">NIP</td>
+            <td class="field-colon">:</td>
+            <td class="field-val">19650717 199203 2 014</td>
         </tr>
         <tr>
-            <td class="label">Kategori Hadiah</td>
-            <td>{{ $winner->prize_name }} ({{ strtoupper($winner->prize_category) }})</td>
-        </tr>
-        <tr>
-            <td class="label">Waktu Pengundian</td>
-            <td>{{ \Carbon\Carbon::parse($winner->drawn_at)->translatedFormat('d F Y H:i') }} WIB</td>
+            <td colspan="3" style="padding-top: 4px; font-style: italic;">
+                Bertindak untuk dan atas nama Pemerintah Kota Pekalongan, selanjutnya disebut <strong>PIHAK KESATU</strong>.
+            </td>
         </tr>
     </table>
 
-    <div class="section-title">II. Ketentuan Penyerahan</div>
+    <table class="party">
+        <tr>
+            <td class="field-label">Nama</td>
+            <td class="field-colon">:</td>
+            <td class="field-val"><strong>{{ $winner->nama_pemilik }}</strong></td>
+        </tr>
+        <tr>
+            <td class="field-label">Nomor KTP / NIK</td>
+            <td class="field-colon">:</td>
+            <td class="field-val">{{ $winner->participant->nik ?? '...................................................' }}</td>
+        </tr>
+        <tr>
+            <td class="field-label">Nomor Polisi (TNKB)</td>
+            <td class="field-colon">:</td>
+            <td class="field-val"><strong style="font-family: monospace;">{{ $winner->tnkb }}</strong></td>
+        </tr>
+        <tr>
+            <td class="field-label">Alamat Sesuai STNK</td>
+            <td class="field-colon">:</td>
+            <td class="field-val">{{ $winner->alamat }}</td>
+        </tr>
+        <tr>
+            <td colspan="3" style="padding-top: 4px; font-style: italic;">
+                Selanjutnya disebut <strong>PIHAK KEDUA</strong>.
+            </td>
+        </tr>
+    </table>
+
     <div class="intro">
-        <p>1. Hadiah diserahkan dalam kondisi baik dan disaksikan oleh panitia penyelenggara.</p>
-        <p>2. Segala kewajiban pajak hadiah atau administrasi balik nama (jika ada) ditanggung oleh pemenang sesuai ketentuan yang berlaku.</p>
-        <p>3. Dengan ditandatanganinya Berita Acara ini, maka Pihak Pertama telah resmi menyerahkan hadiah dan Pihak Kedua telah menerima hadiah tersebut dengan lengkap.</p>
+        <p>PIHAK KEDUA dinyatakan sebagai Pemenang dan telah melakukan serah terima barang hadiah <strong>Gebyar Pajak Kendaraan Bermotor Kota Pekalongan Tahun {{ date('Y') }}</strong> dari PIHAK KESATU kepada PIHAK KEDUA berupa:</p>
+    </div>
+
+    <div class="prize-box">
+        HADIAH 1 UNIT: {{ strtoupper($winner->prize_name) }}
     </div>
 
     <div class="closing">
-        <p>Demikian Berita Acara Serah Terima Hadiah ini dibuat dengan sebenarnya dan ditandatangani oleh kedua belah pihak untuk dipergunakan sebagaimana mestinya.</p>
+        <p>Demikianlah Berita Acara Penerimaan Hadiah Gebyar Pajak Kendaraan Bermotor Kota Pekalongan Tahun {{ date('Y') }} dibuat dalam rangkap secukupnya untuk dipergunakan sebagaimana mestinya dan ditandatangani kedua belah pihak pada tanggal tersebut di atas.</p>
     </div>
 
     <table class="sign">
         <tr>
             <td>
-                Pihak Pertama,<br>
-                <strong>Panitia Penyelenggara</strong><br>
-                <span>BPKAD / SAMSAT Kota Pekalongan</span>
-                <div class="sign-space"></div>
-                <div class="name">( ............................................ )</div>
+                Yang Menerima:<br>
+                <strong>PIHAK KEDUA</strong>
+                <div class="meterai-box">Meterai<br>Rp10.000,-</div>
+                <div class="name">{{ $winner->nama_pemilik }}</div>
             </td>
             <td>
-                Pihak Kedua,<br>
-                <strong>Penerima Hadiah (Pemenang)</strong>
-                <div class="meterai-box">TEMPEL<br>METERAI Rp10.000</div>
-                <div class="name">{{ $winner->nama_pemilik }}</div>
+                Yang Menyerahkan:<br>
+                <strong>PIHAK PERTAMA</strong>
+                <div class="sign-space"></div>
+                <div class="name">Ir. ANITA HERU KUSUMORINI, M.Sc.</div>
+                <div>NIP. 19650717 199203 2 014</div>
+            </td>
+        </tr>
+        <tr>
+            <td style="padding-top: 14px;">
+                Saksi 1:
+                <div class="sign-space" style="height: 40px;"></div>
+                <div class="name">( ................................................... )</div>
+            </td>
+            <td style="padding-top: 14px;">
+                Saksi 2:
+                <div class="sign-space" style="height: 40px;"></div>
+                <div class="name">( ................................................... )</div>
             </td>
         </tr>
     </table>
