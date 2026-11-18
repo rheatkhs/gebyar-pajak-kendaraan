@@ -148,3 +148,10 @@ Before relying on a package's API, confirm its installed version:
 - IMPORTANT: Activate `inertia-react-development` when working with Inertia React client-side patterns.
 
 </laravel-boost-guidelines>
+
+<!-- github-worker:config -->
+## GitHub Worker Policy
+- **Base Branch**: `main`
+- **Merge Policy**: `auto-merge`
+- **CI Gating**: `permissive`
+<!-- /github-worker:config -->
