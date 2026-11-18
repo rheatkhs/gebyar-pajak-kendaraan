@@ -1,4 +1,6 @@
 *.log
+*.pid
+/.worktrees/
 .DS_Store
 .env
 .env.backup
