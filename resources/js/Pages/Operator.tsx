@@ -258,6 +258,7 @@ export default function Operator({
             const resp = await axios.post<{ success: boolean; winner: Winner; message: string }>('/operator/confirm', {
                 prize_id: selectedPrize.id,
                 participant_id: currentCandidate.id,
+                audit_signature: currentAuditSignature,
                 notes: formattedNotes,
                 witnesses: witnessesPayload,
             });
@@ -292,6 +293,7 @@ export default function Operator({
                 setCurrentAuditSignature('');
                 setShowConfirmModal(false);
             }
+        } catch (err: unknown) {
             let msg = 'Gagal mengesahkan pemenang.';
             if (axios.isAxiosError(err) && err.response?.data?.message) {
                 msg = err.response.data.message;

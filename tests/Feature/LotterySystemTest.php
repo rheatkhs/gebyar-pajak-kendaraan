@@ -9,6 +9,7 @@ use App\Models\Prize;
 use App\Models\User;
 use App\Models\Winner;
 use Database\Seeders\PrizeSeeder;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -20,6 +21,7 @@ class LotterySystemTest extends TestCase
     {
         parent::setUp();
         $this->seed(PrizeSeeder::class);
+        $this->withoutMiddleware(PreventRequestForgery::class);
     }
 
     public function test_prizes_match_prd_specification(): void
@@ -102,8 +104,20 @@ class LotterySystemTest extends TestCase
             'is_winner' => false,
         ]);
 
-        // 1. Draw candidate
-        $drawResponse = $this->postJson('/operator/draw', [
+        // 0. Verify unauthenticated requests are rejected with 401
+        $this->postJson('/operator/draw', ['prize_id' => $prize->id])
+            ->assertStatus(401);
+
+        $this->postJson('/operator/confirm', [
+            'prize_id' => $prize->id,
+            'participant_id' => $p1->id,
+            'audit_signature' => 'unauthenticated-attempt',
+        ])->assertStatus(401);
+
+        $admin = User::factory()->create();
+
+        // 1. Draw candidate as authenticated operator
+        $drawResponse = $this->actingAs($admin)->postJson('/operator/draw', [
             'prize_id' => $prize->id,
         ]);
 
@@ -113,12 +127,40 @@ class LotterySystemTest extends TestCase
             ]);
 
         $candidateId = $drawResponse->json('data.candidate.id');
+        $auditSignature = $drawResponse->json('data.audit_signature');
         $this->assertContains($candidateId, [$p1->id, $p2->id]);
+        $this->assertNotEmpty($auditSignature);
 
-        // 2. Confirm winner
-        $confirmResponse = $this->postJson('/operator/confirm', [
+        // 2. Reject confirmation with invalid / tampered audit signature
+        $tamperedResponse = $this->actingAs($admin)->postJson('/operator/confirm', [
             'prize_id' => $prize->id,
             'participant_id' => $candidateId,
+            'audit_signature' => 'invalid-tampered-signature',
+            'notes' => 'Tampered signature test',
+        ]);
+        $tamperedResponse->assertStatus(422)
+            ->assertJson([
+                'success' => false,
+            ]);
+
+        // 3. Reject confirmation with swapped candidate ID
+        $swappedCandidateId = ($candidateId === $p1->id) ? $p2->id : $p1->id;
+        $swappedResponse = $this->actingAs($admin)->postJson('/operator/confirm', [
+            'prize_id' => $prize->id,
+            'participant_id' => $swappedCandidateId,
+            'audit_signature' => $auditSignature,
+            'notes' => 'Swapped candidate test',
+        ]);
+        $swappedResponse->assertStatus(422)
+            ->assertJson([
+                'success' => false,
+            ]);
+
+        // 4. Confirm winner with valid audit signature
+        $confirmResponse = $this->actingAs($admin)->postJson('/operator/confirm', [
+            'prize_id' => $prize->id,
+            'participant_id' => $candidateId,
+            'audit_signature' => $auditSignature,
             'notes' => 'Disahkan oleh Notaris dan Saksi Kepolisian',
         ]);
 
@@ -139,21 +181,52 @@ class LotterySystemTest extends TestCase
         // Assert prize quantity decremented
         $this->assertEquals(0, $prize->fresh()->remaining_quantity);
 
-        // 3. Prevent duplicate winning
-        $secondDrawResponse = $this->postJson('/operator/confirm', [
+        // 5. Prevent duplicate winning
+        $secondDrawResponse = $this->actingAs($admin)->postJson('/operator/confirm', [
             'prize_id' => $prize->id,
             'participant_id' => $candidateId,
+            'audit_signature' => $auditSignature,
         ]);
         $secondDrawResponse->assertStatus(422);
 
-        // 4. Cancel winner
+        // 6. Cancel winner
         $winner = Winner::where('participant_id', $candidateId)->firstOrFail();
-        $cancelResponse = $this->postJson("/operator/cancel/{$winner->id}", [
+        $cancelResponse = $this->actingAs($admin)->postJson("/operator/cancel/{$winner->id}", [
             'reason' => 'Verifikasi dokumen tidak lengkap',
         ]);
 
         $cancelResponse->assertStatus(200);
         $this->assertFalse(Participant::find($candidateId)->is_winner);
         $this->assertEquals(1, $prize->fresh()->remaining_quantity);
+    }
+
+    public function test_csprng_draw_requires_active_prize_and_eligible_participants(): void
+    {
+        $admin = User::factory()->create();
+        $prize = Prize::where('category', 'utama')->firstOrFail();
+
+        // No participants yet -> should fail with 422
+        $response = $this->actingAs($admin)->postJson('/operator/draw', [
+            'prize_id' => $prize->id,
+        ]);
+        $response->assertStatus(422)
+            ->assertJson([
+                'success' => false,
+            ]);
+    }
+
+    public function test_csrf_protection_is_enforced_on_operator_routes(): void
+    {
+        $this->withMiddleware([PreventRequestForgery::class]);
+
+        $admin = User::factory()->create();
+        $prize = Prize::where('category', 'utama')->firstOrFail();
+
+        // Without CSRF token, POST request must fail with 419
+        $response = $this->actingAs($admin)->post('/operator/draw', [
+            'prize_id' => $prize->id,
+        ]);
+
+        $response->assertStatus(419);
     }
 }

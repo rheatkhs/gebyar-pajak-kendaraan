@@ -82,6 +82,7 @@ class OperatorController extends Controller
         $validated = $request->validate([
             'prize_id' => 'required|exists:prizes,id',
             'participant_id' => 'required|exists:participants,id',
+            'audit_signature' => 'required|string',
             'notes' => 'nullable|string|max:1000',
             'witnesses' => 'nullable|array',
         ]);
@@ -90,7 +91,9 @@ class OperatorController extends Controller
             $winner = $this->drawService->confirmWinner(
                 (int) $validated['prize_id'],
                 (int) $validated['participant_id'],
-                $validated['notes'] ?? null
+                $validated['notes'] ?? null,
+                $validated['audit_signature'] ?? null,
+                $validated['witnesses'] ?? []
             );
             EventNotificationService::winnerConfirmed($winner);
 

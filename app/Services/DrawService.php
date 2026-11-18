@@ -28,7 +28,7 @@ class DrawService
             throw new Exception("Kuota hadiah '{$prize->name}' sudah habis.");
         }
 
-        $eligibleQuery = Participant::query()->where('is_winner', false);
+        $eligibleQuery = Participant::query()->where('is_winner', false)->orderBy('id', 'asc');
         $totalEligible = $eligibleQuery->count();
 
         if ($totalEligible === 0) {
@@ -92,13 +92,20 @@ class DrawService
     }
 
     /**
-     * Lock and officially confirm the winner.
+     * Lock and officially confirm the winner with audit verification.
+     *
+     * @param  array<int, array<string, mixed>>  $witnesses
      *
      * @throws Exception
      */
-    public function confirmWinner(int $prizeId, int $participantId, ?string $notes = null): Winner
-    {
-        return DB::transaction(function () use ($prizeId, $participantId, $notes) {
+    public function confirmWinner(
+        int $prizeId,
+        int $participantId,
+        ?string $notes = null,
+        ?string $auditSignature = null,
+        array $witnesses = []
+    ): Winner {
+        return DB::transaction(function () use ($prizeId, $participantId, $notes, $auditSignature, $witnesses) {
             $prize = Prize::lockForUpdate()->findOrFail($prizeId);
 
             if ($prize->remaining_quantity <= 0) {
@@ -109,6 +116,28 @@ class DrawService
 
             if ($participant->is_winner) {
                 throw new Exception("Peserta {$participant->tnkb} sudah pernah memenangkan undian!");
+            }
+
+            // Verify against recent draw_attempt audit log to prevent bypass or tampering
+            $latestDrawAttempt = DrawLog::where('action', 'draw_attempt')
+                ->latest('id')
+                ->first();
+
+            if (! $latestDrawAttempt) {
+                throw new Exception('Tidak ada riwayat pengundian aktif.');
+            }
+
+            $payload = $latestDrawAttempt->payload ?? [];
+            $expectedSignature = $payload['audit_signature'] ?? null;
+            $expectedCandidateId = $payload['candidate_id'] ?? null;
+            $expectedPrizeId = $payload['prize_id'] ?? null;
+
+            if (! $auditSignature || ! hash_equals((string) $expectedSignature, (string) $auditSignature)) {
+                throw new Exception('Signature audit pengundian tidak valid atau tidak cocok dengan pengundian aktif.');
+            }
+
+            if ((int) $expectedCandidateId !== $participantId || (int) $expectedPrizeId !== $prizeId) {
+                throw new Exception('Data kandidat atau hadiah tidak sesuai dengan hasil pengundian aktif.');
             }
 
             // Mark participant as winner
@@ -143,8 +172,9 @@ class DrawService
                     'tnkb' => $participant->tnkb,
                     'nama_pemilik' => $participant->nama_pemilik,
                     'remaining_prizes' => $prize->remaining_quantity,
+                    'audit_signature' => $auditSignature,
                     'notes' => $notes,
-                    'witnesses' => request()->input('witnesses', []),
+                    'witnesses' => $witnesses ?: (request()->input('witnesses', [])),
                 ],
                 'ip_address' => request()->ip() ?? '127.0.0.1',
                 'user_agent' => request()->userAgent() ?? 'CLI/System',
