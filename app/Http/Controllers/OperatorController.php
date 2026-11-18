@@ -149,13 +149,12 @@ class OperatorController extends Controller
 
         $file = $request->file('file');
         $truncate = filter_var($request->input('truncate', false), FILTER_VALIDATE_BOOLEAN);
+        $originalExtension = strtolower($file->getClientOriginalExtension() ?: 'csv');
 
-        $tempPath = $file->storeAs('imports', 'import_'.time().'.'.$file->getClientOriginalExtension());
-        $fullPath = Storage::path($tempPath);
+        [$fullPath, $tempPath, $isFallback] = $this->storeTempUpload($file, 'import');
 
         try {
-            $stats = $this->importService->import($fullPath, $truncate);
-            Storage::delete($tempPath);
+            $stats = $this->importService->import($fullPath, $truncate, $originalExtension);
 
             EventNotificationService::importCompleted(
                 $stats['total_processed'],
@@ -170,12 +169,12 @@ class OperatorController extends Controller
                 'stats' => $stats,
             ]);
         } catch (Exception $e) {
-            Storage::delete($tempPath);
-
             return response()->json([
                 'success' => false,
                 'message' => 'Gagal mengimpor file: '.$e->getMessage(),
             ], 500);
+        } finally {
+            $this->cleanupTempUpload($fullPath, $tempPath, $isFallback);
         }
     }
 
@@ -189,24 +188,67 @@ class OperatorController extends Controller
         ]);
 
         $file = $request->file('file');
-        $tempPath = $file->storeAs('imports', 'preview_'.time().'.'.$file->getClientOriginalExtension());
-        $fullPath = Storage::path($tempPath);
+        $originalExtension = strtolower($file->getClientOriginalExtension() ?: 'csv');
+
+        [$fullPath, $tempPath, $isFallback] = $this->storeTempUpload($file, 'preview');
 
         try {
-            $preview = $this->importService->preview($fullPath);
-            Storage::delete($tempPath);
+            $preview = $this->importService->preview($fullPath, $originalExtension);
 
             return response()->json([
                 'success' => true,
                 'preview' => $preview,
             ]);
         } catch (Exception $e) {
-            Storage::delete($tempPath);
-
             return response()->json([
                 'success' => false,
                 'message' => 'Gagal membaca pratinjau file: '.$e->getMessage(),
             ], 500);
+        } finally {
+            $this->cleanupTempUpload($fullPath, $tempPath, $isFallback);
+        }
+    }
+
+    /**
+     * Store uploaded file temporarily, falling back to sys_get_temp_dir() if storage is unwritable.
+     *
+     * @return array{0: string, 1: ?string, 2: bool} [fullPath, tempPath, isFallback]
+     */
+    protected function storeTempUpload($file, string $prefix): array
+    {
+        $extension = strtolower($file->getClientOriginalExtension() ?: 'csv');
+        $filename = $prefix.'_'.time().'_'.uniqid().'.'.$extension;
+
+        $tempPath = false;
+        try {
+            $tempPath = $file->storeAs('imports', $filename);
+        } catch (\Throwable $e) {
+            $tempPath = false;
+        }
+
+        if ($tempPath && Storage::exists($tempPath)) {
+            return [Storage::path($tempPath), $tempPath, false];
+        }
+
+        // Fallback to sys_get_temp_dir() if storage is not writable or storeAs returned false
+        $fallbackPath = sys_get_temp_dir().DIRECTORY_SEPARATOR.$filename;
+        if (! copy($file->getRealPath(), $fallbackPath)) {
+            throw new Exception('Gagal menyimpan file unggahan sementara pada server.');
+        }
+
+        return [$fallbackPath, null, true];
+    }
+
+    /**
+     * Clean up temporary uploaded file safely.
+     */
+    protected function cleanupTempUpload(string $fullPath, ?string $tempPath, bool $isFallback): void
+    {
+        if ($tempPath) {
+            Storage::delete($tempPath);
+        }
+        if ($isFallback && file_exists($fullPath)) {
+            @unlink($fullPath);
         }
     }
 

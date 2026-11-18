@@ -14,7 +14,7 @@ class ParticipantImportService
     /**
      * Import participants from an uploaded file (XLSX, XLS, CSV).
      */
-    public function import(string $filePath, bool $truncateExisting = false): array
+    public function import(string $filePath, bool $truncateExisting = false, ?string $originalExtension = null): array
     {
         ini_set('memory_limit', '1024M');
         set_time_limit(300);
@@ -31,8 +31,8 @@ class ParticipantImportService
             ]);
         }
 
-        $extension = strtolower(pathinfo($filePath, PATHINFO_EXTENSION));
-        $reader = ($extension === 'csv') ? new CSVReader : new XLSXReader;
+        $extension = strtolower($originalExtension ?: pathinfo($filePath, PATHINFO_EXTENSION));
+        $reader = ($extension === 'csv' || $extension === 'txt') ? new CSVReader : new XLSXReader;
 
         $reader->open($filePath);
 
@@ -155,13 +155,13 @@ class ParticipantImportService
     /**
      * Preview participants from an uploaded file (XLSX, XLS, CSV).
      */
-    public function preview(string $filePath, int $previewLimit = 100, int $skippedLimit = 200): array
+    public function preview(string $filePath, ?string $originalExtension = null, int $previewLimit = 100, int $skippedLimit = 200): array
     {
         ini_set('memory_limit', '1024M');
         set_time_limit(300);
 
-        $extension = strtolower(pathinfo($filePath, PATHINFO_EXTENSION));
-        $reader = ($extension === 'csv') ? new CSVReader : new XLSXReader;
+        $extension = strtolower($originalExtension ?: pathinfo($filePath, PATHINFO_EXTENSION));
+        $reader = ($extension === 'csv' || $extension === 'txt') ? new CSVReader : new XLSXReader;
 
         $reader->open($filePath);
 
