@@ -11,6 +11,7 @@ use App\Models\Winner;
 use Database\Seeders\PrizeSeeder;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Tests\TestCase;
 
 class LotterySystemTest extends TestCase
@@ -228,5 +229,50 @@ class LotterySystemTest extends TestCase
         ]);
 
         $response->assertStatus(419);
+    }
+
+    public function test_openspout_preview_detects_duplicates_and_valid_records(): void
+    {
+        $admin = User::factory()->create();
+        $file = UploadedFile::fake()->createWithContent(
+            'peserta.csv',
+            "TNKB,NAMA,ALAMAT\nG 1234 AB,Budi Santoso,Pekalongan Barat\nG 1234 AB,Budi Duplikat,Pekalongan Timur\nG,Invalid Plat,Pekalongan Utara\nG 5678 CD,Siti Aminah,Pekalongan Selatan\n"
+        );
+
+        $response = $this->actingAs($admin)->post('/operator/import/preview', [
+            'file' => $file,
+        ], ['Accept' => 'application/json']);
+
+        $response->assertOk()
+            ->assertJsonPath('success', true)
+            ->assertJsonPath('preview.total_rows', 4)
+            ->assertJsonPath('preview.valid_rows', 2)
+            ->assertJsonPath('preview.skipped_rows', 2);
+
+        $preview = $response->json('preview');
+        $this->assertCount(2, $preview['skipped_data']);
+        $this->assertStringContainsString('Duplikat', $preview['skipped_data'][0]['reason']);
+    }
+
+    public function test_openspout_import_inserts_records_into_database(): void
+    {
+        $admin = User::factory()->create();
+        $file = UploadedFile::fake()->createWithContent(
+            'peserta_import.csv',
+            "TNKB,NAMA,ALAMAT\nG 9999 ZZ,Wahyu Hidayat,Krapyak Pekalongan\nG 8888 YY,Dewi Sartika,Panjang Pekalongan\n"
+        );
+
+        $response = $this->actingAs($admin)->post('/operator/import', [
+            'file' => $file,
+            'truncate' => '0',
+        ], ['Accept' => 'application/json']);
+
+        $response->assertOk()
+            ->assertJsonPath('success', true);
+
+        $this->assertDatabaseHas('participants', [
+            'tnkb' => 'G 9999 ZZ',
+            'nama_pemilik' => 'Wahyu Hidayat',
+        ]);
     }
 }
