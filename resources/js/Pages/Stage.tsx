@@ -80,6 +80,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
     // Slot machine internal animation ref
     const rollIntervalRef = useRef<number | null>(null);
     const decelTimeoutRef = useRef<number | null>(null);
+    const autoStopTimerRef = useRef<number | null>(null);
     const targetCandidateRef = useRef<Participant | null>(null);
     const samplePoolRef = useRef<Participant[]>([]);
 
@@ -88,6 +89,8 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
 
         setStageLoading(true);
         try {
+            sound.playCeremonialLaunch();
+
             const resp = await axios.post<{
                 success: boolean;
                 data: {
@@ -104,7 +107,11 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                 const samplePool = drawResult.sample_pool;
 
                 targetCandidateRef.current = candidate;
-                sound.startDrumroll();
+                try {
+                    sound.startDrumroll();
+                } catch {
+                    // Audio Autoplay policy fallback
+                }
                 startSlotRoll(candidate, samplePool);
 
                 sync.send({
@@ -115,6 +122,14 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                         samplePool,
                     },
                 });
+
+                // Auto-decelerate safety timer (8 seconds) if unpressed
+                if (autoStopTimerRef.current) {
+                    clearTimeout(autoStopTimerRef.current);
+                }
+                autoStopTimerRef.current = window.setTimeout(() => {
+                    handleStageStopRoll();
+                }, 8000);
             }
         } catch (err: unknown) {
             console.error('Stage draw failed:', err);
@@ -124,6 +139,11 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
     };
 
     const handleStageStopRoll = () => {
+        if (autoStopTimerRef.current) {
+            clearTimeout(autoStopTimerRef.current);
+            autoStopTimerRef.current = null;
+        }
+
         if (!isRolling) return;
         const candidateToLock = targetCandidateRef.current;
         if (!candidateToLock) return;
@@ -341,6 +361,10 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                     startSlotRoll(msg.payload.candidate, msg.payload.samplePool || []);
                 }
             } else if (msg.type === 'STOP_ROLL') {
+                if (autoStopTimerRef.current) {
+                    clearTimeout(autoStopTimerRef.current);
+                    autoStopTimerRef.current = null;
+                }
                 if (msg.payload.candidate) {
                     stopSlotRoll(msg.payload.candidate);
                 }
@@ -356,6 +380,10 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                 setShowCelebration(false);
                 setConfirmedWinner(null);
             } else if (msg.type === 'RESET_DISPLAY') {
+                if (autoStopTimerRef.current) {
+                    clearTimeout(autoStopTimerRef.current);
+                    autoStopTimerRef.current = null;
+                }
                 clearInterval(rollIntervalRef.current ?? undefined);
                 rollIntervalRef.current = null;
                 if (decelTimeoutRef.current) {
@@ -377,6 +405,9 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
         sync.send({ type: 'STAGE_PONG', payload: { isConnected: true } });
 
         return () => {
+            if (autoStopTimerRef.current) {
+                clearTimeout(autoStopTimerRef.current);
+            }
             sync.disconnectSSE();
             unsubscribe();
             clearInterval(rollIntervalRef.current ?? undefined);
@@ -497,31 +528,110 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                         )}
                     </div>
 
-                    {/* Podium Stage Controls (Start / Stop for Officials / Spacebar) */}
+                    {/* Ceremonial VVIP Podium Controls (Walikota Pekalongan Launch Orb / Spacebar) */}
                     {!showCelebration && activePrize && (
-                        <div className="pt-2 flex items-center justify-center gap-4">
+                        <div className="pt-4 flex flex-col items-center justify-center">
                             {!isRolling && !lockedCandidate ? (
-                                <Button
-                                    onClick={handleStageStartRoll}
-                                    disabled={stageLoading || (activePrize.remaining_quantity ?? 0) <= 0}
-                                    size="lg"
-                                    className="px-12 py-7 text-xl font-black rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl hover:shadow-2xl transition-all scale-100 hover:scale-105 cursor-pointer disabled:opacity-50"
-                                >
-                                    <Play size={24} weight="fill" className="mr-2" />
-                                    <span>{stageLoading ? '...' : 'MULAI'}</span>
-                                </Button>
+                                <div className="relative flex flex-col items-center justify-center">
+                                    {/* Multi-layered Pulsing Radar Rings */}
+                                    <div className="absolute -inset-4 sm:-inset-6 md:-inset-8 rounded-full bg-amber-400/20 blur-xl animate-pulse pointer-events-none" />
+                                    <div className="absolute -inset-2 sm:-inset-3 md:-inset-4 rounded-full border-2 border-amber-400/40 animate-ping opacity-30 pointer-events-none" />
+                                    
+                                    {/* 3D Ceremonial Golden Orb Button */}
+                                    <button
+                                        onClick={handleStageStartRoll}
+                                        disabled={stageLoading || (activePrize.remaining_quantity ?? 0) <= 0}
+                                        type="button"
+                                        aria-label="Putar Undian oleh Bapak Walikota Pekalongan"
+                                        className="group relative flex flex-col items-center justify-center w-52 h-52 sm:w-60 sm:h-60 md:w-64 md:h-64 rounded-full p-2.5 transition-all duration-300 transform active:scale-95 hover:scale-105 select-none cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
+                                        style={{
+                                            background: 'radial-gradient(circle at 30% 30%, #fef08a, #eab308 45%, #ca8a04 80%, #713f12 100%)',
+                                            boxShadow: '0 20px 45px -10px rgba(202, 138, 4, 0.6), 0 0 30px rgba(251, 191, 36, 0.4), inset 0 3px 6px rgba(255, 255, 255, 0.8), inset 0 -6px 12px rgba(113, 63, 18, 0.8)',
+                                        }}
+                                    >
+                                        {/* Inner Orb Dome with Glossy Sheen */}
+                                        <div 
+                                            className="w-full h-full rounded-full flex flex-col items-center justify-center p-4 relative overflow-hidden transition-all duration-200 group-hover:brightness-105"
+                                            style={{
+                                                background: 'radial-gradient(circle at 35% 25%, #fde047, #d97706 70%, #92400e 100%)',
+                                                boxShadow: 'inset 0 4px 10px rgba(255, 255, 255, 0.9), inset 0 -8px 16px rgba(0, 0, 0, 0.4)',
+                                            }}
+                                        >
+                                            {/* Top Gloss Reflection Arc */}
+                                            <div className="absolute top-2 left-6 right-6 h-1/3 rounded-full bg-gradient-to-b from-white/70 via-white/20 to-transparent blur-[1px] pointer-events-none" />
+
+                                            {/* Glowing Icon */}
+                                            <div className="relative z-10 mb-1 drop-shadow-md transition-transform duration-300 group-hover:scale-110">
+                                                <Sparkle size={36} weight="fill" className="text-amber-100 animate-spin" style={{ animationDuration: '8s' }} />
+                                            </div>
+
+                                            {/* Main Action Text */}
+                                            <span className="relative z-10 font-black text-2xl sm:text-3xl tracking-wider uppercase text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]">
+                                                {stageLoading ? 'MEMPROSES...' : 'PUTAR UNDIAN'}
+                                            </span>
+
+                                            {/* Subtitle Dedication */}
+                                            <span className="relative z-10 text-[10px] sm:text-xs font-bold tracking-widest uppercase text-amber-100 mt-1 drop-shadow-sm text-center">
+                                                Bapak Walikota Pekalongan
+                                            </span>
+                                            <span className="relative z-10 text-[9px] font-medium tracking-tight text-amber-200/80 mt-0.5">
+                                                Sentuh untuk Mengundi · [Spasi]
+                                            </span>
+                                        </div>
+                                    </button>
+                                </div>
                             ) : isRolling ? (
-                                <Button
-                                    onClick={handleStageStopRoll}
-                                    size="lg"
-                                    className="px-12 py-7 text-xl font-black rounded-2xl bg-rose-600 hover:bg-rose-500 text-white shadow-xl hover:shadow-2xl transition-all scale-100 hover:scale-105 animate-pulse cursor-pointer"
-                                >
-                                    <Stop size={24} weight="fill" className="mr-2" />
-                                    <span>STOP</span>
-                                </Button>
+                                <div className="relative flex flex-col items-center justify-center">
+                                    {/* Pulsing Alarm Glow */}
+                                    <div className="absolute -inset-4 sm:-inset-6 md:-inset-8 rounded-full bg-rose-500/25 blur-xl animate-pulse pointer-events-none" />
+                                    <div className="absolute -inset-2 sm:-inset-3 md:-inset-4 rounded-full border-2 border-rose-400/40 animate-ping opacity-40 pointer-events-none" />
+
+                                    {/* 3D Ceremonial Ruby Lock Orb */}
+                                    <button
+                                        onClick={handleStageStopRoll}
+                                        type="button"
+                                        aria-label="Kunci Nomor Undian"
+                                        className="group relative flex flex-col items-center justify-center w-52 h-52 sm:w-60 sm:h-60 md:w-64 md:h-64 rounded-full p-2.5 transition-all duration-300 transform active:scale-95 hover:scale-105 select-none cursor-pointer"
+                                        style={{
+                                            background: 'radial-gradient(circle at 30% 30%, #fecdd3, #f43f5e 45%, #e11d48 80%, #881337 100%)',
+                                            boxShadow: '0 20px 45px -10px rgba(225, 29, 72, 0.7), 0 0 35px rgba(244, 63, 94, 0.5), inset 0 3px 6px rgba(255, 255, 255, 0.8), inset 0 -6px 12px rgba(136, 19, 55, 0.8)',
+                                        }}
+                                    >
+                                        {/* Inner Dome */}
+                                        <div 
+                                            className="w-full h-full rounded-full flex flex-col items-center justify-center p-4 relative overflow-hidden transition-all duration-200 group-hover:brightness-105"
+                                            style={{
+                                                background: 'radial-gradient(circle at 35% 25%, #fb7185, #be123c 70%, #881337 100%)',
+                                                boxShadow: 'inset 0 4px 10px rgba(255, 255, 255, 0.9), inset 0 -8px 16px rgba(0, 0, 0, 0.4)',
+                                            }}
+                                        >
+                                            {/* Top Gloss Arc */}
+                                            <div className="absolute top-2 left-6 right-6 h-1/3 rounded-full bg-gradient-to-b from-white/70 via-white/20 to-transparent blur-[1px] pointer-events-none" />
+
+                                            {/* Glowing Icon */}
+                                            <div className="relative z-10 mb-1 drop-shadow-md">
+                                                <Stop size={38} weight="fill" className="text-white animate-pulse" />
+                                            </div>
+
+                                            {/* Main Action Text */}
+                                            <span className="relative z-10 font-black text-2xl sm:text-3xl tracking-wider uppercase text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]">
+                                                HENTIKAN & KUNCI
+                                            </span>
+
+                                            {/* Subtext */}
+                                            <span className="relative z-10 text-[10px] sm:text-xs font-bold tracking-widest uppercase text-rose-100 mt-1 drop-shadow-sm text-center">
+                                                Sentuh untuk Mengunci
+                                            </span>
+                                            <span className="relative z-10 text-[9px] font-medium tracking-tight text-rose-200/80 mt-0.5">
+                                                (Otomatis melambat dalam 8 detik)
+                                            </span>
+                                        </div>
+                                    </button>
+                                </div>
                             ) : (
-                                <div className="px-6 py-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-700 text-xs md:text-sm font-bold">
-                                    Kandidat terkunci. Menunggu pengesahan resmi oleh Operator di balik meja.
+                                <div className="px-8 py-4 rounded-2xl bg-amber-500/10 border-2 border-amber-500/40 text-amber-900 text-sm md:text-base font-extrabold shadow-lg flex items-center gap-3 animate-fadeIn max-w-xl text-center">
+                                    <CheckCircle size={28} weight="fill" className="text-amber-600 shrink-0" />
+                                    <span>Kandidat nomor terkunci! Menunggu verifikasi Dewan Saksi & Pengesahan Operator di meja kontrol.</span>
                                 </div>
                             )}
                         </div>
