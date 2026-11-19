@@ -528,7 +528,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                         )}
                     </div>
 
-                    {/* Ceremonial VVIP Podium Controls (Walikota Pekalongan Launch Orb / Spacebar) */}
+                    {/* Ceremonial VVIP Podium Controls (Golden Launch Orb / Spacebar) */}
                     {!showCelebration && activePrize && (
                         <div className="pt-4 flex flex-col items-center justify-center">
                             {!isRolling && !lockedCandidate ? (
@@ -542,7 +542,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                                         onClick={handleStageStartRoll}
                                         disabled={stageLoading || (activePrize.remaining_quantity ?? 0) <= 0}
                                         type="button"
-                                        aria-label="Putar Undian oleh Bapak Walikota Pekalongan"
+                                        aria-label="Putar Undian"
                                         className="group relative flex flex-col items-center justify-center w-52 h-52 sm:w-60 sm:h-60 md:w-64 md:h-64 rounded-full p-2.5 transition-all duration-300 transform active:scale-95 hover:scale-105 select-none cursor-pointer disabled:opacity-50 disabled:pointer-events-none"
                                         style={{
                                             background: 'radial-gradient(circle at 30% 30%, #fef08a, #eab308 45%, #ca8a04 80%, #713f12 100%)',
@@ -568,14 +568,6 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                                             {/* Main Action Text */}
                                             <span className="relative z-10 font-black text-2xl sm:text-3xl tracking-wider uppercase text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]">
                                                 {stageLoading ? 'MEMPROSES...' : 'PUTAR UNDIAN'}
-                                            </span>
-
-                                            {/* Subtitle Dedication */}
-                                            <span className="relative z-10 text-[10px] sm:text-xs font-bold tracking-widest uppercase text-amber-100 mt-1 drop-shadow-sm text-center">
-                                                Bapak Walikota Pekalongan
-                                            </span>
-                                            <span className="relative z-10 text-[9px] font-medium tracking-tight text-amber-200/80 mt-0.5">
-                                                Sentuh untuk Mengundi · [Spasi]
                                             </span>
                                         </div>
                                     </button>
