@@ -211,7 +211,7 @@ registerForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> =>
 register.form = registerForm
 
 /**
-* @see routes/web.php:7
+* @see routes/web.php:8
 * @route '/'
 */
 export const home = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -225,7 +225,7 @@ home.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see routes/web.php:7
+* @see routes/web.php:8
 * @route '/'
 */
 home.url = (options?: RouteQueryOptions) => {
@@ -233,7 +233,7 @@ home.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see routes/web.php:7
+* @see routes/web.php:8
 * @route '/'
 */
 home.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -242,7 +242,7 @@ home.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 
 /**
-* @see routes/web.php:7
+* @see routes/web.php:8
 * @route '/'
 */
 home.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -251,7 +251,7 @@ home.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
-* @see routes/web.php:7
+* @see routes/web.php:8
 * @route '/'
 */
 const homeForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -260,7 +260,7 @@ const homeForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 })
 
 /**
-* @see routes/web.php:7
+* @see routes/web.php:8
 * @route '/'
 */
 homeForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -269,7 +269,7 @@ homeForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 })
 
 /**
-* @see routes/web.php:7
+* @see routes/web.php:8
 * @route '/'
 */
 homeForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -285,7 +285,7 @@ homeForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 home.form = homeForm
 
 /**
-* @see routes/web.php:15
+* @see routes/web.php:16
 * @route '/welcome'
 */
 export const welcome = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -299,7 +299,7 @@ welcome.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see routes/web.php:15
+* @see routes/web.php:16
 * @route '/welcome'
 */
 welcome.url = (options?: RouteQueryOptions) => {
@@ -307,7 +307,7 @@ welcome.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see routes/web.php:15
+* @see routes/web.php:16
 * @route '/welcome'
 */
 welcome.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -316,7 +316,7 @@ welcome.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 
 /**
-* @see routes/web.php:15
+* @see routes/web.php:16
 * @route '/welcome'
 */
 welcome.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -325,7 +325,7 @@ welcome.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
-* @see routes/web.php:15
+* @see routes/web.php:16
 * @route '/welcome'
 */
 const welcomeForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -334,7 +334,7 @@ const welcomeForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> =>
 })
 
 /**
-* @see routes/web.php:15
+* @see routes/web.php:16
 * @route '/welcome'
 */
 welcomeForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -343,7 +343,7 @@ welcomeForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => (
 })
 
 /**
-* @see routes/web.php:15
+* @see routes/web.php:16
 * @route '/welcome'
 */
 welcomeForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -359,7 +359,7 @@ welcomeForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => 
 welcome.form = welcomeForm
 
 /**
-* @see routes/web.php:19
+* @see routes/web.php:20
 * @route '/operator'
 */
 export const operator = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -373,7 +373,7 @@ operator.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see routes/web.php:19
+* @see routes/web.php:20
 * @route '/operator'
 */
 operator.url = (options?: RouteQueryOptions) => {
@@ -381,7 +381,7 @@ operator.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see routes/web.php:19
+* @see routes/web.php:20
 * @route '/operator'
 */
 operator.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -390,7 +390,7 @@ operator.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 
 /**
-* @see routes/web.php:19
+* @see routes/web.php:20
 * @route '/operator'
 */
 operator.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -399,7 +399,7 @@ operator.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
-* @see routes/web.php:19
+* @see routes/web.php:20
 * @route '/operator'
 */
 const operatorForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -408,7 +408,7 @@ const operatorForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> =
 })
 
 /**
-* @see routes/web.php:19
+* @see routes/web.php:20
 * @route '/operator'
 */
 operatorForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -417,7 +417,7 @@ operatorForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => 
 })
 
 /**
-* @see routes/web.php:19
+* @see routes/web.php:20
 * @route '/operator'
 */
 operatorForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -433,7 +433,7 @@ operatorForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> =>
 operator.form = operatorForm
 
 /**
-* @see routes/web.php:36
+* @see routes/web.php:37
 * @route '/panduan'
 */
 export const panduan = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -447,7 +447,7 @@ panduan.definition = {
 } satisfies RouteDefinition<["get","head"]>
 
 /**
-* @see routes/web.php:36
+* @see routes/web.php:37
 * @route '/panduan'
 */
 panduan.url = (options?: RouteQueryOptions) => {
@@ -455,7 +455,7 @@ panduan.url = (options?: RouteQueryOptions) => {
 }
 
 /**
-* @see routes/web.php:36
+* @see routes/web.php:37
 * @route '/panduan'
 */
 panduan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -464,7 +464,7 @@ panduan.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 })
 
 /**
-* @see routes/web.php:36
+* @see routes/web.php:37
 * @route '/panduan'
 */
 panduan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -473,7 +473,7 @@ panduan.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 })
 
 /**
-* @see routes/web.php:36
+* @see routes/web.php:37
 * @route '/panduan'
 */
 const panduanForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -482,7 +482,7 @@ const panduanForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> =>
 })
 
 /**
-* @see routes/web.php:36
+* @see routes/web.php:37
 * @route '/panduan'
 */
 panduanForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -491,7 +491,7 @@ panduanForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => (
 })
 
 /**
-* @see routes/web.php:36
+* @see routes/web.php:37
 * @route '/panduan'
 */
 panduanForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -508,7 +508,7 @@ panduan.form = panduanForm
 
 /**
 * @see \App\Http\Controllers\StageController::stage
-* @see app/Http/Controllers/StageController.php:19
+* @see app/Http/Controllers/StageController.php:20
 * @route '/stage'
 */
 export const stage = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -523,7 +523,7 @@ stage.definition = {
 
 /**
 * @see \App\Http\Controllers\StageController::stage
-* @see app/Http/Controllers/StageController.php:19
+* @see app/Http/Controllers/StageController.php:20
 * @route '/stage'
 */
 stage.url = (options?: RouteQueryOptions) => {
@@ -532,7 +532,7 @@ stage.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\StageController::stage
-* @see app/Http/Controllers/StageController.php:19
+* @see app/Http/Controllers/StageController.php:20
 * @route '/stage'
 */
 stage.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -542,7 +542,7 @@ stage.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::stage
-* @see app/Http/Controllers/StageController.php:19
+* @see app/Http/Controllers/StageController.php:20
 * @route '/stage'
 */
 stage.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -552,7 +552,7 @@ stage.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::stage
-* @see app/Http/Controllers/StageController.php:19
+* @see app/Http/Controllers/StageController.php:20
 * @route '/stage'
 */
 const stageForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -562,7 +562,7 @@ const stageForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => (
 
 /**
 * @see \App\Http\Controllers\StageController::stage
-* @see app/Http/Controllers/StageController.php:19
+* @see app/Http/Controllers/StageController.php:20
 * @route '/stage'
 */
 stageForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -572,7 +572,7 @@ stageForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::stage
-* @see app/Http/Controllers/StageController.php:19
+* @see app/Http/Controllers/StageController.php:20
 * @route '/stage'
 */
 stageForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -586,3 +586,84 @@ stageForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 })
 
 stage.form = stageForm
+
+/**
+* @see \App\Http\Controllers\BeritaAcaraController::beritaAcara
+* @see app/Http/Controllers/BeritaAcaraController.php:16
+* @route '/berita-acara'
+*/
+export const beritaAcara = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: beritaAcara.url(options),
+    method: 'get',
+})
+
+beritaAcara.definition = {
+    methods: ["get","head"],
+    url: '/berita-acara',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\BeritaAcaraController::beritaAcara
+* @see app/Http/Controllers/BeritaAcaraController.php:16
+* @route '/berita-acara'
+*/
+beritaAcara.url = (options?: RouteQueryOptions) => {
+    return beritaAcara.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\BeritaAcaraController::beritaAcara
+* @see app/Http/Controllers/BeritaAcaraController.php:16
+* @route '/berita-acara'
+*/
+beritaAcara.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: beritaAcara.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\BeritaAcaraController::beritaAcara
+* @see app/Http/Controllers/BeritaAcaraController.php:16
+* @route '/berita-acara'
+*/
+beritaAcara.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: beritaAcara.url(options),
+    method: 'head',
+})
+
+/**
+* @see \App\Http\Controllers\BeritaAcaraController::beritaAcara
+* @see app/Http/Controllers/BeritaAcaraController.php:16
+* @route '/berita-acara'
+*/
+const beritaAcaraForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: beritaAcara.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\BeritaAcaraController::beritaAcara
+* @see app/Http/Controllers/BeritaAcaraController.php:16
+* @route '/berita-acara'
+*/
+beritaAcaraForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: beritaAcara.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\BeritaAcaraController::beritaAcara
+* @see app/Http/Controllers/BeritaAcaraController.php:16
+* @route '/berita-acara'
+*/
+beritaAcaraForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: beritaAcara.url({
+        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+            _method: 'HEAD',
+            ...(options?.query ?? options?.mergeQuery ?? {}),
+        }
+    }),
+    method: 'get',
+})
+
+beritaAcara.form = beritaAcaraForm

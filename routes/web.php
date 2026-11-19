@@ -41,6 +41,7 @@ Route::get('/panduan', function () {
 Route::get('/stage', [StageController::class, 'index'])->name('stage');
 Route::get('/stage/stream', [StageController::class, 'stream'])->name('stage.stream');
 Route::get('/stage/poll', [StageController::class, 'poll'])->name('stage.poll');
+Route::post('/stage/sync', [StageController::class, 'sync'])->name('stage.sync');
 
 Route::get('/berita-acara', [BeritaAcaraController::class, 'view'])->name('berita-acara');
 Route::get('/berita-acara/pdf', [BeritaAcaraController::class, 'downloadPdf'])->name('berita-acara.pdf');

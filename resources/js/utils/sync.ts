@@ -124,12 +124,12 @@ class DualScreenSync {
 
         // 3. Network broadcast for other devices on LAN (non-blocking)
         if (typeof window !== 'undefined') {
-            axios.post('/operator/sync', {
+            axios.post('/stage/sync', {
                 msg_id: message.msgId,
                 type: message.type,
                 payload: 'payload' in message ? message.payload : null,
             }).catch(() => {
-                // Ignore if not logged in as operator (e.g. stage ping)
+                // Ignore network error on heartbeat
             });
         }
     }

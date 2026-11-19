@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../wayfinder'
 /**
 * @see \App\Http\Controllers\StageController::stream
-* @see app/Http/Controllers/StageController.php:33
+* @see app/Http/Controllers/StageController.php:34
 * @route '/stage/stream'
 */
 export const stream = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ stream.definition = {
 
 /**
 * @see \App\Http\Controllers\StageController::stream
-* @see app/Http/Controllers/StageController.php:33
+* @see app/Http/Controllers/StageController.php:34
 * @route '/stage/stream'
 */
 stream.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ stream.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\StageController::stream
-* @see app/Http/Controllers/StageController.php:33
+* @see app/Http/Controllers/StageController.php:34
 * @route '/stage/stream'
 */
 stream.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -35,7 +35,7 @@ stream.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::stream
-* @see app/Http/Controllers/StageController.php:33
+* @see app/Http/Controllers/StageController.php:34
 * @route '/stage/stream'
 */
 stream.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -45,7 +45,7 @@ stream.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::stream
-* @see app/Http/Controllers/StageController.php:33
+* @see app/Http/Controllers/StageController.php:34
 * @route '/stage/stream'
 */
 const streamForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -55,7 +55,7 @@ const streamForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => 
 
 /**
 * @see \App\Http\Controllers\StageController::stream
-* @see app/Http/Controllers/StageController.php:33
+* @see app/Http/Controllers/StageController.php:34
 * @route '/stage/stream'
 */
 streamForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -65,7 +65,7 @@ streamForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::stream
-* @see app/Http/Controllers/StageController.php:33
+* @see app/Http/Controllers/StageController.php:34
 * @route '/stage/stream'
 */
 streamForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -82,7 +82,7 @@ stream.form = streamForm
 
 /**
 * @see \App\Http\Controllers\StageController::poll
-* @see app/Http/Controllers/StageController.php:93
+* @see app/Http/Controllers/StageController.php:97
 * @route '/stage/poll'
 */
 export const poll = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -97,7 +97,7 @@ poll.definition = {
 
 /**
 * @see \App\Http\Controllers\StageController::poll
-* @see app/Http/Controllers/StageController.php:93
+* @see app/Http/Controllers/StageController.php:97
 * @route '/stage/poll'
 */
 poll.url = (options?: RouteQueryOptions) => {
@@ -106,7 +106,7 @@ poll.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\StageController::poll
-* @see app/Http/Controllers/StageController.php:93
+* @see app/Http/Controllers/StageController.php:97
 * @route '/stage/poll'
 */
 poll.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -116,7 +116,7 @@ poll.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::poll
-* @see app/Http/Controllers/StageController.php:93
+* @see app/Http/Controllers/StageController.php:97
 * @route '/stage/poll'
 */
 poll.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -126,7 +126,7 @@ poll.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::poll
-* @see app/Http/Controllers/StageController.php:93
+* @see app/Http/Controllers/StageController.php:97
 * @route '/stage/poll'
 */
 const pollForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -136,7 +136,7 @@ const pollForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::poll
-* @see app/Http/Controllers/StageController.php:93
+* @see app/Http/Controllers/StageController.php:97
 * @route '/stage/poll'
 */
 pollForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -146,7 +146,7 @@ pollForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::poll
-* @see app/Http/Controllers/StageController.php:93
+* @see app/Http/Controllers/StageController.php:97
 * @route '/stage/poll'
 */
 pollForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -161,9 +161,66 @@ pollForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 poll.form = pollForm
 
+/**
+* @see \App\Http\Controllers\StageController::sync
+* @see app/Http/Controllers/StageController.php:116
+* @route '/stage/sync'
+*/
+export const sync = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: sync.url(options),
+    method: 'post',
+})
+
+sync.definition = {
+    methods: ["post"],
+    url: '/stage/sync',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\StageController::sync
+* @see app/Http/Controllers/StageController.php:116
+* @route '/stage/sync'
+*/
+sync.url = (options?: RouteQueryOptions) => {
+    return sync.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\StageController::sync
+* @see app/Http/Controllers/StageController.php:116
+* @route '/stage/sync'
+*/
+sync.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: sync.url(options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\StageController::sync
+* @see app/Http/Controllers/StageController.php:116
+* @route '/stage/sync'
+*/
+const syncForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: sync.url(options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\StageController::sync
+* @see app/Http/Controllers/StageController.php:116
+* @route '/stage/sync'
+*/
+syncForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: sync.url(options),
+    method: 'post',
+})
+
+sync.form = syncForm
+
 const stage = {
     stream: Object.assign(stream, stream),
     poll: Object.assign(poll, poll),
+    sync: Object.assign(sync, sync),
 }
 
 export default stage

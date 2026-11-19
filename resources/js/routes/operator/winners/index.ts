@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\OperatorController::bastGlobal
-* @see app/Http/Controllers/OperatorController.php:356
+* @see app/Http/Controllers/OperatorController.php:398
 * @route '/operator/winners-bast-global'
 */
 export const bastGlobal = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ bastGlobal.definition = {
 
 /**
 * @see \App\Http\Controllers\OperatorController::bastGlobal
-* @see app/Http/Controllers/OperatorController.php:356
+* @see app/Http/Controllers/OperatorController.php:398
 * @route '/operator/winners-bast-global'
 */
 bastGlobal.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ bastGlobal.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\OperatorController::bastGlobal
-* @see app/Http/Controllers/OperatorController.php:356
+* @see app/Http/Controllers/OperatorController.php:398
 * @route '/operator/winners-bast-global'
 */
 bastGlobal.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -35,7 +35,7 @@ bastGlobal.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\OperatorController::bastGlobal
-* @see app/Http/Controllers/OperatorController.php:356
+* @see app/Http/Controllers/OperatorController.php:398
 * @route '/operator/winners-bast-global'
 */
 bastGlobal.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -45,7 +45,7 @@ bastGlobal.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\OperatorController::bastGlobal
-* @see app/Http/Controllers/OperatorController.php:356
+* @see app/Http/Controllers/OperatorController.php:398
 * @route '/operator/winners-bast-global'
 */
 const bastGlobalForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -55,7 +55,7 @@ const bastGlobalForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'>
 
 /**
 * @see \App\Http\Controllers\OperatorController::bastGlobal
-* @see app/Http/Controllers/OperatorController.php:356
+* @see app/Http/Controllers/OperatorController.php:398
 * @route '/operator/winners-bast-global'
 */
 bastGlobalForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -65,7 +65,7 @@ bastGlobalForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> =
 
 /**
 * @see \App\Http\Controllers\OperatorController::bastGlobal
-* @see app/Http/Controllers/OperatorController.php:356
+* @see app/Http/Controllers/OperatorController.php:398
 * @route '/operator/winners-bast-global'
 */
 bastGlobalForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

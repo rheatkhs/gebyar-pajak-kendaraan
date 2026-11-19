@@ -7,6 +7,7 @@ use App\Models\StageSyncEvent;
 use App\Models\Winner;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -33,6 +34,9 @@ class StageController extends Controller
     public function stream(Request $request): StreamedResponse
     {
         $lastEventId = (int) ($request->header('Last-Event-ID', $request->query('last_id', 0)));
+        if ($lastEventId <= 0) {
+            $lastEventId = (int) (StageSyncEvent::max('id') ?? 0);
+        }
 
         return response()->stream(function () use ($lastEventId) {
             $currentId = $lastEventId;
@@ -103,6 +107,32 @@ class StageController extends Controller
             'success' => true,
             'events' => $events,
             'last_id' => $events->last()?->id ?? $lastId,
+        ]);
+    }
+
+    /**
+     * Broadcast a synchronization event across LAN for stage displays.
+     */
+    public function sync(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'msg_id' => 'nullable|string|max:64',
+            'type' => 'required|string|max:64',
+            'payload' => 'nullable|array',
+        ]);
+
+        $event = StageSyncEvent::create([
+            'msg_id' => $validated['msg_id'] ?? (string) Str::uuid(),
+            'type' => $validated['type'],
+            'payload' => $validated['payload'] ?? null,
+        ]);
+
+        // Keep table lightweight by purging events older than 1 hour
+        StageSyncEvent::where('created_at', '<', now()->subHours(1))->delete();
+
+        return response()->json([
+            'success' => true,
+            'event' => $event,
         ]);
     }
 }

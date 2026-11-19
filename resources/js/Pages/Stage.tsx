@@ -133,6 +133,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
             type: 'STOP_ROLL',
             payload: {
                 candidate: candidateToLock,
+                prize: activePrize || undefined,
             },
         });
     };
@@ -195,7 +196,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
 
     const startSlotRoll = (target: Participant, pool: Participant[]) => {
         targetCandidateRef.current = target;
-        samplePoolRef.current = pool;
+        samplePoolRef.current = Array.isArray(pool) ? pool : [];
         setIsRolling(true);
         setIsDecelerating(false);
         if (decelTimeoutRef.current) {
@@ -209,20 +210,28 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
 
         rollIntervalRef.current = window.setInterval(() => {
             tickCounter++;
-            const poolSize = samplePoolRef.current.length;
-            if (poolSize > 0) {
-                const randomPick = samplePoolRef.current[Math.floor(Math.random() * poolSize)];
-                const randomDigit = Math.floor(1000 + Math.random() * 9000);
-                const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-                const randSuffixLen = Math.random() > 0.3 ? 2 : (Math.random() > 0.5 ? 3 : 1);
-                let randSuffix = '';
-                for (let i = 0; i < randSuffixLen; i++) {
-                    randSuffix += letters[Math.floor(Math.random() * 26)];
-                }
-                setDisplayedTnkb(tickCounter % 3 === 0 ? formatTnkb(randomPick.tnkb) : `G ${randomDigit} ${randSuffix}`);
+            const poolList = samplePoolRef.current || [];
+            const randomDigit = Math.floor(1000 + Math.random() * 9000);
+            const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const randSuffixLen = Math.random() > 0.3 ? 2 : (Math.random() > 0.5 ? 3 : 1);
+            let randSuffix = '';
+            for (let i = 0; i < randSuffixLen; i++) {
+                randSuffix += letters[Math.floor(Math.random() * 26)];
             }
+
+            if (poolList.length > 0 && tickCounter % 3 === 0) {
+                const randomPick = poolList[Math.floor(Math.random() * poolList.length)];
+                setDisplayedTnkb(formatTnkb(randomPick.tnkb));
+            } else {
+                setDisplayedTnkb(`G ${randomDigit} ${randSuffix}`);
+            }
+
             if (tickCounter % 2 === 0) {
-                sound.playTick(1.0 + (tickCounter % 5) * 0.1);
+                try {
+                    sound.playTick(1.0 + (tickCounter % 5) * 0.1);
+                } catch {
+                    // Audio Autoplay policy fallback
+                }
             }
         }, 45);
     };
@@ -253,14 +262,22 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                 setLockedCandidate(finalCandidate);
                 setIsDecelerating(false);
 
-                sound.stopDrumroll();
-                sound.playLockChime();
+                try {
+                    sound.stopDrumroll();
+                    sound.playLockChime();
+                } catch {
+                    // Audio Autoplay policy fallback
+                }
                 decelTimeoutRef.current = null;
                 return;
             }
 
-            const pitchMultiplier = Math.max(0.65, 1.25 - (stepIndex / totalSteps) * 0.55);
-            sound.playTick(pitchMultiplier);
+            try {
+                const pitchMultiplier = Math.max(0.65, 1.25 - (stepIndex / totalSteps) * 0.55);
+                sound.playTick(pitchMultiplier);
+            } catch {
+                // Audio Autoplay policy fallback
+            }
 
             const pool = samplePoolRef.current;
             const randomPick = pool.length > 0 ? pool[Math.floor(Math.random() * pool.length)] : null;
@@ -311,12 +328,22 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                 setDisplayedNama('SIAP PENGUNDIAN');
                 setDisplayedAlamat('KOTA PEKALONGAN');
             } else if (msg.type === 'START_ROLL') {
-                setActivePrize(msg.payload.prize);
-                targetCandidateRef.current = msg.payload.candidate;
-                sound.startDrumroll();
-                startSlotRoll(msg.payload.candidate, msg.payload.samplePool);
+                if (msg.payload.prize) {
+                    setActivePrize(msg.payload.prize);
+                }
+                if (msg.payload.candidate) {
+                    targetCandidateRef.current = msg.payload.candidate;
+                    try {
+                        sound.startDrumroll();
+                    } catch {
+                        // Audio Autoplay policy fallback
+                    }
+                    startSlotRoll(msg.payload.candidate, msg.payload.samplePool || []);
+                }
             } else if (msg.type === 'STOP_ROLL') {
-                stopSlotRoll(msg.payload.candidate);
+                if (msg.payload.candidate) {
+                    stopSlotRoll(msg.payload.candidate);
+                }
             } else if (msg.type === 'CONFIRM_WINNER') {
                 const win = msg.payload.winner;
                 setConfirmedWinner(win);

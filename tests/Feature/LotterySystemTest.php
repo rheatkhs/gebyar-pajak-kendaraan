@@ -364,4 +364,35 @@ class LotterySystemTest extends TestCase
             @unlink($tempCsv);
         }
     }
+
+    public function test_stage_sync_broadcasts_events_publicly(): void
+    {
+        $response = $this->postJson('/stage/sync', [
+            'type' => 'STOP_ROLL',
+            'msg_id' => 'test-sync-msg-123',
+            'payload' => [
+                'candidate' => [
+                    'id' => 999,
+                    'tnkb' => 'G 9999 XX',
+                ],
+            ],
+        ]);
+
+        $response->assertOk()
+            ->assertJsonPath('success', true)
+            ->assertJsonPath('event.type', 'STOP_ROLL')
+            ->assertJsonPath('event.msg_id', 'test-sync-msg-123');
+
+        $this->assertDatabaseHas('stage_sync_events', [
+            'msg_id' => 'test-sync-msg-123',
+            'type' => 'STOP_ROLL',
+        ]);
+    }
+
+    public function test_stage_poll_endpoint(): void
+    {
+        $response = $this->getJson('/stage/poll');
+        $response->assertOk()
+            ->assertJsonPath('success', true);
+    }
 }
