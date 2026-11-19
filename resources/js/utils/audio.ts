@@ -111,6 +111,50 @@ class SoundEngine {
         runHit();
     }
 
+    /**
+     * Ceremonial launch sound / deep sub-bass boom with golden sparkle shimmer.
+     */
+    public playCeremonialLaunch() {
+        if (this.isMuted) return;
+        const ctx = this.getContext();
+        if (!ctx) return;
+
+        try {
+            // Sub-bass ceremonial impact boom
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(150, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(35, ctx.currentTime + 0.6);
+
+            gain.gain.setValueAtTime(0.5, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start();
+            osc.stop(ctx.currentTime + 0.85);
+
+            // Shimmer resonance chord
+            [440, 554.37, 659.25, 880].forEach((freq, idx) => {
+                const sOsc = ctx.createOscillator();
+                const sGain = ctx.createGain();
+                sOsc.type = 'triangle';
+                sOsc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.04);
+                sGain.gain.setValueAtTime(0.12, ctx.currentTime + idx * 0.04);
+                sGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.7);
+                sOsc.connect(sGain);
+                sGain.connect(ctx.destination);
+                sOsc.start(ctx.currentTime + idx * 0.04);
+                sOsc.stop(ctx.currentTime + 0.75);
+            });
+        } catch {
+            // ignore audio context restrictions
+        }
+    }
+
     public stopDrumroll() {
         if (this.drumrollTimer !== null) {
             clearTimeout(this.drumrollTimer);
