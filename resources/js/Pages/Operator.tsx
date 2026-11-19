@@ -121,6 +121,8 @@ export default function Operator({
 
     // Keep sync with stage
     useEffect(() => {
+        sync.connectSSE();
+
         let pongTimeout: number | undefined;
 
         const unsubscribe = sync.subscribe((msg: BroadcastMessage) => {
@@ -129,17 +131,85 @@ export default function Operator({
                 clearTimeout(pongTimeout);
                 pongTimeout = window.setTimeout(() => {
                     setStageConnected(false);
-                }, 6000);
+                }, 10000);
+            } else if (msg.type === 'START_ROLL') {
+                setIsRolling(true);
+                if (msg.payload.prize) {
+                    setSelectedPrize(msg.payload.prize);
+                }
+                if (msg.payload.candidate) {
+                    setCurrentCandidate(msg.payload.candidate);
+                }
+                if (msg.payload.samplePool) {
+                    setCurrentSamplePool(msg.payload.samplePool);
+                }
+                if (msg.payload.auditSignature) {
+                    setCurrentAuditSignature(msg.payload.auditSignature);
+                }
+                try {
+                    sound.startDrumroll();
+                } catch {
+                    // Audio Autoplay policy fallback
+                }
+            } else if (msg.type === 'STOP_ROLL') {
+                setIsRolling(false);
+                try {
+                    sound.stopDrumroll();
+                    sound.playLockChime();
+                } catch {
+                    // Audio Autoplay policy fallback
+                }
+                if (msg.payload.candidate) {
+                    setCurrentCandidate(msg.payload.candidate);
+                }
+                if (msg.payload.prize) {
+                    setSelectedPrize(msg.payload.prize);
+                }
+                showToast(`Pemenang sementara terkunci: ${msg.payload.candidate?.tnkb || 'Pemenang'}`);
+            } else if (msg.type === 'CONFIRM_WINNER') {
+                setIsRolling(false);
+                setCurrentCandidate(null);
+                setCurrentAuditSignature('');
+                const confirmed = msg.payload.winner;
+                setRecentWinners((prev) => {
+                    if (prev.some((w) => w.id === confirmed.id)) return prev;
+                    return [confirmed, ...prev];
+                });
+                setPrizes((prev) =>
+                    prev.map((p) =>
+                        p.id === confirmed.prize_id
+                            ? { ...p, remaining_quantity: Math.max(0, p.remaining_quantity - 1) }
+                            : p
+                    )
+                );
+            } else if (msg.type === 'CANCEL_WINNER') {
+                setRecentWinners((prev) => prev.filter((w) => w.id !== msg.payload.winnerId));
+            } else if (msg.type === 'RESET_DISPLAY') {
+                setIsRolling(false);
+                setCurrentCandidate(null);
+                setCurrentAuditSignature('');
+                try {
+                    sound.stopDrumroll();
+                } catch {
+                    // Audio Autoplay policy fallback
+                }
+            } else if (msg.type === 'SELECT_PRIZE') {
+                if (!isRolling) {
+                    setSelectedPrize(msg.payload.prize);
+                    setCurrentCandidate(null);
+                    setCurrentAuditSignature('');
+                }
             }
         });
 
         const pingInterval = setInterval(() => {
             sync.send({ type: 'STAGE_PING', payload: { timestamp: Date.now() } });
-        }, 3000);
+        }, 5000);
 
         sync.send({ type: 'STAGE_PING', payload: { timestamp: Date.now() } });
 
         return () => {
+            sync.disconnectSSE();
             unsubscribe();
             clearInterval(pingInterval);
             clearTimeout(pongTimeout);

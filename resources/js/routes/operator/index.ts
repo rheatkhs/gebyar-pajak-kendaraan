@@ -253,7 +253,7 @@ importMethod.form = importMethodForm
 
 /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
-* @see app/Http/Controllers/OperatorController.php:282
+* @see app/Http/Controllers/OperatorController.php:324
 * @route '/operator/reset-winners'
 */
 export const resetWinners = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -268,7 +268,7 @@ resetWinners.definition = {
 
 /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
-* @see app/Http/Controllers/OperatorController.php:282
+* @see app/Http/Controllers/OperatorController.php:324
 * @route '/operator/reset-winners'
 */
 resetWinners.url = (options?: RouteQueryOptions) => {
@@ -277,7 +277,7 @@ resetWinners.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
-* @see app/Http/Controllers/OperatorController.php:282
+* @see app/Http/Controllers/OperatorController.php:324
 * @route '/operator/reset-winners'
 */
 resetWinners.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -287,7 +287,7 @@ resetWinners.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
-* @see app/Http/Controllers/OperatorController.php:282
+* @see app/Http/Controllers/OperatorController.php:324
 * @route '/operator/reset-winners'
 */
 const resetWinnersForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -297,7 +297,7 @@ const resetWinnersForm = (options?: RouteQueryOptions): RouteFormDefinition<'pos
 
 /**
 * @see \App\Http\Controllers\OperatorController::resetWinners
-* @see app/Http/Controllers/OperatorController.php:282
+* @see app/Http/Controllers/OperatorController.php:324
 * @route '/operator/reset-winners'
 */
 resetWinnersForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -309,7 +309,7 @@ resetWinners.form = resetWinnersForm
 
 /**
 * @see \App\Http\Controllers\OperatorController::sync
-* @see app/Http/Controllers/OperatorController.php:312
+* @see app/Http/Controllers/OperatorController.php:354
 * @route '/operator/sync'
 */
 export const sync = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -324,7 +324,7 @@ sync.definition = {
 
 /**
 * @see \App\Http\Controllers\OperatorController::sync
-* @see app/Http/Controllers/OperatorController.php:312
+* @see app/Http/Controllers/OperatorController.php:354
 * @route '/operator/sync'
 */
 sync.url = (options?: RouteQueryOptions) => {
@@ -333,7 +333,7 @@ sync.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\OperatorController::sync
-* @see app/Http/Controllers/OperatorController.php:312
+* @see app/Http/Controllers/OperatorController.php:354
 * @route '/operator/sync'
 */
 sync.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -343,7 +343,7 @@ sync.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\OperatorController::sync
-* @see app/Http/Controllers/OperatorController.php:312
+* @see app/Http/Controllers/OperatorController.php:354
 * @route '/operator/sync'
 */
 const syncForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -353,7 +353,7 @@ const syncForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => (
 
 /**
 * @see \App\Http\Controllers\OperatorController::sync
-* @see app/Http/Controllers/OperatorController.php:312
+* @see app/Http/Controllers/OperatorController.php:354
 * @route '/operator/sync'
 */
 syncForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
