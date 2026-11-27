@@ -508,7 +508,7 @@ panduan.form = panduanForm
 
 /**
 * @see \App\Http\Controllers\StageController::stage
-* @see app/Http/Controllers/StageController.php:20
+* @see app/Http/Controllers/StageController.php:27
 * @route '/stage'
 */
 export const stage = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -523,7 +523,7 @@ stage.definition = {
 
 /**
 * @see \App\Http\Controllers\StageController::stage
-* @see app/Http/Controllers/StageController.php:20
+* @see app/Http/Controllers/StageController.php:27
 * @route '/stage'
 */
 stage.url = (options?: RouteQueryOptions) => {
@@ -532,7 +532,7 @@ stage.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\StageController::stage
-* @see app/Http/Controllers/StageController.php:20
+* @see app/Http/Controllers/StageController.php:27
 * @route '/stage'
 */
 stage.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -542,7 +542,7 @@ stage.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::stage
-* @see app/Http/Controllers/StageController.php:20
+* @see app/Http/Controllers/StageController.php:27
 * @route '/stage'
 */
 stage.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -552,7 +552,7 @@ stage.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::stage
-* @see app/Http/Controllers/StageController.php:20
+* @see app/Http/Controllers/StageController.php:27
 * @route '/stage'
 */
 const stageForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -562,7 +562,7 @@ const stageForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => (
 
 /**
 * @see \App\Http\Controllers\StageController::stage
-* @see app/Http/Controllers/StageController.php:20
+* @see app/Http/Controllers/StageController.php:27
 * @route '/stage'
 */
 stageForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -572,7 +572,7 @@ stageForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::stage
-* @see app/Http/Controllers/StageController.php:20
+* @see app/Http/Controllers/StageController.php:27
 * @route '/stage'
 */
 stageForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
