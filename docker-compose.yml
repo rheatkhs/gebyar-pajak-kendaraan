@@ -11,6 +11,8 @@ services:
     volumes:
       - .:/var/www/html
     environment:
+      TZ: Asia/Jakarta
+      APP_TIMEZONE: Asia/Jakarta
       APP_ENV: local
       APP_DEBUG: true
       DB_CONNECTION: sqlite
