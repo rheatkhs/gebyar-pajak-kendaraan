@@ -112,6 +112,7 @@ void createInertiaApp({
         switch (true) {
             case lower === 'welcome':
             case lower === 'stage':
+            case lower === 'stagewinners':
             case lower === 'operator':
             case lower === 'dashboard':
             case lower === 'panduan':

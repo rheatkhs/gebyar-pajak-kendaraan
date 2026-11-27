@@ -39,6 +39,7 @@ Route::get('/panduan', function () {
 })->name('panduan');
 
 Route::get('/stage', [StageController::class, 'index'])->name('stage');
+Route::get('/stage/winners', [StageController::class, 'winners'])->name('stage.winners');
 Route::get('/stage/stream', [StageController::class, 'stream'])->name('stage.stream');
 Route::get('/stage/poll', [StageController::class, 'poll'])->name('stage.poll');
 Route::post('/stage/sync', [StageController::class, 'sync'])->name('stage.sync');

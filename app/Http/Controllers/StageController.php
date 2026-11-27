@@ -36,6 +36,23 @@ class StageController extends Controller
     }
 
     /**
+     * Display Public Audience Confirmed Winners List (ordered by drawn_at DESC).
+     */
+    public function winners(): Response
+    {
+        $prizes = Prize::where('is_active', true)->orderBy('order_num')->get();
+        $confirmedWinners = Winner::with('prize')
+            ->orderByDesc('drawn_at')
+            ->orderByDesc('id')
+            ->get();
+
+        return Inertia::render('StageWinners', [
+            'prizes' => $prizes,
+            'confirmedWinners' => $confirmedWinners,
+        ]);
+    }
+
+    /**
      * Stream real-time lottery events to Stage display via Server-Sent Events (SSE).
      */
     public function stream(Request $request): StreamedResponse

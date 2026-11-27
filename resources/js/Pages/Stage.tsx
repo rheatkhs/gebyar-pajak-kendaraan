@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Head } from '@inertiajs/react';
+import { Head, router } from '@inertiajs/react';
 import confetti from 'canvas-confetti';
 import axios from 'axios';
 import { 
@@ -182,21 +182,16 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                 setActivePrize((prev) =>
                     prev ? { ...prev, remaining_quantity: Math.max(0, prev.remaining_quantity - 1) } : null
                 );
-                setConfirmedWinner(newWinner);
-                setShowCelebration(true);
                 setWinners((prev) => [newWinner, ...prev]);
 
-                try {
-                    sound.playFanfare();
-                } catch {
-                    // Audio Autoplay policy fallback
-                }
-                triggerBigCelebration();
-
+                // Broadcast confirmed winner to /stage/winners and /admin/operator in real-time
                 sync.send({
                     type: 'CONFIRM_WINNER',
                     payload: { winner: newWinner },
                 });
+
+                // Redirect to the public audience winners table
+                router.visit('/stage/winners');
             }
         } catch (err: unknown) {
             console.error('Stage confirm failed:', err);
@@ -285,6 +280,30 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
         };
     };
 
+    const triggerStopRevealConfetti = () => {
+        fireCelebrationConfetti();
+        // Side cannon bursts for immediate festive stage effect on stop
+        confetti({
+            particleCount: 80,
+            angle: 60,
+            spread: 65,
+            origin: { x: 0.05, y: 0.65 },
+            colors: ['#f59e0b', '#fbbf24', '#10b981', '#ef4444', '#3b82f6'],
+            zIndex: 9999,
+        });
+        confetti({
+            particleCount: 80,
+            angle: 120,
+            spread: 65,
+            origin: { x: 0.95, y: 0.65 },
+            colors: ['#f59e0b', '#fbbf24', '#10b981', '#ef4444', '#3b82f6'],
+            zIndex: 9999,
+        });
+        setTimeout(() => {
+            fireCelebrationConfetti();
+        }, 650);
+    };
+
     const startSlotRoll = (target: Participant, pool: Participant[]) => {
         targetCandidateRef.current = target;
         samplePoolRef.current = Array.isArray(pool) ? pool : [];
@@ -338,6 +357,8 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
         } catch {
             // Audio Autoplay policy fallback
         }
+
+        triggerStopRevealConfetti();
     };
 
     useEffect(() => {
@@ -379,8 +400,6 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                 }
             } else if (msg.type === 'CONFIRM_WINNER') {
                 const win = msg.payload.winner;
-                setConfirmedWinner(win);
-                setShowCelebration(true);
                 setWinners(prev => [win, ...prev]);
                 setPrizes(prev =>
                     prev.map(p =>
@@ -394,8 +413,13 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                         ? { ...prev, remaining_quantity: Math.max(0, prev.remaining_quantity - 1) }
                         : prev
                 );
-                sound.playFanfare();
-                triggerBigCelebration();
+                setLockedCandidate(null);
+                setConfirmedWinner(null);
+                setShowCelebration(false);
+                auditSignatureRef.current = '';
+                setDisplayedTnkb('G ---- --');
+                setDisplayedNama('SIAP PENGUNDIAN');
+                setDisplayedAlamat('KOTA PEKALONGAN');
             } else if (msg.type === 'CANCEL_WINNER') {
                 setWinners(prev => prev.filter(w => w.id !== msg.payload.winnerId));
                 setShowCelebration(false);
@@ -449,7 +473,13 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
     }, [showCelebration, isRolling, activePrize, lockedCandidate, confirmedWinner, confirmingStage]);
 
     return (
-        <div className="h-dvh max-h-dvh w-full bg-slate-50 text-slate-950 flex flex-col justify-between px-6 py-6 sm:px-10 sm:py-8 md:px-14 md:py-10 select-none font-sans overflow-hidden relative selection:bg-amber-400 selection:text-slate-950">
+        <div
+            className={`h-dvh max-h-dvh w-full text-slate-950 flex flex-col justify-between px-6 py-6 sm:px-10 sm:py-8 md:px-14 md:py-10 select-none font-sans overflow-hidden relative selection:bg-amber-400 selection:text-slate-950 transition-colors duration-300 ${
+                lockedCandidate
+                    ? 'bg-amber-50/40 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-amber-100/75 via-slate-50 to-slate-100'
+                    : 'bg-slate-50'
+            }`}
+        >
             <Head title="Layar Undian - Gebyar Pajak Kendaraan Bermotor Kota Pekalongan" />
 
             {/* Subtle Architectural Background Grid & Surface Depth */}
@@ -463,8 +493,13 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
             <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-white via-white/80 to-transparent pointer-events-none" />
             <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-slate-100/90 to-transparent pointer-events-none" />
 
+            {/* Festive Ambient Spotlight When Stopped on Winner Candidate */}
+            {lockedCandidate && (
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-amber-400/20 rounded-full blur-3xl pointer-events-none animate-pulse" />
+            )}
+
             {/* Central Stage Showcase Display */}
-            <main className="relative z-10 flex-1 flex flex-col items-center justify-between max-w-5xl mx-auto w-full my-auto py-2 sm:py-4 max-h-[800px]">
+            <main className="relative z-10 flex-1 flex flex-col items-center justify-between max-w-5xl mx-auto w-full my-auto py-2 sm:py-4 max-h-[820px]">
                 
                 {/* 1. Primary Focal Point: Event Header & Active Prize Title */}
                 <header className="text-center space-y-2 shrink-0">
@@ -479,12 +514,12 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                 {/* 2. Centerpiece Artifact: Authentic Indonesian License Plate (TNKB Plaque) */}
                 <section className="w-full max-w-3xl flex flex-col items-center justify-center shrink-0 my-auto py-2">
                     <div
-                        className={`w-full rounded-2xl sm:rounded-3xl p-2 sm:p-2.5 transition-all duration-200 bg-[#0B0F17] shadow-[0_24px_48px_-12px_rgba(15,23,42,0.32),0_4px_12px_-2px_rgba(15,23,42,0.18)] ${
+                        className={`w-full rounded-2xl sm:rounded-3xl p-2 sm:p-2.5 transition-all duration-200 bg-[#0B0F17] ${
                             isRolling
-                                ? 'ring-4 ring-amber-400/50 scale-[1.01]'
+                                ? 'ring-4 ring-amber-400/50 scale-[1.01] shadow-[0_24px_48px_-12px_rgba(15,23,42,0.32)]'
                                 : lockedCandidate
-                                ? 'ring-4 ring-emerald-500/40'
-                                : 'ring-1 ring-slate-900/10'
+                                ? 'ring-8 ring-amber-400/35 scale-[1.02] shadow-[0_28px_60px_-12px_rgba(245,158,11,0.45),0_4px_16px_-2px_rgba(15,23,42,0.25)]'
+                                : 'ring-1 ring-slate-900/10 shadow-[0_24px_48px_-12px_rgba(15,23,42,0.32),0_4px_12px_-2px_rgba(15,23,42,0.18)]'
                         }`}
                     >
                         {/* Inner Embossed Aluminum Rim */}
@@ -493,7 +528,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                                 isRolling
                                     ? 'border-amber-400 bg-[#0F1420] text-amber-300'
                                     : lockedCandidate
-                                    ? 'border-emerald-400 bg-[#0A1412] text-white'
+                                    ? 'border-amber-400 bg-[#0F1420] text-amber-300'
                                     : 'border-white/85 bg-[#0B0F17] text-white'
                             }`}
                         >
@@ -521,13 +556,13 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
 
                 {/* 3. Candidate Readout & Stage Action Buttons */}
                 <footer className="w-full max-w-3xl flex flex-col items-center justify-center text-center gap-4 shrink-0 min-h-[88px]">
-                    {/* Locked Candidate Details */}
+                    {/* Locked Candidate Details (Festive Winner Showcase Card) */}
                     {lockedCandidate && (
-                        <div className="w-full max-w-2xl rounded-2xl bg-white border border-slate-200/90 shadow-[0_12px_28px_-8px_rgba(15,23,42,0.08)] px-6 py-4 text-center space-y-1 animate-fadeIn">
-                            <div className="text-xl sm:text-2xl md:text-3xl font-black text-slate-950 tracking-tight leading-snug line-clamp-1">
+                        <div className="w-full max-w-2xl rounded-2xl bg-white border-2 border-amber-400 shadow-[0_20px_50px_-12px_rgba(245,158,11,0.3)] ring-4 ring-amber-400/15 px-6 py-4 sm:py-5 text-center space-y-1 animate-fadeIn">
+                            <div className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-950 tracking-tight leading-snug line-clamp-1">
                                 {lockedCandidate.nama_pemilik}
                             </div>
-                            <div className="text-xs sm:text-sm md:text-base font-semibold text-slate-600 uppercase tracking-wide line-clamp-1">
+                            <div className="text-xs sm:text-sm md:text-base font-bold text-slate-600 uppercase tracking-wide line-clamp-1">
                                 {lockedCandidate.alamat}
                             </div>
                         </div>

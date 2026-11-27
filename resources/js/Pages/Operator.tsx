@@ -146,19 +146,8 @@ export default function Operator({
                 if (msg.payload.auditSignature) {
                     setCurrentAuditSignature(msg.payload.auditSignature);
                 }
-                try {
-                    sound.startDrumroll();
-                } catch {
-                    // Audio Autoplay policy fallback
-                }
             } else if (msg.type === 'STOP_ROLL') {
                 setIsRolling(false);
-                try {
-                    sound.stopDrumroll();
-                    sound.playLockChime();
-                } catch {
-                    // Audio Autoplay policy fallback
-                }
                 if (msg.payload.candidate) {
                     setCurrentCandidate(msg.payload.candidate);
                 }
@@ -262,7 +251,6 @@ export default function Operator({
                 setCurrentSamplePool(drawData.sample_pool);
                 setIsRolling(true);
 
-                sound.startDrumroll();
                 sync.send({
                     type: 'START_ROLL',
                     payload: {
@@ -290,8 +278,6 @@ export default function Operator({
         if (!isRolling || !currentCandidate || !selectedPrize) return;
 
         setIsRolling(false);
-        sound.stopDrumroll();
-        sound.playLockChime();
 
         sync.send({
             type: 'STOP_ROLL',
@@ -356,7 +342,6 @@ export default function Operator({
 
                 setRecentWinners(prev => [newWinner, ...prev]);
 
-                sound.playFanfare();
                 sync.send({
                     type: 'CONFIRM_WINNER',
                     payload: { winner: newWinner },

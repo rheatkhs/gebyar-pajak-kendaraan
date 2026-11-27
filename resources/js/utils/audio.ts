@@ -8,6 +8,35 @@ class SoundEngine {
     private ctx: AudioContext | null = null;
     private isMuted: boolean = false;
     private drumrollTimer: number | null = null;
+    private rollAudio: HTMLAudioElement | null = null;
+    private stopAudio: HTMLAudioElement | null = null;
+    private fanfareAudio: HTMLAudioElement | null = null;
+    private rollFadeTimer: number | null = null;
+
+    constructor() {
+        if (typeof window !== 'undefined') {
+            this.initAudioElements();
+        }
+    }
+
+    private initAudioElements() {
+        try {
+            this.rollAudio = new Audio('/audio/roll-loop.mp3?v=6');
+            this.rollAudio.loop = true;
+            this.rollAudio.preload = 'auto';
+            this.rollAudio.volume = 0.55;
+
+            this.stopAudio = new Audio('/audio/roll-stop.mp3?v=6');
+            this.stopAudio.preload = 'auto';
+            this.stopAudio.volume = 1.0;
+
+            this.fanfareAudio = new Audio('/audio/winner-fanfare.mp3?v=6');
+            this.fanfareAudio.preload = 'auto';
+            this.fanfareAudio.volume = 1.0;
+        } catch {
+            // Fallback to Web Audio synthesizer if HTMLAudioElement is unavailable
+        }
+    }
 
     private getContext(): AudioContext | null {
         if (typeof window === 'undefined') return null;
@@ -27,8 +56,22 @@ class SoundEngine {
         this.isMuted = !this.isMuted;
         if (this.isMuted) {
             this.stopDrumroll();
+            this.stopAllAudioElements();
         }
         return this.isMuted;
+    }
+
+    private stopAllAudioElements() {
+        [this.rollAudio, this.stopAudio, this.fanfareAudio].forEach((audio) => {
+            if (audio) {
+                try {
+                    audio.pause();
+                    audio.currentTime = 0;
+                } catch {
+                    // ignore
+                }
+            }
+        });
     }
 
     public getMuted(): boolean {
@@ -36,10 +79,12 @@ class SoundEngine {
     }
 
     /**
-     * Mechanical reel tick sound.
+     * Mechanical reel tick sound (used only if drumroll MP3 is not actively playing).
      */
     public playTick(pitchMultiplier: number = 1.0) {
         if (this.isMuted) return;
+        if (this.rollAudio && !this.rollAudio.paused) return;
+
         const ctx = this.getContext();
         if (!ctx) return;
 
@@ -61,12 +106,49 @@ class SoundEngine {
     }
 
     /**
-     * Tension drumroll with rapid snare bursts that build up.
+     * Plays the looping drumroll MP3 extracted from YouTube (HaRvhg-R9QQ).
      */
     public startDrumroll() {
         if (this.isMuted) return;
         this.stopDrumroll();
 
+        if (!this.rollAudio && typeof window !== 'undefined') {
+            this.initAudioElements();
+        }
+
+        if (this.stopAudio) {
+            try {
+                this.stopAudio.pause();
+                this.stopAudio.currentTime = 0;
+            } catch {
+                // ignore
+            }
+        }
+
+        if (this.rollAudio) {
+            try {
+                if (this.rollFadeTimer !== null) {
+                    clearInterval(this.rollFadeTimer);
+                    this.rollFadeTimer = null;
+                }
+                this.rollAudio.volume = 0.55;
+                this.rollAudio.currentTime = 0;
+                const playPromise = this.rollAudio.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => {
+                        this.startSynthDrumrollFallback();
+                    });
+                    return;
+                }
+            } catch {
+                // Fallback to synth
+            }
+        }
+
+        this.startSynthDrumrollFallback();
+    }
+
+    private startSynthDrumrollFallback() {
         const ctx = this.getContext();
         if (!ctx) return;
 
@@ -76,7 +158,6 @@ class SoundEngine {
             const nowCtx = this.getContext();
             if (!nowCtx) return;
 
-            // Generate noise burst for snare
             const bufferSize = nowCtx.sampleRate * 0.05;
             const buffer = nowCtx.createBuffer(1, bufferSize, nowCtx.sampleRate);
             const data = buffer.getChannelData(0);
@@ -101,7 +182,6 @@ class SoundEngine {
 
             noise.start();
 
-            // Accelerate slightly
             if (interval > 40) {
                 interval -= 1;
             }
@@ -155,22 +235,87 @@ class SoundEngine {
         }
     }
 
-    public stopDrumroll() {
+    public stopDrumroll(smoothCrossfade: boolean = false) {
         if (this.drumrollTimer !== null) {
             clearTimeout(this.drumrollTimer);
             this.drumrollTimer = null;
         }
+        if (this.rollFadeTimer !== null) {
+            clearInterval(this.rollFadeTimer);
+            this.rollFadeTimer = null;
+        }
+        if (this.rollAudio) {
+            if (smoothCrossfade && !this.rollAudio.paused) {
+                const audio = this.rollAudio;
+                let currentVol = audio.volume;
+                this.rollFadeTimer = window.setInterval(() => {
+                    currentVol = Math.max(0, currentVol - 0.15);
+                    try {
+                        audio.volume = currentVol;
+                        if (currentVol <= 0.01) {
+                            if (this.rollFadeTimer !== null) {
+                                clearInterval(this.rollFadeTimer);
+                                this.rollFadeTimer = null;
+                            }
+                            audio.pause();
+                            audio.currentTime = 0;
+                            audio.volume = 0.55;
+                        }
+                    } catch {
+                        if (this.rollFadeTimer !== null) {
+                            clearInterval(this.rollFadeTimer);
+                            this.rollFadeTimer = null;
+                        }
+                    }
+                }, 22);
+            } else {
+                try {
+                    this.rollAudio.pause();
+                    this.rollAudio.currentTime = 0;
+                    this.rollAudio.volume = 0.55;
+                } catch {
+                    // ignore
+                }
+            }
+        }
     }
 
     /**
-     * Lock chime / bell hit when a winner is locked.
+     * Celebratory reveal sound when "BERHENTI" is pressed and a candidate is locked.
      */
     public playLockChime() {
         if (this.isMuted) return;
+
+        if (!this.stopAudio && typeof window !== 'undefined') {
+            this.initAudioElements();
+        }
+
+        // Start stopAudio first and crossfade rollAudio out over ~130ms so there is zero audio flicker
+        if (this.stopAudio) {
+            try {
+                this.stopAudio.currentTime = 0;
+                const playPromise = this.stopAudio.play();
+                this.stopDrumroll(true);
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => {
+                        this.playSynthLockChimeFallback();
+                    });
+                    return;
+                }
+            } catch {
+                // Fallback to synth
+            }
+        }
+
+        this.stopDrumroll(false);
+        this.playSynthLockChimeFallback();
+    }
+
+    private playSynthLockChimeFallback() {
         const ctx = this.getContext();
         if (!ctx) return;
 
-        const frequencies = [523.25, 659.25, 783.99, 1046.5]; // C major chord chime
+        const frequencies = [523.25, 659.25, 783.99, 1046.5];
         frequencies.forEach((freq, idx) => {
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
@@ -192,16 +337,47 @@ class SoundEngine {
     }
 
     /**
-     * Grand brass fanfare for winner celebration.
+     * Grand brass fanfare for winner celebration when "SAH" is pressed.
      */
     public playFanfare() {
         if (this.isMuted) return;
         this.stopDrumroll();
 
+        if (this.stopAudio) {
+            try {
+                this.stopAudio.pause();
+                this.stopAudio.currentTime = 0;
+            } catch {
+                // ignore
+            }
+        }
+
+        if (!this.fanfareAudio && typeof window !== 'undefined') {
+            this.initAudioElements();
+        }
+
+        if (this.fanfareAudio) {
+            try {
+                this.fanfareAudio.currentTime = 0;
+                const playPromise = this.fanfareAudio.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => {
+                        this.playSynthFanfareFallback();
+                    });
+                    return;
+                }
+            } catch {
+                // Fallback to synth
+            }
+        }
+
+        this.playSynthFanfareFallback();
+    }
+
+    private playSynthFanfareFallback() {
         const ctx = this.getContext();
         if (!ctx) return;
 
-        // Fanfare motif: C4, G4, C5, E5, G5 sustained chord
         const notes: Array<{ freq: number; start: number; duration: number }> = [
             { freq: 523.25, start: 0.0, duration: 0.2 },
             { freq: 659.25, start: 0.22, duration: 0.2 },
