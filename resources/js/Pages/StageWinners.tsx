@@ -47,6 +47,20 @@ export default function StageWinners({ confirmedWinners: initialWinners = [] }: 
     const [latestFlashId, setLatestFlashId] = useState<number | null>(null);
 
     useEffect(() => {
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                window.location.href = '/stage';
+            }
+        };
+
+        window.addEventListener('keydown', handleKeyDown);
+        return () => {
+            window.removeEventListener('keydown', handleKeyDown);
+        };
+    }, []);
+
+    useEffect(() => {
         sync.connectSSE();
 
         const unsubscribe = sync.subscribe((msg: BroadcastMessage) => {

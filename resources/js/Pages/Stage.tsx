@@ -71,6 +71,23 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
         return initialPrizes.find((p: Prize) => p.remaining_quantity > 0 && p.is_active) || initialPrizes[0] || null;
     });
 
+    useEffect(() => {
+        setPrizes(initialPrizes);
+        setActivePrize((prev) => {
+            const targetId =
+                typeof window !== 'undefined' && window.sessionStorage.getItem('stage_active_prize_id')
+                    ? Number(window.sessionStorage.getItem('stage_active_prize_id'))
+                    : prev?.id;
+            if (targetId) {
+                const freshMatch = initialPrizes.find((p) => p.id === targetId);
+                if (freshMatch) {
+                    return freshMatch;
+                }
+            }
+            return initialPrizes.find((p) => p.remaining_quantity > 0 && p.is_active) || initialPrizes[0] || null;
+        });
+    }, [initialPrizes]);
+
     // Roll state
     const [isRolling, setIsRolling] = useState<boolean>(false);
     const [displayedTnkb, setDisplayedTnkb] = useState<string>('G ---- --');
