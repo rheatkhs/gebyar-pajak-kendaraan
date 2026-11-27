@@ -42,6 +42,8 @@ Route::get('/stage', [StageController::class, 'index'])->name('stage');
 Route::get('/stage/stream', [StageController::class, 'stream'])->name('stage.stream');
 Route::get('/stage/poll', [StageController::class, 'poll'])->name('stage.poll');
 Route::post('/stage/sync', [StageController::class, 'sync'])->name('stage.sync');
+Route::post('/stage/draw', [StageController::class, 'draw'])->name('stage.draw');
+Route::post('/stage/confirm', [StageController::class, 'confirm'])->name('stage.confirm');
 
 Route::get('/berita-acara', [BeritaAcaraController::class, 'view'])->name('berita-acara');
 Route::get('/berita-acara/pdf', [BeritaAcaraController::class, 'downloadPdf'])->name('berita-acara.pdf');

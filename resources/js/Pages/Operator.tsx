@@ -165,6 +165,9 @@ export default function Operator({
                 if (msg.payload.prize) {
                     setSelectedPrize(msg.payload.prize);
                 }
+                if (msg.payload.auditSignature) {
+                    setCurrentAuditSignature(msg.payload.auditSignature);
+                }
                 showToast(`Pemenang sementara terkunci: ${msg.payload.candidate?.tnkb || 'Pemenang'}`);
             } else if (msg.type === 'CONFIRM_WINNER') {
                 setIsRolling(false);
@@ -295,6 +298,7 @@ export default function Operator({
             payload: {
                 candidate: currentCandidate,
                 prize: selectedPrize,
+                auditSignature: currentAuditSignature,
             },
         });
 

@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Prize;
 use App\Models\StageSyncEvent;
 use App\Models\Winner;
+use App\Services\DrawService;
+use App\Services\EventNotificationService;
+use Exception;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -14,6 +17,10 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class StageController extends Controller
 {
+    public function __construct(
+        protected DrawService $drawService
+    ) {}
+
     /**
      * Display Stage LED Screen (Monitor 2).
      */
@@ -134,5 +141,65 @@ class StageController extends Controller
             'success' => true,
             'event' => $event,
         ]);
+    }
+
+    /**
+     * Perform CSPRNG Draw directly from Stage screen.
+     */
+    public function draw(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'prize_id' => 'required|exists:prizes,id',
+        ]);
+
+        try {
+            $result = $this->drawService->drawCandidate((int) $validated['prize_id']);
+
+            return response()->json([
+                'success' => true,
+                'data' => $result,
+            ]);
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage(),
+            ], 422);
+        }
+    }
+
+    /**
+     * Confirm winner directly from Stage screen ("SAH" button).
+     */
+    public function confirm(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'prize_id' => 'required|exists:prizes,id',
+            'participant_id' => 'required|exists:participants,id',
+            'audit_signature' => 'required|string',
+            'notes' => 'nullable|string|max:1000',
+            'witnesses' => 'nullable|array',
+        ]);
+
+        try {
+            $winner = $this->drawService->confirmWinner(
+                (int) $validated['prize_id'],
+                (int) $validated['participant_id'],
+                $validated['notes'] ?? 'Disahkan langsung melalui Layar Panggung (Stage).',
+                $validated['audit_signature'],
+                $validated['witnesses'] ?? []
+            );
+            EventNotificationService::winnerConfirmed($winner);
+
+            return response()->json([
+                'success' => true,
+                'winner' => $winner->load('prize'),
+                'message' => 'Pemenang berhasil disahkan!',
+            ]);
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage(),
+            ], 422);
+        }
     }
 }

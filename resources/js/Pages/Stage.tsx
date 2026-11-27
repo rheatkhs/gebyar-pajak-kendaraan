@@ -4,12 +4,11 @@ import confetti from 'canvas-confetti';
 import axios from 'axios';
 import { 
     Trophy, 
-    ShieldCheck, 
     CheckCircle,
+    XCircle,
     CircleNotch,
     Play,
-    Stop,
-    LockKey
+    Stop
 } from '@phosphor-icons/react';
 import type { 
     StagePageProps, 
@@ -75,16 +74,18 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
     const [confirmedWinner, setConfirmedWinner] = useState<Winner | null>(null);
     const [showCelebration, setShowCelebration] = useState<boolean>(false);
     const [stageLoading, setStageLoading] = useState<boolean>(false);
+    const [confirmingStage, setConfirmingStage] = useState<boolean>(false);
 
     // Slot machine internal animation ref
     const rollIntervalRef = useRef<number | null>(null);
     const decelTimeoutRef = useRef<number | null>(null);
     const autoStopTimerRef = useRef<number | null>(null);
     const targetCandidateRef = useRef<Participant | null>(null);
+    const auditSignatureRef = useRef<string>('');
     const samplePoolRef = useRef<Participant[]>([]);
 
     const handleStageStartRoll = async () => {
-        if (!activePrize || isRolling || lockedCandidate) return;
+        if (!activePrize || isRolling || isDecelerating || lockedCandidate) return;
 
         setStageLoading(true);
         try {
@@ -95,8 +96,9 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                 data: {
                     candidate: Participant;
                     sample_pool: Participant[];
+                    audit_signature: string;
                 };
-            }>('/operator/draw', {
+            }>('/stage/draw', {
                 prize_id: activePrize.id,
             });
 
@@ -104,8 +106,10 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                 const drawResult = resp.data.data;
                 const candidate = drawResult.candidate;
                 const samplePool = drawResult.sample_pool;
+                const auditSignature = drawResult.audit_signature || '';
 
                 targetCandidateRef.current = candidate;
+                auditSignatureRef.current = auditSignature;
                 try {
                     sound.startDrumroll();
                 } catch {
@@ -119,6 +123,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                         prize: activePrize,
                         candidate,
                         samplePool,
+                        auditSignature,
                     },
                 });
 
@@ -153,8 +158,91 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
             payload: {
                 candidate: candidateToLock,
                 prize: activePrize || undefined,
+                auditSignature: auditSignatureRef.current || undefined,
             },
         });
+    };
+
+    const handleStageConfirmWinner = async () => {
+        if (!lockedCandidate || !activePrize || confirmingStage) return;
+
+        setConfirmingStage(true);
+        try {
+            const defaultWitnesses = [
+                { agency: 'Dinas Sosial', name: 'Dinas Sosial Kota Pekalongan' },
+                { agency: 'Notaris', name: 'Notaris PPAT' },
+                { agency: 'Kepolisian', name: 'Polres Pekalongan Kota' },
+                { agency: 'Panitia', name: 'Panitia Samsat / BPKAD' },
+            ];
+            const formattedNotes =
+                'Disahkan Dewan Saksi: Dinas Sosial (Dinas Sosial Kota Pekalongan), Notaris (Notaris PPAT), Kepolisian (Polres Pekalongan Kota), Panitia (Panitia Samsat / BPKAD).';
+
+            const resp = await axios.post<{ success: boolean; winner: Winner; message: string }>('/stage/confirm', {
+                prize_id: activePrize.id,
+                participant_id: lockedCandidate.id,
+                audit_signature: auditSignatureRef.current,
+                notes: formattedNotes,
+                witnesses: defaultWitnesses,
+            });
+
+            if (resp.data.success && resp.data.winner) {
+                const newWinner = resp.data.winner;
+
+                setPrizes((prev) =>
+                    prev.map((p) =>
+                        p.id === activePrize.id
+                            ? { ...p, remaining_quantity: Math.max(0, p.remaining_quantity - 1) }
+                            : p
+                    )
+                );
+                setActivePrize((prev) =>
+                    prev ? { ...prev, remaining_quantity: Math.max(0, prev.remaining_quantity - 1) } : null
+                );
+                setConfirmedWinner(newWinner);
+                setShowCelebration(true);
+                setWinners((prev) => [newWinner, ...prev]);
+
+                try {
+                    sound.playFanfare();
+                } catch {
+                    // Audio Autoplay policy fallback
+                }
+                triggerBigCelebration();
+
+                sync.send({
+                    type: 'CONFIRM_WINNER',
+                    payload: { winner: newWinner },
+                });
+            }
+        } catch (err: unknown) {
+            console.error('Stage confirm failed:', err);
+        } finally {
+            setConfirmingStage(false);
+        }
+    };
+
+    const handleStageRejectCandidate = () => {
+        if (confirmingStage) return;
+
+        setLockedCandidate(null);
+        setConfirmedWinner(null);
+        setShowCelebration(false);
+        auditSignatureRef.current = '';
+        setDisplayedTnkb('G ---- --');
+        setDisplayedNama('SIAP PENGUNDIAN');
+        setDisplayedAlamat('KOTA PEKALONGAN');
+
+        sync.send({ type: 'RESET_DISPLAY' });
+    };
+
+    const handleDismissCelebration = () => {
+        setShowCelebration(false);
+        setLockedCandidate(null);
+        setConfirmedWinner(null);
+        auditSignatureRef.current = '';
+        setDisplayedTnkb('G ---- --');
+        setDisplayedNama('SIAP PENGUNDIAN');
+        setDisplayedAlamat('KOTA PEKALONGAN');
     };
     const parsedPlate = parseTnkb(displayedTnkb);
     const winPlate = confirmedWinner ? parseTnkb(confirmedWinner.tnkb) : { prefix: 'G', number: '----', suffix: '--' };
@@ -350,6 +438,9 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                 if (msg.payload.prize) {
                     setActivePrize(msg.payload.prize);
                 }
+                if (msg.payload.auditSignature) {
+                    auditSignatureRef.current = msg.payload.auditSignature;
+                }
                 if (msg.payload.candidate) {
                     targetCandidateRef.current = msg.payload.candidate;
                     try {
@@ -364,6 +455,9 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                     clearTimeout(autoStopTimerRef.current);
                     autoStopTimerRef.current = null;
                 }
+                if (msg.payload.auditSignature) {
+                    auditSignatureRef.current = msg.payload.auditSignature;
+                }
                 if (msg.payload.candidate) {
                     stopSlotRoll(msg.payload.candidate);
                 }
@@ -372,6 +466,18 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                 setConfirmedWinner(win);
                 setShowCelebration(true);
                 setWinners(prev => [win, ...prev]);
+                setPrizes(prev =>
+                    prev.map(p =>
+                        p.id === win.prize_id
+                            ? { ...p, remaining_quantity: Math.max(0, p.remaining_quantity - 1) }
+                            : p
+                    )
+                );
+                setActivePrize(prev =>
+                    prev && prev.id === win.prize_id
+                        ? { ...prev, remaining_quantity: Math.max(0, prev.remaining_quantity - 1) }
+                        : prev
+                );
                 sound.playFanfare();
                 triggerBigCelebration();
             } else if (msg.type === 'CANCEL_WINNER') {
@@ -394,6 +500,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                 setLockedCandidate(null);
                 setConfirmedWinner(null);
                 setShowCelebration(false);
+                auditSignatureRef.current = '';
                 setDisplayedTnkb('G ---- --');
                 setDisplayedNama('SIAP PENGUNDIAN');
                 setDisplayedAlamat('KOTA PEKALONGAN');
@@ -420,8 +527,8 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
             if (e.key === ' ' || e.key === 'Enter') {
                 e.preventDefault();
                 if (showCelebration) {
-                    setShowCelebration(false);
-                } else if (!isRolling && activePrize && !lockedCandidate) {
+                    handleDismissCelebration();
+                } else if (!isRolling && !isDecelerating && activePrize && !lockedCandidate) {
                     handleStageStartRoll();
                 } else if (isRolling) {
                     handleStageStopRoll();
@@ -430,7 +537,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
         };
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [showCelebration, isRolling, activePrize, lockedCandidate]);
+    }, [showCelebration, isRolling, isDecelerating, activePrize, lockedCandidate]);
 
     return (
         <div className="h-dvh max-h-dvh w-full bg-slate-50 text-slate-950 flex flex-col justify-between px-6 py-6 sm:px-10 sm:py-8 md:px-14 md:py-10 select-none font-sans overflow-hidden relative selection:bg-amber-400 selection:text-slate-950">
@@ -448,25 +555,16 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
             <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-slate-100/90 to-transparent pointer-events-none" />
 
             {/* Central Stage Showcase Display */}
-            <main className="relative z-10 flex-1 flex flex-col items-center justify-between max-w-5xl mx-auto w-full my-auto py-2 sm:py-4 max-h-[820px]">
+            <main className="relative z-10 flex-1 flex flex-col items-center justify-between max-w-5xl mx-auto w-full my-auto py-2 sm:py-4 max-h-[800px]">
                 
-                {/* 1. Primary Focal Point: Active Prize Title & Quota */}
-                <header className="text-center space-y-2.5 shrink-0">
+                {/* 1. Primary Focal Point: Event Header & Active Prize Title */}
+                <header className="text-center space-y-2 shrink-0">
+                    <p className="text-xs sm:text-base md:text-lg font-extrabold tracking-wider uppercase text-slate-700">
+                        Gebyar Pajak Kendaraan Bermotor Kota Pekalongan Tahun 2026
+                    </p>
                     <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-slate-950 uppercase tracking-tight leading-none text-balance">
                         {activePrize ? activePrize.name : 'SIAP PENGUNDIAN'}
                     </h1>
-                    <div className="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs sm:text-sm font-semibold text-slate-600">
-                        <span>Pemerintah Kota Pekalongan</span>
-                        {activePrize && (
-                            <>
-                                <span className="text-slate-300" aria-hidden="true">•</span>
-                                <span className="inline-flex items-center gap-1.5 font-mono font-bold text-slate-800 tabular-nums bg-white px-2.5 py-0.5 rounded-md border border-slate-200/90 shadow-2xs">
-                                    <Trophy size={14} weight="fill" className="text-amber-500" />
-                                    <span>Kuota: {activePrize.remaining_quantity} / {activePrize.total_quantity} {activePrize.unit || 'Unit'}</span>
-                                </span>
-                            </>
-                        )}
-                    </div>
                 </header>
 
                 {/* 2. Centerpiece Artifact: Authentic Indonesian License Plate (TNKB Plaque) */}
@@ -510,60 +608,25 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                                     {parsedPlate.suffix}
                                 </span>
                             </div>
-
-                            {/* Authentic Bottom Stamp Mark */}
-                            <div className="mt-2 sm:mt-3 flex items-center justify-center gap-2 text-[10px] sm:text-xs font-mono font-bold tracking-[0.2em] uppercase text-slate-400">
-                                <span>TNKB KOTA PEKALONGAN</span>
-                                <span aria-hidden="true">•</span>
-                                <span>10.26</span>
-                            </div>
                         </div>
                     </div>
                 </section>
 
-                {/* 3. Status Readout & Tactile Stage Trigger Controls */}
-                <footer className="w-full max-w-3xl flex flex-col items-center justify-center text-center gap-4 shrink-0">
-                    {/* Candidate / Status Readout */}
-                    {lockedCandidate ? (
-                        <div className="w-full max-w-2xl rounded-2xl bg-white border border-slate-200/90 shadow-[0_12px_28px_-8px_rgba(15,23,42,0.08)] px-6 py-4 text-center space-y-1.5 animate-fadeIn">
+                {/* 3. Candidate Readout & Stage Action Buttons */}
+                <footer className="w-full max-w-3xl flex flex-col items-center justify-center text-center gap-4 shrink-0 min-h-[88px]">
+                    {/* Locked Candidate Details */}
+                    {lockedCandidate && (
+                        <div className="w-full max-w-2xl rounded-2xl bg-white border border-slate-200/90 shadow-[0_12px_28px_-8px_rgba(15,23,42,0.08)] px-6 py-4 text-center space-y-1 animate-fadeIn">
                             <div className="text-xl sm:text-2xl md:text-3xl font-black text-slate-950 tracking-tight leading-snug line-clamp-1">
                                 {lockedCandidate.nama_pemilik}
                             </div>
                             <div className="text-xs sm:text-sm md:text-base font-semibold text-slate-600 uppercase tracking-wide line-clamp-1">
                                 {lockedCandidate.alamat}
                             </div>
-                            <div className="pt-1.5 flex items-center justify-center">
-                                {confirmedWinner ? (
-                                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-extrabold">
-                                        <CheckCircle size={16} weight="fill" className="text-emerald-600 shrink-0" />
-                                        <span>PEMENANG RESMI & SAH</span>
-                                    </div>
-                                ) : (
-                                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold">
-                                        <LockKey size={16} weight="fill" className="text-amber-600 shrink-0" />
-                                        <span>Kandidat Terkunci · Menunggu Verifikasi Dewan Saksi & Pengesahan Operator</span>
-                                    </div>
-                                )}
-                            </div>
-                        </div>
-                    ) : isRolling ? (
-                        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-900 text-xs sm:text-sm font-bold tracking-wide uppercase">
-                            <span className="h-2 w-2 rounded-full bg-amber-500 animate-ping" aria-hidden="true" />
-                            <span>Pengacakan CSPRNG Sedang Berlangsung...</span>
-                        </div>
-                    ) : isDecelerating ? (
-                        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-900 text-xs sm:text-sm font-bold tracking-wide uppercase">
-                            <CircleNotch size={16} weight="bold" className="animate-spin text-amber-600 shrink-0" />
-                            <span>Melambatkan Putaran & Mengunci Nomor Polisi...</span>
-                        </div>
-                    ) : (
-                        <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-600">
-                            <ShieldCheck size={16} weight="fill" className="text-emerald-600 shrink-0" />
-                            <span>Siap Memulai Pengundian Acak Kriptografis (CSPRNG)</span>
                         </div>
                     )}
 
-                    {/* Primary Stage Trigger Control */}
+                    {/* Stage Controls: Putar / Berhenti / Sah & Tidak Sah */}
                     {!showCelebration && activePrize && (
                         <div className="flex items-center justify-center">
                             {!isRolling && !isDecelerating && !lockedCandidate ? (
@@ -572,51 +635,57 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                                     disabled={stageLoading || (activePrize.remaining_quantity ?? 0) <= 0}
                                     type="button"
                                     aria-label="Putar Undian"
-                                    className="group relative inline-flex items-center gap-4 rounded-2xl bg-slate-950 hover:bg-slate-900 active:translate-y-0.5 text-white pl-3.5 pr-6 py-3 sm:pl-4 sm:pr-7 sm:py-3.5 shadow-[0_16px_32px_-8px_rgba(15,23,42,0.35),0_2px_6px_0_rgba(15,23,42,0.2)] border border-slate-800 transition-all duration-150 cursor-pointer disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-950"
+                                    className="inline-flex items-center justify-center gap-3 rounded-full bg-slate-950 hover:bg-slate-800 active:scale-[0.98] text-white font-black text-lg sm:text-xl tracking-wider uppercase px-10 py-4 sm:px-14 sm:py-5 shadow-[0_14px_28px_-6px_rgba(15,23,42,0.35)] border border-slate-800 transition-all duration-150 cursor-pointer disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-950"
                                 >
-                                    <span className="h-11 w-11 sm:h-12 sm:w-12 rounded-xl bg-amber-400 group-hover:bg-amber-300 text-slate-950 flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] transition-colors shrink-0">
-                                        {stageLoading ? (
-                                            <CircleNotch size={22} weight="bold" className="animate-spin" />
-                                        ) : (
-                                            <Play size={22} weight="fill" />
-                                        )}
-                                    </span>
-                                    <span className="flex flex-col items-start text-left">
-                                        <span className="text-lg sm:text-xl font-black tracking-wide uppercase text-white leading-none">
-                                            {stageLoading ? 'MEMPROSES...' : 'PUTAR UNDIAN'}
-                                        </span>
-                                        <span className="text-[11px] font-medium text-slate-400 mt-1 leading-none">
-                                            {(activePrize.remaining_quantity ?? 0) <= 0
-                                                ? 'Kuota hadiah ini telah habis'
-                                                : 'Sentuh tombol atau tekan Spasi'}
-                                        </span>
-                                    </span>
-                                    <kbd className="hidden sm:inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 text-[11px] font-mono font-semibold text-slate-300 ml-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
-                                        SPASI
-                                    </kbd>
+                                    {stageLoading ? (
+                                        <CircleNotch size={24} weight="bold" className="animate-spin text-amber-400 shrink-0" />
+                                    ) : (
+                                        <Play size={24} weight="fill" className="text-amber-400 shrink-0" />
+                                    )}
+                                    <span>{stageLoading ? 'MEMPROSES...' : 'PUTAR UNDIAN'}</span>
                                 </button>
                             ) : isRolling ? (
                                 <button
                                     onClick={handleStageStopRoll}
                                     type="button"
-                                    aria-label="Hentikan dan Kunci Nomor Undian"
-                                    className="group relative inline-flex items-center gap-4 rounded-2xl bg-rose-600 hover:bg-rose-500 active:translate-y-0.5 text-white pl-3.5 pr-6 py-3 sm:pl-4 sm:pr-7 sm:py-3.5 shadow-[0_16px_32px_-8px_rgba(225,29,72,0.45),0_2px_6px_0_rgba(225,29,72,0.25)] border border-rose-500 transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-600"
+                                    aria-label="Hentikan Undian"
+                                    className="inline-flex items-center justify-center gap-3 rounded-full bg-rose-600 hover:bg-rose-500 active:scale-[0.98] text-white font-black text-lg sm:text-xl tracking-wider uppercase px-10 py-4 sm:px-14 sm:py-5 shadow-[0_14px_28px_-6px_rgba(225,29,72,0.45)] border border-rose-500 transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-600"
                                 >
-                                    <span className="h-11 w-11 sm:h-12 sm:w-12 rounded-xl bg-white text-rose-600 flex items-center justify-center shadow-xs shrink-0">
-                                        <Stop size={22} weight="fill" />
-                                    </span>
-                                    <span className="flex flex-col items-start text-left">
-                                        <span className="text-lg sm:text-xl font-black tracking-wide uppercase text-white leading-none">
-                                            HENTIKAN & KUNCI
-                                        </span>
-                                        <span className="text-[11px] font-medium text-rose-100 mt-1 leading-none">
-                                            Otomatis mengunci dalam 8 detik
-                                        </span>
-                                    </span>
-                                    <kbd className="hidden sm:inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-rose-700/80 border border-rose-400/40 text-[11px] font-mono font-semibold text-rose-100 ml-2">
-                                        SPASI
-                                    </kbd>
+                                    <Stop size={24} weight="fill" className="text-white shrink-0" />
+                                    <span>BERHENTI</span>
                                 </button>
+                            ) : isDecelerating ? (
+                                <div className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-900 text-xs sm:text-sm font-bold tracking-wide uppercase">
+                                    <CircleNotch size={18} weight="bold" className="animate-spin text-amber-600 shrink-0" />
+                                    <span>Mengunci Nomor Undian...</span>
+                                </div>
+                            ) : lockedCandidate && !confirmedWinner ? (
+                                <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 animate-fadeIn">
+                                    <button
+                                        onClick={handleStageRejectCandidate}
+                                        disabled={confirmingStage}
+                                        type="button"
+                                        aria-label="Tidak Sah"
+                                        className="inline-flex items-center justify-center gap-2.5 rounded-full bg-white hover:bg-rose-50 active:scale-[0.98] text-rose-600 border-2 border-rose-200 hover:border-rose-300 font-black text-base sm:text-lg tracking-wider uppercase px-8 py-3.5 sm:px-10 sm:py-4 shadow-sm transition-all duration-150 cursor-pointer disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-600"
+                                    >
+                                        <XCircle size={22} weight="fill" className="text-rose-600 shrink-0" />
+                                        <span>TIDAK SAH</span>
+                                    </button>
+                                    <button
+                                        onClick={handleStageConfirmWinner}
+                                        disabled={confirmingStage}
+                                        type="button"
+                                        aria-label="Sah"
+                                        className="inline-flex items-center justify-center gap-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white border-2 border-emerald-600 font-black text-base sm:text-lg tracking-wider uppercase px-8 py-3.5 sm:px-10 sm:py-4 shadow-[0_12px_24px_-6px_rgba(5,150,105,0.4)] transition-all duration-150 cursor-pointer disabled:opacity-50 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600"
+                                    >
+                                        {confirmingStage ? (
+                                            <CircleNotch size={22} weight="bold" className="animate-spin text-white shrink-0" />
+                                        ) : (
+                                            <CheckCircle size={22} weight="fill" className="text-white shrink-0" />
+                                        )}
+                                        <span>{confirmingStage ? 'MENGESAHKAN...' : 'SAH'}</span>
+                                    </button>
+                                </div>
                             ) : null}
                         </div>
                     )}
@@ -626,9 +695,9 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
             {/* Fullscreen Public Stage Celebration Display (Grand Takeover) */}
             {showCelebration && confirmedWinner && (
                 <div 
-                    onClick={() => setShowCelebration(false)}
+                    onClick={handleDismissCelebration}
                     className="fixed inset-0 z-50 flex flex-col items-center justify-between px-6 py-8 md:px-14 md:py-12 select-none overflow-hidden cursor-pointer bg-slate-50 animate-fadeIn"
-                    title="Klik di mana saja atau tekan Spasi untuk kembali"
+                    title="Klik di mana saja atau tekan Spasi untuk melanjutkan"
                 >
                     {/* Top Section: Prize Announcement Heading First */}
                     <div className="relative z-10 text-center space-y-3">
