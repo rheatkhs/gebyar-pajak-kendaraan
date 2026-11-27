@@ -64,7 +64,6 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
 
     // Roll state
     const [isRolling, setIsRolling] = useState<boolean>(false);
-    const [isDecelerating, setIsDecelerating] = useState<boolean>(false);
     const [displayedTnkb, setDisplayedTnkb] = useState<string>('G ---- --');
     const [displayedNama, setDisplayedNama] = useState<string>('SIAP PENGUNDIAN');
     const [displayedAlamat, setDisplayedAlamat] = useState<string>('KOTA PEKALONGAN');
@@ -78,14 +77,12 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
 
     // Slot machine internal animation ref
     const rollIntervalRef = useRef<number | null>(null);
-    const decelTimeoutRef = useRef<number | null>(null);
-    const autoStopTimerRef = useRef<number | null>(null);
     const targetCandidateRef = useRef<Participant | null>(null);
     const auditSignatureRef = useRef<string>('');
     const samplePoolRef = useRef<Participant[]>([]);
 
     const handleStageStartRoll = async () => {
-        if (!activePrize || isRolling || isDecelerating || lockedCandidate) return;
+        if (!activePrize || isRolling || lockedCandidate) return;
 
         setStageLoading(true);
         try {
@@ -126,14 +123,6 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                         auditSignature,
                     },
                 });
-
-                // Auto-decelerate safety timer (8 seconds) if unpressed
-                if (autoStopTimerRef.current) {
-                    clearTimeout(autoStopTimerRef.current);
-                }
-                autoStopTimerRef.current = window.setTimeout(() => {
-                    handleStageStopRoll();
-                }, 8000);
             }
         } catch (err: unknown) {
             console.error('Stage draw failed:', err);
@@ -143,11 +132,6 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
     };
 
     const handleStageStopRoll = () => {
-        if (autoStopTimerRef.current) {
-            clearTimeout(autoStopTimerRef.current);
-            autoStopTimerRef.current = null;
-        }
-
         if (!isRolling) return;
         const candidateToLock = targetCandidateRef.current;
         if (!candidateToLock) return;
@@ -305,11 +289,6 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
         targetCandidateRef.current = target;
         samplePoolRef.current = Array.isArray(pool) ? pool : [];
         setIsRolling(true);
-        setIsDecelerating(false);
-        if (decelTimeoutRef.current) {
-            clearTimeout(decelTimeoutRef.current);
-            decelTimeoutRef.current = null;
-        }
         setLockedCandidate(null);
 
         let tickCounter = 0;
@@ -347,77 +326,18 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
         clearInterval(rollIntervalRef.current ?? undefined);
         rollIntervalRef.current = null;
 
-        if (decelTimeoutRef.current) {
-            clearTimeout(decelTimeoutRef.current);
-            decelTimeoutRef.current = null;
-        }
-
         setIsRolling(false);
-        setIsDecelerating(true);
-        setLockedCandidate(null);
+        setDisplayedTnkb(formatTnkb(finalCandidate.tnkb));
+        setDisplayedNama(finalCandidate.nama_pemilik);
+        setDisplayedAlamat(finalCandidate.alamat);
+        setLockedCandidate(finalCandidate);
 
-        const targetParsed = parseTnkb(finalCandidate.tnkb);
-        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-        const delays = [50, 52, 58, 68, 82, 102, 128, 160, 200, 250, 310, 380, 460];
-        const totalSteps = delays.length;
-
-        const executeStep = (stepIndex: number) => {
-            if (stepIndex >= totalSteps) {
-                setDisplayedTnkb(formatTnkb(finalCandidate.tnkb));
-                setDisplayedNama(finalCandidate.nama_pemilik);
-                setDisplayedAlamat(finalCandidate.alamat);
-                setLockedCandidate(finalCandidate);
-                setIsDecelerating(false);
-
-                try {
-                    sound.stopDrumroll();
-                    sound.playLockChime();
-                } catch {
-                    // Audio Autoplay policy fallback
-                }
-                decelTimeoutRef.current = null;
-                return;
-            }
-
-            try {
-                const pitchMultiplier = Math.max(0.65, 1.25 - (stepIndex / totalSteps) * 0.55);
-                sound.playTick(pitchMultiplier);
-            } catch {
-                // Audio Autoplay policy fallback
-            }
-
-            const pool = samplePoolRef.current;
-            const randomPick = pool.length > 0 ? pool[Math.floor(Math.random() * pool.length)] : null;
-            const randDigit = Math.floor(1000 + Math.random() * 9000);
-
-            let intermediateTnkb = '';
-
-            if (stepIndex < 7) {
-                const randSuffixLen = Math.random() > 0.4 ? 2 : (Math.random() > 0.5 ? 3 : 1);
-                let randSuffix = '';
-                for (let i = 0; i < randSuffixLen; i++) {
-                    randSuffix += letters[Math.floor(Math.random() * 26)];
-                }
-                intermediateTnkb = `${targetParsed.prefix} ${randDigit} ${randSuffix}`;
-            } else if (stepIndex < 9) {
-                const lead2 = targetParsed.number.slice(0, 2);
-                const tail2 = Math.floor(10 + Math.random() * 90);
-                const randSuffix = letters[Math.floor(Math.random() * 26)] + letters[Math.floor(Math.random() * 26)];
-                intermediateTnkb = `${targetParsed.prefix} ${lead2}${tail2} ${randSuffix}`;
-            } else if (stepIndex < 11) {
-                const randSuffix = letters[Math.floor(Math.random() * 26)] + letters[Math.floor(Math.random() * 26)];
-                intermediateTnkb = `${targetParsed.prefix} ${targetParsed.number} ${randSuffix}`;
-            } else {
-                intermediateTnkb = `${targetParsed.prefix} ${targetParsed.number} ${targetParsed.suffix}`;
-            }
-            setDisplayedTnkb(intermediateTnkb);
-
-            decelTimeoutRef.current = window.setTimeout(() => {
-                executeStep(stepIndex + 1);
-            }, delays[stepIndex]);
-        };
-
-        executeStep(0);
+        try {
+            sound.stopDrumroll();
+            sound.playLockChime();
+        } catch {
+            // Audio Autoplay policy fallback
+        }
     };
 
     useEffect(() => {
@@ -451,10 +371,6 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                     startSlotRoll(msg.payload.candidate, msg.payload.samplePool || []);
                 }
             } else if (msg.type === 'STOP_ROLL') {
-                if (autoStopTimerRef.current) {
-                    clearTimeout(autoStopTimerRef.current);
-                    autoStopTimerRef.current = null;
-                }
                 if (msg.payload.auditSignature) {
                     auditSignatureRef.current = msg.payload.auditSignature;
                 }
@@ -485,18 +401,9 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                 setShowCelebration(false);
                 setConfirmedWinner(null);
             } else if (msg.type === 'RESET_DISPLAY') {
-                if (autoStopTimerRef.current) {
-                    clearTimeout(autoStopTimerRef.current);
-                    autoStopTimerRef.current = null;
-                }
                 clearInterval(rollIntervalRef.current ?? undefined);
                 rollIntervalRef.current = null;
-                if (decelTimeoutRef.current) {
-                    clearTimeout(decelTimeoutRef.current);
-                    decelTimeoutRef.current = null;
-                }
                 setIsRolling(false);
-                setIsDecelerating(false);
                 setLockedCandidate(null);
                 setConfirmedWinner(null);
                 setShowCelebration(false);
@@ -511,15 +418,9 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
         sync.send({ type: 'STAGE_PONG', payload: { isConnected: true } });
 
         return () => {
-            if (autoStopTimerRef.current) {
-                clearTimeout(autoStopTimerRef.current);
-            }
             sync.disconnectSSE();
             unsubscribe();
             clearInterval(rollIntervalRef.current ?? undefined);
-            if (decelTimeoutRef.current) {
-                clearTimeout(decelTimeoutRef.current);
-            }
         };
     }, []);
     useEffect(() => {
@@ -528,12 +429,12 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                 e.preventDefault();
                 if (showCelebration) {
                     handleDismissCelebration();
-                } else if (!isRolling && !isDecelerating && activePrize && !lockedCandidate) {
+                } else if (!isRolling && activePrize && !lockedCandidate) {
                     handleStageStartRoll();
                 } else if (isRolling) {
                     handleStageStopRoll();
                 }
-            } else if (!showCelebration && !isRolling && !isDecelerating && lockedCandidate && !confirmedWinner && !confirmingStage) {
+            } else if (!showCelebration && !isRolling && lockedCandidate && !confirmedWinner && !confirmingStage) {
                 if (e.key === 's' || e.key === 'S') {
                     e.preventDefault();
                     handleStageConfirmWinner();
@@ -545,7 +446,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
         };
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [showCelebration, isRolling, isDecelerating, activePrize, lockedCandidate, confirmedWinner, confirmingStage]);
+    }, [showCelebration, isRolling, activePrize, lockedCandidate, confirmedWinner, confirmingStage]);
 
     return (
         <div className="h-dvh max-h-dvh w-full bg-slate-50 text-slate-950 flex flex-col justify-between px-6 py-6 sm:px-10 sm:py-8 md:px-14 md:py-10 select-none font-sans overflow-hidden relative selection:bg-amber-400 selection:text-slate-950">
@@ -581,8 +482,6 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                         className={`w-full rounded-2xl sm:rounded-3xl p-2 sm:p-2.5 transition-all duration-200 bg-[#0B0F17] shadow-[0_24px_48px_-12px_rgba(15,23,42,0.32),0_4px_12px_-2px_rgba(15,23,42,0.18)] ${
                             isRolling
                                 ? 'ring-4 ring-amber-400/50 scale-[1.01]'
-                                : isDecelerating
-                                ? 'ring-4 ring-amber-400/35 scale-[1.005]'
                                 : lockedCandidate
                                 ? 'ring-4 ring-emerald-500/40'
                                 : 'ring-1 ring-slate-900/10'
@@ -591,7 +490,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                         {/* Inner Embossed Aluminum Rim */}
                         <div
                             className={`w-full rounded-xl sm:rounded-2xl border-2 px-4 sm:px-8 md:px-12 py-5 sm:py-7 md:py-9 relative flex flex-col items-center justify-center transition-colors duration-200 ${
-                                isRolling || isDecelerating
+                                isRolling
                                     ? 'border-amber-400 bg-[#0F1420] text-amber-300'
                                     : lockedCandidate
                                     ? 'border-emerald-400 bg-[#0A1412] text-white'
@@ -637,7 +536,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                     {/* Stage Controls: Putar / Berhenti / Sah & Tidak Sah */}
                     {!showCelebration && activePrize && (
                         <div className="flex items-center justify-center">
-                            {!isRolling && !isDecelerating && !lockedCandidate ? (
+                            {!isRolling && !lockedCandidate ? (
                                 <button
                                     onClick={handleStageStartRoll}
                                     disabled={stageLoading || (activePrize.remaining_quantity ?? 0) <= 0}
@@ -662,11 +561,6 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                                     <Stop size={24} weight="fill" className="text-white shrink-0" />
                                     <span>BERHENTI</span>
                                 </button>
-                            ) : isDecelerating ? (
-                                <div className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-900 text-xs sm:text-sm font-bold tracking-wide uppercase">
-                                    <CircleNotch size={18} weight="bold" className="animate-spin text-amber-600 shrink-0" />
-                                    <span>Mengunci Nomor Undian...</span>
-                                </div>
                             ) : lockedCandidate && !confirmedWinner ? (
                                 <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 animate-fadeIn">
                                     <button
