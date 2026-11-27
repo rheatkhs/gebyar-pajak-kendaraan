@@ -533,11 +533,19 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                 } else if (isRolling) {
                     handleStageStopRoll();
                 }
+            } else if (!showCelebration && !isRolling && !isDecelerating && lockedCandidate && !confirmedWinner && !confirmingStage) {
+                if (e.key === 's' || e.key === 'S') {
+                    e.preventDefault();
+                    handleStageConfirmWinner();
+                } else if (e.key === 't' || e.key === 'T') {
+                    e.preventDefault();
+                    handleStageRejectCandidate();
+                }
             }
         };
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [showCelebration, isRolling, isDecelerating, activePrize, lockedCandidate]);
+    }, [showCelebration, isRolling, isDecelerating, activePrize, lockedCandidate, confirmedWinner, confirmingStage]);
 
     return (
         <div className="h-dvh max-h-dvh w-full bg-slate-50 text-slate-950 flex flex-col justify-between px-6 py-6 sm:px-10 sm:py-8 md:px-14 md:py-10 select-none font-sans overflow-hidden relative selection:bg-amber-400 selection:text-slate-950">
@@ -697,7 +705,6 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                 <div 
                     onClick={handleDismissCelebration}
                     className="fixed inset-0 z-50 flex flex-col items-center justify-between px-6 py-8 md:px-14 md:py-12 select-none overflow-hidden cursor-pointer bg-slate-50 animate-fadeIn"
-                    title="Klik di mana saja atau tekan Spasi untuk melanjutkan"
                 >
                     {/* Top Section: Prize Announcement Heading First */}
                     <div className="relative z-10 text-center space-y-3">
@@ -729,16 +736,13 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                             </div>
                         </div>
 
-                        {/* Winner Personal Details (Heading First, No Eyebrow Above) */}
+                        {/* Winner Personal Details */}
                         <div className="bg-white border border-slate-200/90 rounded-2xl px-6 py-5 shadow-[0_12px_28px_-8px_rgba(15,23,42,0.08)] space-y-1.5 max-w-2xl mx-auto">
                             <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-950 tracking-tight line-clamp-2">
                                 {confirmedWinner.nama_pemilik}
                             </h3>
                             <p className="text-sm sm:text-base md:text-lg font-semibold text-slate-600 uppercase">
                                 {confirmedWinner.alamat}
-                            </p>
-                            <p className="text-xs font-bold uppercase tracking-wider text-slate-500 pt-1">
-                                Wajib Pajak Pemenang · Pemerintah Kota Pekalongan
                             </p>
                         </div>
                     </div>
@@ -747,7 +751,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                     <div className="relative z-10 text-center">
                         <div className="inline-flex items-center gap-2.5 px-6 py-2 rounded-full bg-emerald-50 border border-emerald-400 text-emerald-900 text-xs sm:text-sm font-black shadow-2xs">
                             <CheckCircle size={18} weight="fill" className="text-emerald-600" />
-                            <span>PEMENANG RESMI & SAH · TERVERIFIKASI DEWAN SAKSI</span>
+                            <span>PEMENANG RESMI & SAH</span>
                         </div>
                     </div>
                 </div>
