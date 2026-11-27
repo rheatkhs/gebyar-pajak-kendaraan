@@ -113,6 +113,7 @@ void createInertiaApp({
             case lower === 'welcome':
             case lower === 'stage':
             case lower === 'stagewinners':
+            case lower === 'stageregionalwinners':
             case lower === 'operator':
             case lower === 'dashboard':
             case lower === 'panduan':

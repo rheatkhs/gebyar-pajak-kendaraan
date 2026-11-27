@@ -53,6 +53,14 @@ class StageController extends Controller
     }
 
     /**
+     * Display Public Audience Winners List for Pajak Resto / Hotel / KKPD.
+     */
+    public function regionalWinners(): Response
+    {
+        return Inertia::render('StageRegionalWinners');
+    }
+
+    /**
      * Stream real-time lottery events to Stage display via Server-Sent Events (SSE).
      */
     public function stream(Request $request): StreamedResponse
