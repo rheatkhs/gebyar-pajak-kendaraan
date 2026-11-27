@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Head } from '@inertiajs/react';
+import { CaretLeft, CaretRight } from '@phosphor-icons/react';
 import type { StagePageProps, Winner, BroadcastMessage } from '@/types';
 import { sync } from '@/utils/sync';
+
+const ITEMS_PER_PAGE = 5;
 
 function formatTnkb(raw: string): string {
     if (!raw || raw.trim() === '') return 'G ---- --';
@@ -45,12 +48,24 @@ function formatWibDateTime(dateStr?: string): { time: string; date: string } {
 export default function StageWinners({ confirmedWinners: initialWinners = [] }: StagePageProps) {
     const [winners, setWinners] = useState<Winner[]>(initialWinners);
     const [latestFlashId, setLatestFlashId] = useState<number | null>(null);
+    const [currentPage, setCurrentPage] = useState<number>(1);
+
+    const totalPages = Math.max(1, Math.ceil(winners.length / ITEMS_PER_PAGE));
+    const safeCurrentPage = Math.min(currentPage, totalPages);
+    const startIndex = (safeCurrentPage - 1) * ITEMS_PER_PAGE;
+    const paginatedWinners = winners.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
     useEffect(() => {
         const handleKeyDown = (event: KeyboardEvent) => {
             if (event.key === 'Escape') {
                 event.preventDefault();
                 window.location.href = '/stage';
+            } else if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                setCurrentPage((prev) => Math.max(1, prev - 1));
+            } else if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                setCurrentPage((prev) => Math.min(totalPages, prev + 1));
             }
         };
 
@@ -58,7 +73,7 @@ export default function StageWinners({ confirmedWinners: initialWinners = [] }: 
         return () => {
             window.removeEventListener('keydown', handleKeyDown);
         };
-    }, []);
+    }, [totalPages]);
 
     useEffect(() => {
         sync.connectSSE();
@@ -74,6 +89,7 @@ export default function StageWinners({ confirmedWinners: initialWinners = [] }: 
                         return [win, ...filtered];
                     });
                     setLatestFlashId(win.id);
+                    setCurrentPage(1);
                 }
             } else if (msg.type === 'CANCEL_WINNER') {
                 setWinners((prev) => prev.filter((w) => w.id !== msg.payload.winnerId));
@@ -112,8 +128,8 @@ export default function StageWinners({ confirmedWinners: initialWinners = [] }: 
                     </h1>
                 </header>
 
-                {/* Official Winners Table */}
-                <main className="flex-1">
+                {/* Official Winners Table (5 Items Per Page) */}
+                <main className="flex-1 flex flex-col">
                     <div className="bg-white rounded-2xl border border-slate-200 shadow-[0_20px_48px_-12px_rgba(15,23,42,0.08)] overflow-hidden">
                         <div className="overflow-x-auto">
                             <table className="w-full text-left border-collapse">
@@ -128,7 +144,7 @@ export default function StageWinners({ confirmedWinners: initialWinners = [] }: 
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-200">
-                                    {winners.length === 0 ? (
+                                    {paginatedWinners.length === 0 ? (
                                         <tr>
                                             <td
                                                 colSpan={6}
@@ -138,8 +154,9 @@ export default function StageWinners({ confirmedWinners: initialWinners = [] }: 
                                             </td>
                                         </tr>
                                     ) : (
-                                        winners.map((winner, index) => {
-                                            const isLatest = index === 0;
+                                        paginatedWinners.map((winner, index) => {
+                                            const globalIndex = startIndex + index;
+                                            const isLatest = globalIndex === 0;
                                             const isNewlyArrived = winner.id === latestFlashId;
                                             const { time, date } = formatWibDateTime(winner.drawn_at || winner.created_at);
                                             const prizeName = winner.prize?.name || winner.prize_name;
@@ -155,9 +172,9 @@ export default function StageWinners({ confirmedWinners: initialWinners = [] }: 
                                                             : 'bg-white'
                                                     } ${isNewlyArrived ? 'animate-fadeIn' : ''}`}
                                                 >
-                                                    {/* Sequence Number */}
+                                                    {/* Global Sequence Number */}
                                                     <td className="py-4 sm:py-5 px-4 sm:px-6 text-center font-mono font-black text-sm sm:text-base text-slate-700 tabular-nums">
-                                                        {index + 1}
+                                                        {globalIndex + 1}
                                                     </td>
 
                                                     {/* TNKB Plate Plaque */}
@@ -212,6 +229,60 @@ export default function StageWinners({ confirmedWinners: initialWinners = [] }: 
                                 </tbody>
                             </table>
                         </div>
+
+                        {/* Pagination Bar (Shown when more than 5 winners exist) */}
+                        {totalPages > 1 && (
+                            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-200 bg-slate-50/80 px-6 py-4">
+                                <div className="text-xs sm:text-sm font-bold text-slate-600 tabular-nums">
+                                    Menampilkan <span className="font-black text-slate-950">{startIndex + 1}</span>–
+                                    <span className="font-black text-slate-950">
+                                        {Math.min(startIndex + ITEMS_PER_PAGE, winners.length)}
+                                    </span>{' '}
+                                    dari <span className="font-black text-slate-950">{winners.length}</span> Pemenang
+                                </div>
+
+                                <div className="inline-flex items-center gap-1.5">
+                                    <button
+                                        type="button"
+                                        onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
+                                        disabled={safeCurrentPage <= 1}
+                                        aria-label="Halaman Sebelumnya"
+                                        className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 hover:border-slate-300 px-3.5 py-2 text-xs sm:text-sm font-extrabold text-slate-800 shadow-2xs transition-colors cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
+                                    >
+                                        <CaretLeft size={15} weight="bold" />
+                                        <span>Sebelumnya</span>
+                                    </button>
+
+                                    <div className="inline-flex items-center gap-1 px-1">
+                                        {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                                            <button
+                                                key={page}
+                                                type="button"
+                                                onClick={() => setCurrentPage(page)}
+                                                className={`h-9 min-w-9 px-2.5 rounded-xl font-mono text-xs sm:text-sm font-black tabular-nums transition-colors cursor-pointer ${
+                                                    page === safeCurrentPage
+                                                        ? 'bg-slate-950 text-white shadow-xs'
+                                                        : 'bg-white border border-slate-200 hover:bg-slate-100 text-slate-700'
+                                                }`}
+                                            >
+                                                {page}
+                                            </button>
+                                        ))}
+                                    </div>
+
+                                    <button
+                                        type="button"
+                                        onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
+                                        disabled={safeCurrentPage >= totalPages}
+                                        aria-label="Halaman Berikutnya"
+                                        className="inline-flex items-center gap-1.5 rounded-xl bg-white border border-slate-200 hover:border-slate-300 px-3.5 py-2 text-xs sm:text-sm font-extrabold text-slate-800 shadow-2xs transition-colors cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
+                                    >
+                                        <span>Berikutnya</span>
+                                        <CaretRight size={15} weight="bold" />
+                                    </button>
+                                </div>
+                            </div>
+                        )}
                     </div>
                 </main>
             </div>
