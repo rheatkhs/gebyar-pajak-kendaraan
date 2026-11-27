@@ -58,9 +58,18 @@ function formatTnkb(tnkb: string): string {
 export default function Stage({ prizes: initialPrizes = [], confirmedWinners: initialWinners = [] }: StagePageProps) {
     const [prizes, setPrizes] = useState<Prize[]>(initialPrizes);
     const [winners, setWinners] = useState<Winner[]>(initialWinners);
-    const [activePrize, setActivePrize] = useState<Prize | null>(
-        initialPrizes.find((p: Prize) => p.remaining_quantity > 0 && p.is_active) || initialPrizes[0] || null
-    );
+    const [activePrize, setActivePrize] = useState<Prize | null>(() => {
+        if (typeof window !== 'undefined') {
+            const savedId = window.sessionStorage.getItem('stage_active_prize_id');
+            if (savedId) {
+                const matched = initialPrizes.find((p: Prize) => p.id === Number(savedId));
+                if (matched) {
+                    return matched;
+                }
+            }
+        }
+        return initialPrizes.find((p: Prize) => p.remaining_quantity > 0 && p.is_active) || initialPrizes[0] || null;
+    });
 
     // Roll state
     const [isRolling, setIsRolling] = useState<boolean>(false);
@@ -74,12 +83,58 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
     const [showCelebration, setShowCelebration] = useState<boolean>(false);
     const [stageLoading, setStageLoading] = useState<boolean>(false);
     const [confirmingStage, setConfirmingStage] = useState<boolean>(false);
+    const [isPrizeMenuOpen, setIsPrizeMenuOpen] = useState<boolean>(false);
+    const prizeDropdownRef = useRef<HTMLDivElement | null>(null);
 
     // Slot machine internal animation ref
     const rollIntervalRef = useRef<number | null>(null);
     const targetCandidateRef = useRef<Participant | null>(null);
     const auditSignatureRef = useRef<string>('');
     const samplePoolRef = useRef<Participant[]>([]);
+
+    const handleSelectPrizeItem = (selected: Prize) => {
+        if (isRolling || lockedCandidate || confirmingStage) return;
+
+        setActivePrize(selected);
+        setIsPrizeMenuOpen(false);
+        if (typeof window !== 'undefined') {
+            window.sessionStorage.setItem('stage_active_prize_id', String(selected.id));
+        }
+        setLockedCandidate(null);
+        setConfirmedWinner(null);
+        setShowCelebration(false);
+        auditSignatureRef.current = '';
+        setDisplayedTnkb('G ---- --');
+        setDisplayedNama('SIAP PENGUNDIAN');
+        setDisplayedAlamat('KOTA PEKALONGAN');
+
+        sync.send({
+            type: 'SELECT_PRIZE',
+            payload: { prize: selected },
+        });
+    };
+
+    useEffect(() => {
+        if (!isPrizeMenuOpen) return;
+
+        const handleClickOutside = (event: MouseEvent) => {
+            if (prizeDropdownRef.current && !prizeDropdownRef.current.contains(event.target as Node)) {
+                setIsPrizeMenuOpen(false);
+            }
+        };
+        const handleEscape = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                setIsPrizeMenuOpen(false);
+            }
+        };
+
+        document.addEventListener('mousedown', handleClickOutside);
+        window.addEventListener('keydown', handleEscape);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+            window.removeEventListener('keydown', handleEscape);
+        };
+    }, [isPrizeMenuOpen]);
 
     const handleStageStartRoll = async () => {
         if (!activePrize || isRolling || lockedCandidate) return;
@@ -501,14 +556,107 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
             {/* Central Stage Showcase Display */}
             <main className="relative z-10 flex-1 flex flex-col items-center justify-between max-w-5xl mx-auto w-full my-auto py-2 sm:py-4 max-h-[820px]">
                 
-                {/* 1. Primary Focal Point: Event Header & Active Prize Title */}
-                <header className="text-center space-y-2 shrink-0">
+                {/* 1. Primary Focal Point: Event Header & Interactive Boxed Prize Title Selector */}
+                <header className="text-center space-y-3 shrink-0 flex flex-col items-center">
                     <p className="text-xs sm:text-base md:text-lg font-extrabold tracking-wider uppercase text-slate-700">
                         Gebyar Pajak Kendaraan Bermotor Kota Pekalongan Tahun 2026
                     </p>
-                    <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-slate-950 uppercase tracking-tight leading-none text-balance">
-                        {activePrize ? activePrize.name : 'SIAP PENGUNDIAN'}
-                    </h1>
+
+                    <div ref={prizeDropdownRef} className="relative inline-flex flex-col items-center">
+                        <button
+                            type="button"
+                            onClick={() => {
+                                if (!isRolling && !lockedCandidate && !confirmingStage) {
+                                    setIsPrizeMenuOpen((prev) => !prev);
+                                }
+                            }}
+                            disabled={isRolling || Boolean(lockedCandidate) || confirmingStage}
+                            aria-haspopup="listbox"
+                            aria-expanded={isPrizeMenuOpen}
+                            className={`group inline-flex flex-col items-center justify-center rounded-2xl bg-white border-2 px-7 py-3.5 sm:px-10 sm:py-4 transition-all duration-150 ${
+                                isPrizeMenuOpen
+                                    ? 'border-slate-950 ring-4 ring-slate-950/10 shadow-[0_16px_36px_-8px_rgba(15,23,42,0.14)]'
+                                    : 'border-slate-200/90 hover:border-slate-400 shadow-[0_10px_28px_-8px_rgba(15,23,42,0.08)]'
+                            } ${
+                                isRolling || lockedCandidate || confirmingStage
+                                    ? 'cursor-default'
+                                    : 'cursor-pointer active:scale-[0.99]'
+                            }`}
+                        >
+                            <div className="inline-flex items-center justify-center">
+                                <h1 className="text-2xl sm:text-4xl md:text-5xl font-black text-slate-950 uppercase tracking-tight leading-none">
+                                    {activePrize ? activePrize.name : 'SIAP PENGUNDIAN'}
+                                </h1>
+                            </div>
+
+                            {activePrize && (
+                                <div className="mt-2 inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider tabular-nums">
+                                    <span
+                                        className={`inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full border ${
+                                            activePrize.remaining_quantity > 0
+                                                ? 'bg-amber-50 border-amber-300/80 text-amber-950'
+                                                : 'bg-rose-50 border-rose-200 text-rose-700'
+                                        }`}
+                                    >
+                                        <Trophy
+                                            size={14}
+                                            weight="fill"
+                                            className={activePrize.remaining_quantity > 0 ? 'text-amber-500' : 'text-rose-500'}
+                                        />
+                                        <span>
+                                            Sisa Kuota: {activePrize.remaining_quantity} / {activePrize.total_quantity} Unit
+                                        </span>
+                                    </span>
+                                </div>
+                            )}
+                        </button>
+
+                        {/* Custom High-Contrast Dropdown Menu for Prize Selection */}
+                        {isPrizeMenuOpen && prizes.length > 0 && (
+                            <div
+                                role="listbox"
+                                aria-label="Pilih Hadiah Undian"
+                                className="absolute top-full left-1/2 -translate-x-1/2 mt-2.5 z-50 w-[90vw] max-w-md sm:max-w-lg rounded-2xl bg-white border-2 border-slate-200 shadow-[0_24px_48px_-12px_rgba(15,23,42,0.22)] p-2 space-y-1 animate-fadeIn text-left"
+                            >
+                                {prizes.map((prize) => {
+                                    const isSelected = activePrize?.id === prize.id;
+                                    const hasQuota = prize.remaining_quantity > 0;
+
+                                    return (
+                                        <button
+                                            key={prize.id}
+                                            type="button"
+                                            role="option"
+                                            aria-selected={isSelected}
+                                            onClick={() => handleSelectPrizeItem(prize)}
+                                            className={`w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl transition-colors cursor-pointer ${
+                                                isSelected
+                                                    ? 'bg-slate-950 text-white'
+                                                    : 'hover:bg-slate-100 text-slate-900'
+                                            }`}
+                                        >
+                                            <span className="font-black text-sm sm:text-base uppercase tracking-tight truncate">
+                                                {prize.name}
+                                            </span>
+                                            <span
+                                                className={`shrink-0 inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider tabular-nums ${
+                                                    isSelected
+                                                        ? hasQuota
+                                                            ? 'bg-amber-400 text-slate-950'
+                                                            : 'bg-rose-500 text-white'
+                                                        : hasQuota
+                                                        ? 'bg-amber-50 border border-amber-300 text-amber-950'
+                                                        : 'bg-rose-50 border border-rose-200 text-rose-700'
+                                                }`}
+                                            >
+                                                Sisa {prize.remaining_quantity} / {prize.total_quantity}
+                                            </span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        )}
+                    </div>
                 </header>
 
                 {/* 2. Centerpiece Artifact: Authentic Indonesian License Plate (TNKB Plaque) */}
