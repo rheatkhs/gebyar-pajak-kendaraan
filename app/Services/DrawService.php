@@ -12,6 +12,83 @@ use Illuminate\Support\Facades\DB;
 class DrawService
 {
     /**
+     * Determine the next required draw tier and unit number for a prize.
+     *
+     * Rules:
+     * - Hadiah Utama: 3 draws per unit ('utama', 'cadangan_1', 'cadangan_2')
+     * - Hadiah Hiburan: 2 draws per unit ('utama', 'cadangan_1')
+     * - Option A: Finished per unit (Unit 1: Utama -> Cadangan 1, then Unit 2: Utama -> Cadangan 1, etc.)
+     *
+     * @return array{unit_number: int, total_units: int, winner_type: string, winner_type_label: string, required_types: array<string>, is_last_in_unit: bool, is_last_in_prize: bool}|null
+     */
+    public function getNextDrawState(Prize $prize): ?array
+    {
+        $totalUnits = (int) $prize->total_quantity;
+        $requiredTypes = $prize->category === 'utama'
+            ? ['utama', 'cadangan_1', 'cadangan_2']
+            : ['utama', 'cadangan_1'];
+
+        $confirmedWinners = Winner::where('prize_id', $prize->id)
+            ->where('is_confirmed', true)
+            ->get();
+
+        for ($u = 1; $u <= $totalUnits; $u++) {
+            $drawnTypes = $confirmedWinners
+                ->where('unit_number', $u)
+                ->pluck('winner_type')
+                ->all();
+
+            foreach ($requiredTypes as $reqType) {
+                if (! in_array($reqType, $drawnTypes, true)) {
+                    $typeLabels = [
+                        'utama' => 'PEMENANG UTAMA',
+                        'cadangan_1' => 'CADANGAN 1',
+                        'cadangan_2' => 'CADANGAN 2',
+                    ];
+
+                    $isLastInUnit = ($reqType === end($requiredTypes));
+                    $isLastInPrize = ($u === $totalUnits) && $isLastInUnit;
+
+                    return [
+                        'unit_number' => $u,
+                        'total_units' => $totalUnits,
+                        'winner_type' => $reqType,
+                        'winner_type_label' => $typeLabels[$reqType] ?? strtoupper($reqType),
+                        'required_types' => $requiredTypes,
+                        'is_last_in_unit' => $isLastInUnit,
+                        'is_last_in_prize' => $isLastInPrize,
+                        'is_complete' => false,
+                    ];
+                }
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Recalculate and synchronize remaining_quantity based on fully completed units.
+     */
+    public function syncPrizeRemainingQuantity(Prize $prize): int
+    {
+        $totalUnits = (int) $prize->total_quantity;
+        $requiredTypes = $prize->category === 'utama'
+            ? ['utama', 'cadangan_1', 'cadangan_2']
+            : ['utama', 'cadangan_1'];
+        $lastReqType = end($requiredTypes);
+
+        $completedUnits = Winner::where('prize_id', $prize->id)
+            ->where('is_confirmed', true)
+            ->where('winner_type', $lastReqType)
+            ->count();
+
+        $remaining = max(0, $totalUnits - $completedUnits);
+        $prize->update(['remaining_quantity' => $remaining]);
+
+        return $remaining;
+    }
+
+    /**
      * Pick a random candidate using CSPRNG (random_int) from eligible participants.
      *
      * @throws Exception
@@ -24,8 +101,9 @@ class DrawService
             throw new Exception("Hadiah '{$prize->name}' saat ini tidak aktif.");
         }
 
-        if ($prize->remaining_quantity <= 0) {
-            throw new Exception("Kuota hadiah '{$prize->name}' sudah habis.");
+        $nextState = $this->getNextDrawState($prize);
+        if (! $nextState) {
+            throw new Exception("Seluruh kuota dan pemenang cadangan untuk hadiah '{$prize->name}' telah selesai diundi.");
         }
 
         $eligibleQuery = Participant::query()->where('is_winner', false)->orderBy('id', 'asc');
@@ -36,7 +114,6 @@ class DrawService
         }
 
         // Cryptographically Secure Pseudo-Random Number Generator (CSPRNG)
-        // random_int generates an unbiased cryptographically random integer in range [0, totalEligible - 1]
         $randomIndex = random_int(0, $totalEligible - 1);
 
         /** @var Participant $winner */
@@ -54,11 +131,11 @@ class DrawService
             ->get(['tnkb', 'nama_pemilik', 'alamat'])
             ->toArray();
 
-        // Audit verification signature
+        // Audit verification signature including winner_type & unit_number
         $timestamp = now()->toIso8601String();
         $auditSignature = hash_hmac(
             'sha256',
-            "{$winner->id}:{$winner->tnkb}:{$prize->id}:{$randomIndex}:{$totalEligible}:{$timestamp}",
+            "{$winner->id}:{$winner->tnkb}:{$prize->id}:{$nextState['winner_type']}:{$nextState['unit_number']}:{$randomIndex}:{$totalEligible}:{$timestamp}",
             config('app.key')
         );
 
@@ -68,6 +145,8 @@ class DrawService
                 'prize_id' => $prize->id,
                 'prize_name' => $prize->name,
                 'prize_category' => $prize->category,
+                'winner_type' => $nextState['winner_type'],
+                'unit_number' => $nextState['unit_number'],
                 'candidate_id' => $winner->id,
                 'tnkb' => $winner->tnkb,
                 'nama_pemilik' => $winner->nama_pemilik,
@@ -83,6 +162,11 @@ class DrawService
         return [
             'candidate' => $winner,
             'prize' => $prize,
+            'draw_state' => $nextState,
+            'winner_type' => $nextState['winner_type'],
+            'unit_number' => $nextState['unit_number'],
+            'total_units' => $nextState['total_units'],
+            'is_complete' => $nextState['is_complete'],
             'sample_pool' => $samplePool,
             'total_eligible' => $totalEligible,
             'random_index' => $randomIndex,
@@ -108,8 +192,9 @@ class DrawService
         return DB::transaction(function () use ($prizeId, $participantId, $notes, $auditSignature, $witnesses) {
             $prize = Prize::lockForUpdate()->findOrFail($prizeId);
 
-            if ($prize->remaining_quantity <= 0) {
-                throw new Exception("Kuota hadiah '{$prize->name}' telah habis.");
+            $nextState = $this->getNextDrawState($prize);
+            if (! $nextState) {
+                throw new Exception("Seluruh kuota dan pemenang cadangan untuk hadiah '{$prize->name}' telah selesai diundi.");
             }
 
             $participant = Participant::lockForUpdate()->findOrFail($participantId);
@@ -140,15 +225,15 @@ class DrawService
                 throw new Exception('Data kandidat atau hadiah tidak sesuai dengan hasil pengundian aktif.');
             }
 
-            // Mark participant as winner
+            // Mark participant as winner (both utama and cadangan to prevent duplicate draw)
             $participant->update([
                 'is_winner' => true,
             ]);
 
-            // Decrement remaining prize quantity
-            $prize->decrement('remaining_quantity');
+            $winnerType = $payload['winner_type'] ?? $nextState['winner_type'];
+            $unitNumber = (int) ($payload['unit_number'] ?? $nextState['unit_number']);
 
-            // Record winner
+            // Record winner with winner_type and unit_number
             $winner = Winner::create([
                 'prize_id' => $prize->id,
                 'participant_id' => $participant->id,
@@ -157,10 +242,15 @@ class DrawService
                 'alamat' => $participant->alamat,
                 'prize_name' => $prize->name,
                 'prize_category' => $prize->category,
+                'winner_type' => $winnerType,
+                'unit_number' => $unitNumber,
                 'drawn_at' => now(),
                 'is_confirmed' => true,
                 'notes' => $notes,
             ]);
+
+            // Sync remaining quantity for the prize
+            $this->syncPrizeRemainingQuantity($prize);
 
             DrawLog::create([
                 'action' => 'winner_locked',
@@ -168,6 +258,8 @@ class DrawService
                     'winner_id' => $winner->id,
                     'prize_id' => $prize->id,
                     'prize_name' => $prize->name,
+                    'winner_type' => $winnerType,
+                    'unit_number' => $unitNumber,
                     'participant_id' => $participant->id,
                     'tnkb' => $participant->tnkb,
                     'nama_pemilik' => $participant->nama_pemilik,
@@ -200,9 +292,6 @@ class DrawService
             }
 
             $prize = Prize::lockForUpdate()->find($winner->prize_id);
-            if ($prize) {
-                $prize->increment('remaining_quantity');
-            }
 
             DrawLog::create([
                 'action' => 'winner_cancelled',
@@ -212,6 +301,8 @@ class DrawService
                     'nama_pemilik' => $winner->nama_pemilik,
                     'prize_id' => $winner->prize_id,
                     'prize_name' => $winner->prize_name,
+                    'winner_type' => $winner->winner_type,
+                    'unit_number' => $winner->unit_number,
                     'reason' => $reason,
                 ],
                 'ip_address' => request()->ip() ?? '127.0.0.1',
@@ -219,6 +310,10 @@ class DrawService
             ]);
 
             $winner->delete();
+
+            if ($prize) {
+                $this->syncPrizeRemainingQuantity($prize);
+            }
         });
     }
 }

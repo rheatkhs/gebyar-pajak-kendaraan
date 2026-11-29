@@ -19,6 +19,7 @@ class BeritaAcaraController extends Controller
             ->where('is_confirmed', true)
             ->orderBy('prize_category', 'asc')
             ->orderBy('prize_id', 'asc')
+            ->orderBy('unit_number', 'asc')
             ->orderBy('drawn_at', 'asc')
             ->get();
 
@@ -42,6 +43,7 @@ class BeritaAcaraController extends Controller
             ->where('is_confirmed', true)
             ->orderBy('prize_category', 'asc')
             ->orderBy('prize_id', 'asc')
+            ->orderBy('unit_number', 'asc')
             ->orderBy('drawn_at', 'asc')
             ->get();
 

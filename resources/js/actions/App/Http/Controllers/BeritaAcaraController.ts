@@ -82,7 +82,7 @@ view.form = viewForm
 
 /**
 * @see \App\Http\Controllers\BeritaAcaraController::downloadPdf
-* @see app/Http/Controllers/BeritaAcaraController.php:39
+* @see app/Http/Controllers/BeritaAcaraController.php:40
 * @route '/berita-acara/pdf'
 */
 export const downloadPdf = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -97,7 +97,7 @@ downloadPdf.definition = {
 
 /**
 * @see \App\Http\Controllers\BeritaAcaraController::downloadPdf
-* @see app/Http/Controllers/BeritaAcaraController.php:39
+* @see app/Http/Controllers/BeritaAcaraController.php:40
 * @route '/berita-acara/pdf'
 */
 downloadPdf.url = (options?: RouteQueryOptions) => {
@@ -106,7 +106,7 @@ downloadPdf.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\BeritaAcaraController::downloadPdf
-* @see app/Http/Controllers/BeritaAcaraController.php:39
+* @see app/Http/Controllers/BeritaAcaraController.php:40
 * @route '/berita-acara/pdf'
 */
 downloadPdf.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -116,7 +116,7 @@ downloadPdf.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\BeritaAcaraController::downloadPdf
-* @see app/Http/Controllers/BeritaAcaraController.php:39
+* @see app/Http/Controllers/BeritaAcaraController.php:40
 * @route '/berita-acara/pdf'
 */
 downloadPdf.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -126,7 +126,7 @@ downloadPdf.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\BeritaAcaraController::downloadPdf
-* @see app/Http/Controllers/BeritaAcaraController.php:39
+* @see app/Http/Controllers/BeritaAcaraController.php:40
 * @route '/berita-acara/pdf'
 */
 const downloadPdfForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -136,7 +136,7 @@ const downloadPdfForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'
 
 /**
 * @see \App\Http\Controllers\BeritaAcaraController::downloadPdf
-* @see app/Http/Controllers/BeritaAcaraController.php:39
+* @see app/Http/Controllers/BeritaAcaraController.php:40
 * @route '/berita-acara/pdf'
 */
 downloadPdfForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -146,7 +146,7 @@ downloadPdfForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> 
 
 /**
 * @see \App\Http\Controllers\BeritaAcaraController::downloadPdf
-* @see app/Http/Controllers/BeritaAcaraController.php:39
+* @see app/Http/Controllers/BeritaAcaraController.php:40
 * @route '/berita-acara/pdf'
 */
 downloadPdfForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

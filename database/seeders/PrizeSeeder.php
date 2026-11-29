@@ -33,7 +33,7 @@ class PrizeSeeder extends Seeder
             ],
             [
                 'category' => 'hiburan',
-                'name' => 'Televisi',
+                'name' => 'Kulkas',
                 'unit' => 'Buah',
                 'total_quantity' => 1,
                 'remaining_quantity' => 1,
@@ -42,7 +42,7 @@ class PrizeSeeder extends Seeder
             ],
             [
                 'category' => 'hiburan',
-                'name' => 'Almari Es',
+                'name' => 'Televisi',
                 'unit' => 'Buah',
                 'total_quantity' => 1,
                 'remaining_quantity' => 1,
@@ -69,7 +69,7 @@ class PrizeSeeder extends Seeder
             ],
             [
                 'category' => 'hiburan',
-                'name' => 'Kipas Angin',
+                'name' => 'Magic Com',
                 'unit' => 'Buah',
                 'total_quantity' => 6,
                 'remaining_quantity' => 6,
@@ -78,7 +78,7 @@ class PrizeSeeder extends Seeder
             ],
             [
                 'category' => 'hiburan',
-                'name' => 'Magic Com',
+                'name' => 'Kipas Angin',
                 'unit' => 'Buah',
                 'total_quantity' => 6,
                 'remaining_quantity' => 6,
@@ -86,6 +86,8 @@ class PrizeSeeder extends Seeder
                 'is_active' => true,
             ],
         ];
+
+        Prize::where('name', 'Almari Es')->update(['name' => 'Kulkas']);
 
         foreach ($prizes as $prize) {
             Prize::updateOrCreate(

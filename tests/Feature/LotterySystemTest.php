@@ -105,6 +105,13 @@ class LotterySystemTest extends TestCase
             'is_winner' => false,
         ]);
 
+        $p3 = Participant::create([
+            'tnkb' => 'G 9999 CC',
+            'nama_pemilik' => 'Ahmad Dahlan',
+            'alamat' => 'Pekalongan Utara',
+            'is_winner' => false,
+        ]);
+
         // 0. Verify unauthenticated requests are rejected with 401
         $this->postJson('/operator/draw', ['prize_id' => $prize->id])
             ->assertStatus(401);
@@ -117,7 +124,7 @@ class LotterySystemTest extends TestCase
 
         $admin = User::factory()->create();
 
-        // 1. Draw candidate as authenticated operator
+        // 1. Draw candidate 1 (Pemenang Utama) as authenticated operator
         $drawResponse = $this->actingAs($admin)->postJson('/operator/draw', [
             'prize_id' => $prize->id,
         ]);
@@ -129,7 +136,9 @@ class LotterySystemTest extends TestCase
 
         $candidateId = $drawResponse->json('data.candidate.id');
         $auditSignature = $drawResponse->json('data.audit_signature');
-        $this->assertContains($candidateId, [$p1->id, $p2->id]);
+        $this->assertEquals('utama', $drawResponse->json('data.winner_type'));
+        $this->assertEquals(1, $drawResponse->json('data.unit_number'));
+        $this->assertContains($candidateId, [$p1->id, $p2->id, $p3->id]);
         $this->assertNotEmpty($auditSignature);
 
         // 2. Reject confirmation with invalid / tampered audit signature
@@ -157,7 +166,7 @@ class LotterySystemTest extends TestCase
                 'success' => false,
             ]);
 
-        // 4. Confirm winner with valid audit signature
+        // 4. Confirm winner 1 (Pemenang Utama) with valid audit signature
         $confirmResponse = $this->actingAs($admin)->postJson('/operator/confirm', [
             'prize_id' => $prize->id,
             'participant_id' => $candidateId,
@@ -170,34 +179,93 @@ class LotterySystemTest extends TestCase
                 'success' => true,
             ]);
 
-        // Assert winner saved in DB
+        // Assert winner 1 saved in DB with correct winner_type
         $this->assertDatabaseHas('winners', [
             'prize_id' => $prize->id,
             'participant_id' => $candidateId,
+            'winner_type' => 'utama',
+            'unit_number' => 1,
         ]);
 
         // Assert participant marked as winner
         $this->assertTrue(Participant::find($candidateId)->is_winner);
 
-        // Assert prize quantity decremented
+        // For Hadiah Utama, unit 1 requires 3 draws (1 Utama + 2 Cadangan).
+        // Since only 1 draw (Utama) is confirmed, remaining_quantity is still 1.
+        $this->assertEquals(1, $prize->fresh()->remaining_quantity);
+
+        // 5. Draw candidate 2 (Cadangan 1)
+        $draw2Response = $this->actingAs($admin)->postJson('/operator/draw', [
+            'prize_id' => $prize->id,
+        ]);
+        $draw2Response->assertStatus(200);
+        $this->assertEquals('cadangan_1', $draw2Response->json('data.winner_type'));
+        $this->assertEquals(1, $draw2Response->json('data.unit_number'));
+        $candidate2Id = $draw2Response->json('data.candidate.id');
+        $auditSignature2 = $draw2Response->json('data.audit_signature');
+
+        $confirm2Response = $this->actingAs($admin)->postJson('/operator/confirm', [
+            'prize_id' => $prize->id,
+            'participant_id' => $candidate2Id,
+            'audit_signature' => $auditSignature2,
+        ]);
+        $confirm2Response->assertStatus(200);
+        $this->assertDatabaseHas('winners', [
+            'prize_id' => $prize->id,
+            'participant_id' => $candidate2Id,
+            'winner_type' => 'cadangan_1',
+            'unit_number' => 1,
+        ]);
+        $this->assertEquals(1, $prize->fresh()->remaining_quantity);
+
+        // 6. Draw candidate 3 (Cadangan 2 - Final draw for Unit 1)
+        $draw3Response = $this->actingAs($admin)->postJson('/operator/draw', [
+            'prize_id' => $prize->id,
+        ]);
+        $draw3Response->assertStatus(200);
+        $this->assertEquals('cadangan_2', $draw3Response->json('data.winner_type'));
+        $this->assertEquals(1, $draw3Response->json('data.unit_number'));
+        $candidate3Id = $draw3Response->json('data.candidate.id');
+        $auditSignature3 = $draw3Response->json('data.audit_signature');
+
+        $confirm3Response = $this->actingAs($admin)->postJson('/operator/confirm', [
+            'prize_id' => $prize->id,
+            'participant_id' => $candidate3Id,
+            'audit_signature' => $auditSignature3,
+        ]);
+        $confirm3Response->assertStatus(200);
+        $this->assertDatabaseHas('winners', [
+            'prize_id' => $prize->id,
+            'participant_id' => $candidate3Id,
+            'winner_type' => 'cadangan_2',
+            'unit_number' => 1,
+        ]);
+
+        // After all 3 draws for unit 1 completed, remaining_quantity is 0!
         $this->assertEquals(0, $prize->fresh()->remaining_quantity);
 
-        // 5. Prevent duplicate winning
-        $secondDrawResponse = $this->actingAs($admin)->postJson('/operator/confirm', [
+        // 7. Prevent duplicate winning
+        $duplicateResponse = $this->actingAs($admin)->postJson('/operator/confirm', [
             'prize_id' => $prize->id,
             'participant_id' => $candidateId,
             'audit_signature' => $auditSignature,
         ]);
-        $secondDrawResponse->assertStatus(422);
+        $duplicateResponse->assertStatus(422);
 
-        // 6. Cancel winner
-        $winner = Winner::where('participant_id', $candidateId)->firstOrFail();
-        $cancelResponse = $this->actingAs($admin)->postJson("/operator/cancel/{$winner->id}", [
+        // 8. Prevent drawing again when all draws are complete
+        $overflowDraw = $this->actingAs($admin)->postJson('/operator/draw', [
+            'prize_id' => $prize->id,
+        ]);
+        $overflowDraw->assertStatus(422);
+
+        // 9. Cancel winner (candidate 3)
+        $winner3 = Winner::where('participant_id', $candidate3Id)->firstOrFail();
+        $cancelResponse = $this->actingAs($admin)->postJson("/operator/cancel/{$winner3->id}", [
             'reason' => 'Verifikasi dokumen tidak lengkap',
         ]);
 
         $cancelResponse->assertStatus(200);
-        $this->assertFalse(Participant::find($candidateId)->is_winner);
+        $this->assertFalse(Participant::find($candidate3Id)->is_winner);
         $this->assertEquals(1, $prize->fresh()->remaining_quantity);
     }
 

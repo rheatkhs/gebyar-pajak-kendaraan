@@ -196,11 +196,32 @@
     </table>
 
     <div class="intro">
-        <p>PIHAK KEDUA dinyatakan sebagai Pemenang dan telah melakukan serah terima barang hadiah <strong>Gebyar Pajak Kendaraan Bermotor Kota Pekalongan Tahun {{ date('Y') }}</strong> dari PIHAK KESATU kepada PIHAK KEDUA berupa:</p>
+        <p>PIHAK KEDUA dinyatakan sebagai Pemenang
+            @if($winner->winner_type === 'cadangan_1')
+                (Cadangan 1)
+            @elseif($winner->winner_type === 'cadangan_2')
+                (Cadangan 2)
+            @else
+                (Pemenang Utama)
+            @endif
+        dan telah melakukan serah terima barang hadiah <strong>Gebyar Pajak Kendaraan Bermotor Kota Pekalongan Tahun {{ date('Y') }}</strong> dari PIHAK KESATU kepada PIHAK KEDUA berupa:</p>
     </div>
 
     <div class="prize-box">
         HADIAH 1 UNIT: {{ strtoupper($winner->prize_name) }}
+        @if($winner->unit_number && ($winner->prize?->total_quantity ?? 1) > 1)
+            (UNIT {{ $winner->unit_number }})
+        @endif
+        <div style="font-size: 8.5pt; font-weight: normal; margin-top: 3px; color: #444;">
+            STATUS: 
+            @if($winner->winner_type === 'cadangan_1')
+                CADANGAN 1
+            @elseif($winner->winner_type === 'cadangan_2')
+                CADANGAN 2
+            @else
+                PEMENANG UTAMA
+            @endif
+        </div>
     </div>
 
     <div class="closing">

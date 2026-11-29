@@ -15,10 +15,62 @@ import type {
     Prize, 
     Participant, 
     Winner, 
-    BroadcastMessage 
+    BroadcastMessage,
+    WinnerType,
+    DrawState 
 } from '@/types';
 import { sync } from '@/utils/sync';
 import { sound } from '@/utils/audio';
+
+export interface NextDrawInfo {
+    unit_number: number;
+    total_units: number;
+    winner_type: WinnerType;
+    winner_type_label: string;
+    is_complete: boolean;
+}
+
+export function getNextDrawState(prize: Prize | null, allWinners: Winner[]): NextDrawInfo | null {
+    if (!prize) return null;
+    const totalUnits = prize.total_quantity;
+    const requiredTypes: WinnerType[] =
+        prize.category === 'utama'
+            ? ['utama', 'cadangan_1', 'cadangan_2']
+            : ['utama', 'cadangan_1'];
+
+    const prizeWinners = allWinners.filter((w) => w.prize_id === prize.id && w.is_confirmed !== false);
+
+    for (let u = 1; u <= totalUnits; u++) {
+        const drawnTypes = prizeWinners
+            .filter((w) => (w.unit_number || 1) === u)
+            .map((w) => w.winner_type || 'utama');
+
+        for (const reqType of requiredTypes) {
+            if (!drawnTypes.includes(reqType)) {
+                const labelMap: Record<WinnerType, string> = {
+                    utama: 'PEMENANG UTAMA',
+                    cadangan_1: 'CADANGAN 1',
+                    cadangan_2: 'CADANGAN 2',
+                };
+                return {
+                    unit_number: u,
+                    total_units: totalUnits,
+                    winner_type: reqType,
+                    winner_type_label: labelMap[reqType],
+                    is_complete: false,
+                };
+            }
+        }
+    }
+
+    return {
+        unit_number: totalUnits,
+        total_units: totalUnits,
+        winner_type: 'utama',
+        winner_type_label: 'SEMUA KUOTA TELAH DIUNDI',
+        is_complete: true,
+    };
+}
 
 interface ParsedPlate {
     prefix: string;
@@ -246,13 +298,15 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
 
                 setPrizes((prev) =>
                     prev.map((p) =>
-                        p.id === activePrize.id
-                            ? { ...p, remaining_quantity: Math.max(0, p.remaining_quantity - 1) }
+                        p.id === newWinner.prize_id
+                            ? (newWinner.prize || p)
                             : p
                     )
                 );
                 setActivePrize((prev) =>
-                    prev ? { ...prev, remaining_quantity: Math.max(0, prev.remaining_quantity - 1) } : null
+                    prev && prev.id === newWinner.prize_id
+                        ? (newWinner.prize || prev)
+                        : prev
                 );
                 setWinners((prev) => [newWinner, ...prev]);
 
@@ -547,6 +601,8 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [showCelebration, isRolling, activePrize, lockedCandidate, confirmedWinner, confirmingStage]);
 
+    const nextDraw = getNextDrawState(activePrize, winners);
+
     return (
         <div
             className={`h-dvh max-h-dvh w-full text-slate-950 flex flex-col justify-between px-6 py-6 sm:px-10 sm:py-8 md:px-14 md:py-10 select-none font-sans overflow-hidden relative selection:bg-amber-400 selection:text-slate-950 transition-colors duration-300 ${
@@ -609,24 +665,48 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                                 </h1>
                             </div>
 
-                            {activePrize && (
-                                <div className="mt-2 inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold uppercase tracking-wider tabular-nums">
-                                    <span
-                                        className={`inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full border ${
-                                            activePrize.remaining_quantity > 0
-                                                ? 'bg-amber-50 border-amber-300/80 text-amber-950'
-                                                : 'bg-rose-50 border-rose-200 text-rose-700'
-                                        }`}
-                                    >
-                                        <Trophy
-                                            size={14}
-                                            weight="fill"
-                                            className={activePrize.remaining_quantity > 0 ? 'text-amber-500' : 'text-rose-500'}
-                                        />
-                                        <span>
-                                            Sisa Kuota: {activePrize.remaining_quantity} / {activePrize.total_quantity} Unit
+                            {activePrize && nextDraw && (
+                                <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm font-extrabold uppercase tracking-wider tabular-nums">
+                                    {nextDraw.is_complete ? (
+                                        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-slate-200 text-slate-700">
+                                            <CheckCircle size={14} weight="fill" className="text-slate-600" />
+                                            <span>Semua Kuota Telah Selesai Diundi</span>
                                         </span>
-                                    </span>
+                                    ) : (
+                                        <>
+                                            <span
+                                                className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-white shadow-2xs ${
+                                                    nextDraw.winner_type === 'utama'
+                                                        ? 'bg-emerald-600'
+                                                        : nextDraw.winner_type === 'cadangan_1'
+                                                        ? 'bg-sky-600'
+                                                        : 'bg-purple-600'
+                                                }`}
+                                            >
+                                                <span>{nextDraw.winner_type_label}</span>
+                                                {nextDraw.total_units > 1 && (
+                                                    <span className="opacity-90">• Unit {nextDraw.unit_number} dari {nextDraw.total_units}</span>
+                                                )}
+                                            </span>
+
+                                            <span
+                                                className={`inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full border ${
+                                                    activePrize.remaining_quantity > 0
+                                                        ? 'bg-amber-50 border-amber-300/80 text-amber-950'
+                                                        : 'bg-rose-50 border-rose-200 text-rose-700'
+                                                }`}
+                                            >
+                                                <Trophy
+                                                    size={14}
+                                                    weight="fill"
+                                                    className={activePrize.remaining_quantity > 0 ? 'text-amber-500' : 'text-rose-500'}
+                                                />
+                                                <span>
+                                                    Sisa: {activePrize.remaining_quantity} / {activePrize.total_quantity} Unit
+                                                </span>
+                                            </span>
+                                        </>
+                                    )}
                                 </div>
                             )}
                         </button>
@@ -640,7 +720,8 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                             >
                                 {prizes.map((prize) => {
                                     const isSelected = activePrize?.id === prize.id;
-                                    const hasQuota = prize.remaining_quantity > 0;
+                                    const pState = getNextDrawState(prize, winners);
+                                    const isDone = pState?.is_complete ?? false;
 
                                     return (
                                         <button
@@ -655,18 +736,25 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                                                     : 'hover:bg-slate-100 text-slate-900'
                                             }`}
                                         >
-                                            <span className="font-black text-sm sm:text-base uppercase tracking-tight truncate">
-                                                {prize.name}
-                                            </span>
+                                            <div className="flex flex-col text-left">
+                                                <span className="font-black text-sm sm:text-base uppercase tracking-tight truncate">
+                                                    {prize.name}
+                                                </span>
+                                                <span className="text-[11px] font-semibold opacity-75">
+                                                    {isDone
+                                                        ? 'Selesai diundi'
+                                                        : `Target: ${pState?.winner_type_label} ${pState && pState.total_units > 1 ? `(Unit ${pState.unit_number})` : ''}`}
+                                                </span>
+                                            </div>
                                             <span
                                                 className={`shrink-0 inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider tabular-nums ${
                                                     isSelected
-                                                        ? hasQuota
+                                                        ? !isDone
                                                             ? 'bg-amber-400 text-slate-950'
-                                                            : 'bg-rose-500 text-white'
-                                                        : hasQuota
+                                                            : 'bg-slate-700 text-white'
+                                                        : !isDone
                                                         ? 'bg-amber-50 border border-amber-300 text-amber-950'
-                                                        : 'bg-rose-50 border border-rose-200 text-rose-700'
+                                                        : 'bg-slate-100 border border-slate-200 text-slate-500'
                                                 }`}
                                             >
                                                 Sisa {prize.remaining_quantity} / {prize.total_quantity}
@@ -726,7 +814,25 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                 <footer className="w-full max-w-3xl flex flex-col items-center justify-center text-center gap-4 shrink-0 min-h-[88px]">
                     {/* Locked Candidate Details (Festive Winner Showcase Card) */}
                     {lockedCandidate && (
-                        <div className="w-full max-w-2xl rounded-2xl bg-white border-2 border-amber-400 shadow-[0_20px_50px_-12px_rgba(245,158,11,0.3)] ring-4 ring-amber-400/15 px-6 py-4 sm:py-5 text-center space-y-1 animate-fadeIn">
+                        <div className="w-full max-w-2xl rounded-2xl bg-white border-2 border-amber-400 shadow-[0_20px_50px_-12px_rgba(245,158,11,0.3)] ring-4 ring-amber-400/15 px-6 py-4 sm:py-5 text-center space-y-1.5 animate-fadeIn">
+                            {nextDraw && !nextDraw.is_complete && (
+                                <div className="flex justify-center mb-0.5">
+                                    <span
+                                        className={`inline-flex items-center gap-1.5 px-3.5 py-0.5 rounded-full text-xs font-black uppercase tracking-wider text-white shadow-2xs ${
+                                            nextDraw.winner_type === 'utama'
+                                                ? 'bg-emerald-600'
+                                                : nextDraw.winner_type === 'cadangan_1'
+                                                ? 'bg-sky-600'
+                                                : 'bg-purple-600'
+                                        }`}
+                                    >
+                                        <span>{nextDraw.winner_type_label}</span>
+                                        {nextDraw.total_units > 1 && (
+                                            <span>• UNIT {nextDraw.unit_number} DARI {nextDraw.total_units}</span>
+                                        )}
+                                    </span>
+                                </div>
+                            )}
                             <div className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-950 tracking-tight leading-snug line-clamp-1">
                                 {lockedCandidate.nama_pemilik}
                             </div>
@@ -742,7 +848,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                             {!isRolling && !lockedCandidate ? (
                                 <button
                                     onClick={handleStageStartRoll}
-                                    disabled={stageLoading || (activePrize.remaining_quantity ?? 0) <= 0}
+                                    disabled={stageLoading || (nextDraw?.is_complete ?? false)}
                                     type="button"
                                     aria-label="Putar Undian"
                                     className="inline-flex items-center justify-center gap-3 rounded-full bg-slate-950 hover:bg-slate-800 active:scale-[0.98] text-white font-black text-lg sm:text-xl tracking-wider uppercase px-10 py-4 sm:px-14 sm:py-5 shadow-[0_14px_28px_-6px_rgba(15,23,42,0.35)] border border-slate-800 transition-all duration-150 cursor-pointer disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-950"
@@ -752,7 +858,17 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                                     ) : (
                                         <Play size={24} weight="fill" className="text-amber-400 shrink-0" />
                                     )}
-                                    <span>{stageLoading ? 'MEMPROSES...' : 'PUTAR UNDIAN'}</span>
+                                    <span>
+                                        {stageLoading
+                                            ? 'MEMPROSES...'
+                                            : nextDraw?.is_complete
+                                            ? 'KUOTA SELESAI'
+                                            : `PUTAR: ${nextDraw?.winner_type_label || 'UNDIAN'}${
+                                                  nextDraw && nextDraw.total_units > 1
+                                                      ? ` (UNIT ${nextDraw.unit_number})`
+                                                      : ''
+                                              }`}
+                                    </span>
                                 </button>
                             ) : isRolling ? (
                                 <button
@@ -788,7 +904,11 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                                         ) : (
                                             <CheckCircle size={22} weight="fill" className="text-white shrink-0" />
                                         )}
-                                        <span>{confirmingStage ? 'MENGESAHKAN...' : 'SAH'}</span>
+                                        <span>
+                                            {confirmingStage
+                                                ? 'MENGESAHKAN...'
+                                                : `SAHKAN ${nextDraw?.winner_type_label || 'PEMENANG'}`}
+                                        </span>
                                     </button>
                                 </div>
                             ) : null}

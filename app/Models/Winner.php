@@ -20,6 +20,8 @@ class Winner extends Model
         'alamat',
         'prize_name',
         'prize_category',
+        'winner_type',
+        'unit_number',
         'drawn_at',
         'is_confirmed',
         'notes',

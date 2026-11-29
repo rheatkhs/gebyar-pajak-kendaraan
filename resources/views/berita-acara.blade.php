@@ -193,8 +193,21 @@
                 <tr>
                     <td style="text-align: center;">{{ $index + 1 }}</td>
                     <td>
-                        <strong>{{ $w->prize_name }}</strong><br>
-                        <small style="color: #444;">({{ strtoupper($w->prize_category) }})</small>
+                        <strong>{{ $w->prize_name }}</strong>
+                        @if($w->unit_number && ($w->prize?->total_quantity ?? 1) > 1)
+                            <span style="font-size: 9pt; font-weight: normal; color: #444;">(Unit {{ $w->unit_number }})</span>
+                        @endif
+                        <br>
+                        <small style="color: #444;">
+                            @if($w->winner_type === 'cadangan_1')
+                                <strong>[CADANGAN 1]</strong>
+                            @elseif($w->winner_type === 'cadangan_2')
+                                <strong>[CADANGAN 2]</strong>
+                            @else
+                                <strong>[PEMENANG UTAMA]</strong>
+                            @endif
+                            ({{ strtoupper($w->prize_category) }})
+                        </small>
                     </td>
                     <td style="text-align: center; font-weight: bold; font-family: monospace; font-size: 11pt;">{{ $w->tnkb }}</td>
                     <td>{{ $w->nama_pemilik }}</td>

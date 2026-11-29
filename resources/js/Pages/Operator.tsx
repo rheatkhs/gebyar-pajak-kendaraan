@@ -74,6 +74,7 @@ export default function Operator({
     const [currentCandidate, setCurrentCandidate] = useState<Participant | null>(null);
     const [currentAuditSignature, setCurrentAuditSignature] = useState<string>('');
     const [currentSamplePool, setCurrentSamplePool] = useState<Participant[]>([]);
+    const [currentDrawResult, setCurrentDrawResult] = useState<DrawCandidateResult | null>(null);
     const [loadingDraw, setLoadingDraw] = useState<boolean>(false);
     const [confirmingWinner, setConfirmingWinner] = useState<boolean>(false);
 
@@ -249,6 +250,7 @@ export default function Operator({
                 setCurrentCandidate(drawData.candidate);
                 setCurrentAuditSignature(drawData.audit_signature);
                 setCurrentSamplePool(drawData.sample_pool);
+                setCurrentDrawResult(drawData);
                 setIsRolling(true);
 
                 sync.send({
@@ -258,6 +260,8 @@ export default function Operator({
                         candidate: drawData.candidate,
                         samplePool: drawData.sample_pool,
                         auditSignature: drawData.audit_signature,
+                        winner_type: drawData.winner_type,
+                        unit_number: drawData.unit_number,
                     },
                 });
 
@@ -837,7 +841,27 @@ export default function Operator({
                                             {recentWinners.map((winner, idx) => (
                                                 <TableRow key={winner.id}>
                                                     <TableCell className="font-mono text-muted-foreground text-xs">{idx + 1}</TableCell>
-                                                    <TableCell className="font-semibold text-xs text-primary">{winner.prize_name}</TableCell>
+                                                    <TableCell className="font-semibold text-xs text-primary">
+                                                        <div className="flex flex-col gap-0.5">
+                                                            <span className="font-semibold text-foreground">
+                                                                {winner.prize_name}
+                                                                {winner.unit_number && (winner.prize?.total_quantity ?? 1) > 1 ? ` (Unit ${winner.unit_number})` : ''}
+                                                            </span>
+                                                            {winner.winner_type === 'cadangan_1' ? (
+                                                                <span className="inline-flex w-fit items-center px-1.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-blue-100 text-blue-700">
+                                                                    Cadangan 1
+                                                                </span>
+                                                            ) : winner.winner_type === 'cadangan_2' ? (
+                                                                <span className="inline-flex w-fit items-center px-1.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-purple-100 text-purple-700">
+                                                                    Cadangan 2
+                                                                </span>
+                                                            ) : (
+                                                                <span className="inline-flex w-fit items-center px-1.5 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-700">
+                                                                    Utama
+                                                                </span>
+                                                            )}
+                                                        </div>
+                                                    </TableCell>
                                                     <TableCell className="font-mono font-bold text-xs">{winner.tnkb}</TableCell>
                                                     <TableCell className="font-medium text-xs">{winner.nama_pemilik}</TableCell>
                                                     <TableCell className="text-muted-foreground text-xs max-w-xs truncate">{winner.alamat}</TableCell>
@@ -1063,11 +1087,31 @@ export default function Operator({
                                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-2">
                                     <div>
                                         <span className="text-[11px] font-medium text-muted-foreground block">Hadiah yang Dimenangkan</span>
-                                        <span className="text-sm font-bold text-foreground">{selectedPrize.name}</span>
+                                        <div className="flex items-center gap-1.5">
+                                            <span className="text-sm font-bold text-foreground">{selectedPrize.name}</span>
+                                            {currentDrawResult?.unit_number && selectedPrize.total_quantity > 1 && (
+                                                <span className="text-xs font-semibold text-muted-foreground">Unit {currentDrawResult.unit_number}</span>
+                                            )}
+                                        </div>
                                     </div>
-                                    <Badge variant="outline" className="text-xs font-semibold uppercase tracking-wider text-primary border-primary/30 bg-primary/5">
-                                        Kategori {selectedPrize.category}
-                                    </Badge>
+                                    <div className="flex items-center gap-1.5">
+                                        {currentDrawResult?.winner_type === 'cadangan_1' ? (
+                                            <Badge className="text-xs font-semibold uppercase tracking-wider bg-blue-100 text-blue-800 border-blue-300">
+                                                Cadangan 1
+                                            </Badge>
+                                        ) : currentDrawResult?.winner_type === 'cadangan_2' ? (
+                                            <Badge className="text-xs font-semibold uppercase tracking-wider bg-purple-100 text-purple-800 border-purple-300">
+                                                Cadangan 2
+                                            </Badge>
+                                        ) : (
+                                            <Badge className="text-xs font-semibold uppercase tracking-wider bg-emerald-100 text-emerald-800 border-emerald-300">
+                                                Pemenang Utama
+                                            </Badge>
+                                        )}
+                                        <Badge variant="outline" className="text-xs font-semibold uppercase tracking-wider text-primary border-primary/30 bg-primary/5">
+                                            Kategori {selectedPrize.category}
+                                        </Badge>
+                                    </div>
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-0.5">
                                     <div>

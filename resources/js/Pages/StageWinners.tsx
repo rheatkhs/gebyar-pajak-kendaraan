@@ -204,11 +204,35 @@ export default function StageWinners({ confirmedWinners: initialWinners = [] }: 
                                                         </div>
                                                     </td>
 
-                                                    {/* Prize Name */}
+                                                    {/* Prize Name & Winner Tier */}
                                                     <td className="py-4 sm:py-5 px-4 sm:px-6 whitespace-nowrap">
-                                                        <span className="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-900 font-extrabold text-xs sm:text-sm uppercase tracking-wide">
-                                                            {prizeName}
-                                                        </span>
+                                                        <div className="flex flex-col gap-1.5 items-start">
+                                                            <div className="flex items-center gap-1.5 flex-wrap">
+                                                                <span className="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-900 font-extrabold text-xs sm:text-sm uppercase tracking-wide">
+                                                                    {prizeName}
+                                                                </span>
+                                                                {winner.unit_number && (winner.prize?.total_quantity ?? 1) > 1 && (
+                                                                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 border border-slate-200">
+                                                                        Unit {winner.unit_number}
+                                                                    </span>
+                                                                )}
+                                                            </div>
+                                                            <div>
+                                                                {winner.winner_type === 'cadangan_1' ? (
+                                                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-black uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">
+                                                                        Cadangan 1
+                                                                    </span>
+                                                                ) : winner.winner_type === 'cadangan_2' ? (
+                                                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-black uppercase tracking-wider bg-purple-50 text-purple-700 border border-purple-200">
+                                                                        Cadangan 2
+                                                                    </span>
+                                                                ) : (
+                                                                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                                                        Pemenang Utama
+                                                                    </span>
+                                                                )}
+                                                            </div>
+                                                        </div>
                                                     </td>
 
                                                     {/* Drawn Timestamp */}

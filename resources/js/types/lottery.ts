@@ -21,6 +21,18 @@ export interface Prize {
     updated_at?: string;
 }
 
+export type WinnerType = 'utama' | 'cadangan_1' | 'cadangan_2';
+
+export interface DrawState {
+    unit_number: number;
+    total_units: number;
+    winner_type: WinnerType;
+    winner_type_label: string;
+    required_types: WinnerType[];
+    is_last_in_unit: boolean;
+    is_last_in_prize: boolean;
+}
+
 export interface Winner {
     id: number;
     prize_id: number;
@@ -30,6 +42,8 @@ export interface Winner {
     alamat: string;
     prize_name: string;
     prize_category: string;
+    winner_type?: WinnerType;
+    unit_number?: number;
     drawn_at: string;
     is_confirmed: boolean;
     notes?: string | null;
@@ -50,6 +64,11 @@ export interface DrawLog {
 export interface DrawCandidateResult {
     candidate: Participant;
     prize: Prize;
+    draw_state?: DrawState;
+    winner_type?: WinnerType;
+    unit_number?: number;
+    total_units?: number;
+    is_complete?: boolean;
     sample_pool: Participant[];
     total_eligible: number;
     random_index: number;
@@ -75,7 +94,7 @@ export interface StagePageProps {
 
 export type BroadcastMessage =
     | { type: 'SELECT_PRIZE'; payload: { prize: Prize }; msgId?: string }
-    | { type: 'START_ROLL'; payload: { prize: Prize; candidate: Participant; samplePool: Participant[]; auditSignature?: string }; msgId?: string }
+    | { type: 'START_ROLL'; payload: { prize: Prize; candidate: Participant; samplePool: Participant[]; auditSignature?: string; winner_type?: WinnerType; unit_number?: number }; msgId?: string }
     | { type: 'STOP_ROLL'; payload: { candidate: Participant; prize?: Prize; auditSignature?: string }; msgId?: string }
     | { type: 'CONFIRM_WINNER'; payload: { winner: Winner }; msgId?: string }
     | { type: 'CANCEL_WINNER'; payload: { winnerId: number }; msgId?: string }
