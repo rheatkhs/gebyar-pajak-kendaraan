@@ -70,31 +70,44 @@
         table.data {
             width: 100%;
             border-collapse: collapse;
-            margin: 14px 0;
-            font-size: 10pt;
+            margin: 12px 0;
+            font-size: 9.5pt;
+            page-break-inside: auto;
+        }
+        table.data thead {
+            display: table-header-group;
+        }
+        table.data tr {
+            page-break-inside: avoid;
+            page-break-after: auto;
         }
         table.data th, table.data td {
             border: 1px solid #000;
-            padding: 6px 8px;
+            padding: 5px 6px;
         }
         table.data th {
             background-color: #f2f2f2;
             text-align: center;
             font-weight: bold;
         }
+        .closing-sign-wrapper {
+            page-break-inside: avoid;
+            margin-top: 16px;
+        }
         .signature-table {
             width: 100%;
-            margin-top: 30px;
+            margin-top: 16px;
             border-collapse: collapse;
-            font-size: 10pt;
+            font-size: 9.5pt;
+            page-break-inside: avoid;
         }
         .signature-table td {
             text-align: center;
             vertical-align: top;
-            padding: 8px 4px;
+            padding: 6px 4px;
         }
         .sign-space {
-            height: 70px;
+            height: 60px;
         }
         .name {
             font-weight: bold;
@@ -137,6 +150,18 @@
             }
             body {
                 padding: 0;
+            }
+            table.data thead {
+                display: table-header-group;
+            }
+            table.data tr {
+                page-break-inside: avoid;
+            }
+            .closing-sign-wrapper {
+                page-break-inside: avoid;
+            }
+            .signature-table {
+                page-break-inside: avoid;
             }
         }
     </style>
@@ -221,48 +246,50 @@
         </tbody>
     </table>
 
-    <div class="content">
-        <p>Demikianlah berita acara pengundian gebyar pajak daerah ini dibuat dengan sebenarnya dan dapat dipergunakan sebagaimana mestinya.</p>
-    </div>
+    <div class="closing-sign-wrapper">
+        <div class="content">
+            <p>Demikianlah berita acara pengundian gebyar pajak daerah ini dibuat dengan sebenarnya dan dapat dipergunakan sebagaimana mestinya.</p>
+        </div>
 
-    <table class="signature-table">
-        <tr>
-            <td colspan="3" style="text-align: right; padding-bottom: 8px; font-size: 11pt;">
-                Pekalongan, {{ $eventDateShort ?? '3 Desember 2026' }}
-            </td>
-        </tr>
-        <tr>
-            <td colspan="3" style="text-align: center; padding-bottom: 24px;">
-                Kepala Badan Pendapatan Daerah<br>
-                Kota Pekalongan
-                <div class="sign-space"></div>
-                <div class="name">Ir. ANITA HERU KUSUMORINI, M.Sc.</div>
-                <div>NIP. 19650717 199203 2 014</div>
-            </td>
-        </tr>
-        <tr>
-            <td colspan="3" style="text-align: left; font-weight: bold; padding-bottom: 8px;">
-                Saksi-Saksi:
-            </td>
-        </tr>
-        <tr>
-            <td style="width: 33.3%;">
-                Notaris
-                <div class="sign-space"></div>
-                <div class="name">EDY SUPARNO, SH., M.Kn.</div>
-            </td>
-            <td style="width: 33.3%;">
-                Saksi I (Dinsos P2KP)
-                <div class="sign-space"></div>
-                <div class="name">AHMAD HUSNI, S.Kom., M.Eng.</div>
-            </td>
-            <td style="width: 33.3%;">
-                Saksi II (Kepolisian)
-                <div class="sign-space"></div>
-                <div class="name">AKP. SLAMET MUSTAMTO, S.H., M.H.</div>
-            </td>
-        </tr>
-    </table>
+        <table class="signature-table">
+            <tr>
+                <td colspan="3" style="text-align: right; padding-bottom: 8px; font-size: 11pt;">
+                    Pekalongan, {{ $eventDateShort ?? '3 Desember 2026' }}
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3" style="text-align: center; padding-bottom: 24px;">
+                    Kepala Badan Pendapatan Daerah<br>
+                    Kota Pekalongan
+                    <div class="sign-space"></div>
+                    <div class="name">Ir. ANITA HERU KUSUMORINI, M.Sc.</div>
+                    <div>NIP. 19650717 199203 2 014</div>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3" style="text-align: left; font-weight: bold; padding-bottom: 8px;">
+                    Saksi-Saksi:
+                </td>
+            </tr>
+            <tr>
+                <td style="width: 33.3%;">
+                    Notaris
+                    <div class="sign-space"></div>
+                    <div class="name">EDY SUPARNO, SH., M.Kn.</div>
+                </td>
+                <td style="width: 33.3%;">
+                    Saksi I (Dinsos P2KP)
+                    <div class="sign-space"></div>
+                    <div class="name">AHMAD HUSNI, S.Kom., M.Eng.</div>
+                </td>
+                <td style="width: 33.3%;">
+                    Saksi II (Kepolisian)
+                    <div class="sign-space"></div>
+                    <div class="name">AKP. SLAMET MUSTAMTO, S.H., M.H.</div>
+                </td>
+            </tr>
+        </table>
+    </div>
 
 </body>
 </html>

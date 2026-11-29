@@ -131,10 +131,10 @@ export default function BeritaAcara({
                             </span>
                         </div>
 
-                        <div className="rounded-lg border border-border overflow-hidden">
-                            <Table>
-                                <TableHeader>
-                                    <TableRow className="bg-muted/30">
+                        <div className="rounded-lg border border-border overflow-hidden print:border-none print:overflow-visible">
+                            <Table className="print:text-[10px]">
+                                <TableHeader className="print:table-header-group">
+                                    <TableRow className="bg-muted/30 print:bg-transparent">
                                         <TableHead className="w-10 text-center text-xs font-bold">No</TableHead>
                                         <TableHead className="text-xs font-bold">Hadiah</TableHead>
                                         <TableHead className="text-xs font-bold">Nomor Polisi (TNKB)</TableHead>
@@ -153,12 +153,12 @@ export default function BeritaAcara({
                                         </TableRow>
                                     ) : (
                                         winners.map((w, i) => (
-                                            <TableRow key={w.id} className="text-xs">
+                                            <TableRow key={w.id} className="text-xs print:break-inside-avoid">
                                                 <TableCell className="text-center font-mono">{i + 1}</TableCell>
                                                 <TableCell className="font-semibold text-primary">{w.prize_name}</TableCell>
                                                 <TableCell className="font-mono font-bold">{w.tnkb}</TableCell>
                                                 <TableCell className="font-medium">{w.nama_pemilik}</TableCell>
-                                                <TableCell className="text-muted-foreground truncate max-w-[200px]">{w.alamat}</TableCell>
+                                                <TableCell className="text-muted-foreground truncate max-w-[200px] print:max-w-none print:whitespace-normal">{w.alamat}</TableCell>
                                                 <TableCell className="text-center font-mono text-muted-foreground">
                                                     {new Date(w.drawn_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}
                                                 </TableCell>
@@ -176,7 +176,7 @@ export default function BeritaAcara({
                     </div>
 
                     {/* Penutup & Tanda Tangan Saksi */}
-                    <div className="pt-6 space-y-6">
+                    <div className="pt-6 space-y-6 print:break-inside-avoid print:pt-4">
                         <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed text-justify">
                             Demikian Berita Acara ini dibuat dengan sebenar-benarnya dalam keadaan sehat walafiat tanpa ada paksaan dari pihak manapun untuk dipergunakan sebagaimana mestinya.
                         </p>

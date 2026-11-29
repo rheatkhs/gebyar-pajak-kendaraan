@@ -5,80 +5,95 @@
     <title>Berita Acara Pengundian Hadiah - Gebyar Pajak Kota Pekalongan</title>
     <style>
         @page {
-            margin: 1.2cm 1.5cm;
+            margin: 1.2cm 1.5cm 1.4cm 1.5cm;
         }
         body {
             font-family: 'Helvetica', 'Arial', sans-serif;
             color: #111;
-            font-size: 9.5pt;
+            font-size: 9pt;
             line-height: 1.35;
         }
         .header {
             text-align: center;
             border-bottom: 2px solid #000;
-            padding-bottom: 8px;
-            margin-bottom: 14px;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
         }
         .title {
             text-align: center;
-            margin: 14px 0;
+            margin: 10px 0;
         }
         .title h4 {
             margin: 0;
-            font-size: 12pt;
+            font-size: 11.5pt;
             text-decoration: underline;
             text-transform: uppercase;
             font-weight: bold;
         }
         .title h3 {
             margin: 2px 0;
-            font-size: 11pt;
+            font-size: 10.5pt;
             font-weight: bold;
             text-transform: uppercase;
         }
         .title span {
-            font-size: 9pt;
+            font-size: 8.5pt;
             display: block;
-            margin-top: 3px;
+            margin-top: 2px;
         }
         .intro {
             text-align: justify;
-            margin-bottom: 12px;
-            font-size: 9pt;
+            margin-bottom: 10px;
+            font-size: 8.5pt;
+            line-height: 1.35;
         }
         table.data {
             width: 100%;
             border-collapse: collapse;
-            margin: 10px 0;
-            font-size: 8.5pt;
+            margin: 8px 0;
+            font-size: 8pt;
+            page-break-inside: auto;
+        }
+        table.data thead {
+            display: table-header-group;
+        }
+        table.data tr {
+            page-break-inside: avoid;
+            page-break-after: auto;
         }
         table.data th, table.data td {
             border: 1px solid #333;
-            padding: 5px 6px;
+            padding: 4px 5px;
+            vertical-align: middle;
         }
         table.data th {
             background-color: #f0f0f0;
             text-align: center;
             font-weight: bold;
+            font-size: 8pt;
+        }
+        .closing-sign-wrapper {
+            page-break-inside: avoid;
+            margin-top: 10px;
         }
         .closing {
-            margin-top: 14px;
-            font-size: 9pt;
+            font-size: 8.5pt;
             text-align: justify;
+            margin-bottom: 8px;
         }
         table.sign {
             width: 100%;
-            margin-top: 20px;
             border-collapse: collapse;
-            font-size: 8.5pt;
+            font-size: 8pt;
+            page-break-inside: avoid;
         }
         table.sign td {
             text-align: center;
             vertical-align: top;
-            padding: 0 5px;
+            padding: 0 4px;
         }
         .sign-space {
-            height: 55px;
+            height: 48px;
         }
         .name {
             font-weight: bold;
@@ -161,48 +176,64 @@
         </tbody>
     </table>
 
-    <div class="closing">
-        <p>Demikianlah berita acara pengundian gebyar pajak daerah ini dibuat dengan sebenarnya dan dapat dipergunakan sebagaimana mestinya.</p>
+    <div class="closing-sign-wrapper">
+        <div class="closing">
+            <p>Demikianlah berita acara pengundian gebyar pajak daerah ini dibuat dengan sebenarnya dan dapat dipergunakan sebagaimana mestinya.</p>
+        </div>
+
+        <table class="sign">
+            <tr>
+                <td colspan="3" style="text-align: right; padding-bottom: 5px; font-size: 8.5pt;">
+                    Pekalongan, {{ $eventDateShort ?? '3 Desember 2026' }}
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3" style="text-align: center; padding-bottom: 16px;">
+                    Kepala Badan Pendapatan Daerah<br>
+                    Kota Pekalongan
+                    <div class="sign-space"></div>
+                    <div class="name">Ir. ANITA HERU KUSUMORINI, M.Sc.</div>
+                    <div>NIP. 19650717 199203 2 014</div>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="3" style="text-align: left; font-weight: bold; padding-bottom: 6px;">
+                    Saksi-Saksi:
+                </td>
+            </tr>
+            <tr>
+                <td style="width: 33.3%;">
+                    Notaris
+                    <div class="sign-space"></div>
+                    <div class="name">EDY SUPARNO, SH., M.Kn.</div>
+                </td>
+                <td style="width: 33.3%;">
+                    Saksi I (Dinsos P2KP)
+                    <div class="sign-space"></div>
+                    <div class="name">AHMAD HUSNI, S.Kom., M.Eng.</div>
+                </td>
+                <td style="width: 33.3%;">
+                    Saksi II (Kepolisian)
+                    <div class="sign-space"></div>
+                    <div class="name">AKP. SLAMET MUSTAMTO, S.H., M.H.</div>
+                </td>
+            </tr>
+        </table>
     </div>
 
-    <table class="sign">
-        <tr>
-            <td colspan="3" style="text-align: right; padding-bottom: 5px; font-size: 9pt;">
-                Pekalongan, {{ $eventDateShort ?? '3 Desember 2026' }}
-            </td>
-        </tr>
-        <tr>
-            <td colspan="3" style="text-align: center; padding-bottom: 20px;">
-                Kepala Badan Pendapatan Daerah<br>
-                Kota Pekalongan
-                <div class="sign-space"></div>
-                <div class="name">Ir. ANITA HERU KUSUMORINI, M.Sc.</div>
-                <div>NIP. 19650717 199203 2 014</div>
-            </td>
-        </tr>
-        <tr>
-            <td colspan="3" style="text-align: left; font-weight: bold; padding-bottom: 8px;">
-                Saksi-Saksi:
-            </td>
-        </tr>
-        <tr>
-            <td style="width: 33.3%;">
-                Notaris
-                <div class="sign-space"></div>
-                <div class="name">EDY SUPARNO, SH., M.Kn.</div>
-            </td>
-            <td style="width: 33.3%;">
-                Saksi I (Dinsos P2KP)
-                <div class="sign-space"></div>
-                <div class="name">AHMAD HUSNI, S.Kom., M.Eng.</div>
-            </td>
-            <td style="width: 33.3%;">
-                Saksi II (Kepolisian)
-                <div class="sign-space"></div>
-                <div class="name">AKP. SLAMET MUSTAMTO, S.H., M.H.</div>
-            </td>
-        </tr>
-    </table>
+    <script type="text/php">
+        if (isset($pdf)) {
+            $text = "Halaman {PAGE_NUM} dari {PAGE_COUNT}";
+            $size = 8;
+            $font = $fontMetrics->getFont("Helvetica", "normal");
+            $width = $fontMetrics->getTextWidth($text, $font, $size);
+            $x = $pdf->get_width() - $width - 42.5;
+            $y = $pdf->get_height() - 26;
+            $pdf->page_text($x, $y, $text, $font, $size, array(0.35, 0.35, 0.35));
 
+            $docTitle = "Berita Acara Pengundian Hadiah Gebyar Pajak Kota Pekalongan";
+            $pdf->page_text(42.5, $y, $docTitle, $font, $size, array(0.45, 0.45, 0.45));
+        }
+    </script>
 </body>
 </html>
