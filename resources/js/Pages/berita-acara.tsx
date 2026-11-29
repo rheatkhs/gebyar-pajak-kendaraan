@@ -114,8 +114,7 @@ export default function BeritaAcara({
                             telah dilaksanakan Pengundian Hadiah <strong>Gebyar Pajak Kendaraan Bermotor</strong> Tahun Anggaran {new Date().getFullYear()} dengan disaksikan oleh pihak Notaris, Kepolisian, Dinas Sosial, dan Pejabat BPKAD Kota Pekalongan.
                         </p>
                         <p>
-                            Pengundian dilaksanakan secara terbuka, transparan, dan menggunakan sistem pengacakan digital
-                            berbasis Cryptographically Secure Pseudo-Random Number Generator (CSPRNG) yang telah diverifikasi dan diaudit.
+                            Pengundian dilaksanakan secara terbuka, transparan, dan menggunakan sistem pengacakan digital yang telah diverifikasi dan diaudit.
                         </p>
                     </div>
 
