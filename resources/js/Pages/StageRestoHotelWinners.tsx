@@ -302,11 +302,6 @@ export default function StageRestoHotelWinners() {
                         </div>
                     </div>
                 </main>
-
-                {/* Subtle Shortcut Guide */}
-                <footer className="text-center text-xs font-semibold text-slate-500 py-1">
-                    Tekan <span className="font-mono font-bold text-slate-800 bg-slate-200/80 px-1.5 py-0.5 rounded">K</span> untuk Undian KKPD • <span className="font-mono font-bold text-slate-800 bg-slate-200/80 px-1.5 py-0.5 rounded">Esc</span> kembali ke Daftar Pemenang Kendaraan
-                </footer>
             </div>
         </div>
     );
