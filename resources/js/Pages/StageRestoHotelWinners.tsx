@@ -311,3 +311,5 @@ export default function StageRestoHotelWinners() {
         </div>
     );
 }
+
+StageRestoHotelWinners.layout = (page: React.ReactNode) => page;

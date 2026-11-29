@@ -314,3 +314,5 @@ export default function StageKkpdWinners() {
         </div>
     );
 }
+
+StageKkpdWinners.layout = (page: React.ReactNode) => page;

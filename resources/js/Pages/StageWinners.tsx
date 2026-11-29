@@ -324,3 +324,5 @@ export default function StageWinners({ confirmedWinners: initialWinners = [] }: 
         </div>
     );
 }
+
+StageWinners.layout = (page: React.ReactNode) => page;
