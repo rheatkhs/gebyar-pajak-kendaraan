@@ -863,11 +863,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                                             ? 'MEMPROSES...'
                                             : nextDraw?.is_complete
                                             ? 'KUOTA SELESAI'
-                                            : `PUTAR: ${nextDraw?.winner_type_label || 'UNDIAN'}${
-                                                  nextDraw && nextDraw.total_units > 1
-                                                      ? ` (UNIT ${nextDraw.unit_number})`
-                                                      : ''
-                                              }`}
+                                            : 'PUTAR'}
                                     </span>
                                 </button>
                             ) : isRolling ? (
