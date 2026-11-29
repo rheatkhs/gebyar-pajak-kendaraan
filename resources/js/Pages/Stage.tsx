@@ -811,7 +811,7 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                 <footer className="w-full max-w-3xl flex flex-col items-center justify-center text-center gap-4 shrink-0 min-h-[88px]">
                     {/* Locked Candidate Details (Festive Winner Showcase Card) */}
                     {lockedCandidate && (
-                        <div className="w-full max-w-2xl rounded-2xl bg-white border-2 border-amber-400 shadow-[0_20px_50px_-12px_rgba(245,158,11,0.3)] ring-4 ring-amber-400/15 px-6 py-4 sm:py-5 text-center space-y-1.5 animate-fadeIn">
+                        <div className="w-full max-w-2xl sm:max-w-3xl rounded-2xl bg-white border-2 border-amber-400 shadow-[0_20px_50px_-12px_rgba(245,158,11,0.3)] ring-4 ring-amber-400/15 px-6 py-4 sm:py-5 text-center space-y-2 animate-fadeIn">
                             {nextDraw && !nextDraw.is_complete && (
                                 <div className="flex justify-center mb-0.5">
                                     <span
@@ -830,10 +830,10 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                                     </span>
                                 </div>
                             )}
-                            <div className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-950 tracking-tight leading-snug line-clamp-1">
+                            <div className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-950 tracking-tight leading-snug break-words">
                                 {lockedCandidate.nama_pemilik}
                             </div>
-                            <div className="text-xs sm:text-sm md:text-base font-bold text-slate-600 uppercase tracking-wide line-clamp-1">
+                            <div className="text-xs sm:text-sm md:text-base font-bold text-slate-600 uppercase tracking-normal leading-relaxed break-words max-w-2xl mx-auto px-2">
                                 {lockedCandidate.alamat}
                             </div>
                         </div>
@@ -947,11 +947,11 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                         </div>
 
                         {/* Winner Personal Details */}
-                        <div className="bg-white border border-slate-200/90 rounded-2xl px-6 py-5 shadow-[0_12px_28px_-8px_rgba(15,23,42,0.08)] space-y-1.5 max-w-2xl mx-auto">
-                            <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-950 tracking-tight line-clamp-2">
+                        <div className="bg-white border border-slate-200/90 rounded-2xl px-6 py-5 shadow-[0_12px_28px_-8px_rgba(15,23,42,0.08)] space-y-1.5 max-w-2xl sm:max-w-3xl mx-auto">
+                            <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-950 tracking-tight leading-snug break-words">
                                 {confirmedWinner.nama_pemilik}
                             </h3>
-                            <p className="text-sm sm:text-base md:text-lg font-semibold text-slate-600 uppercase">
+                            <p className="text-sm sm:text-base md:text-lg font-semibold text-slate-600 uppercase leading-relaxed break-words px-2">
                                 {confirmedWinner.alamat}
                             </p>
                         </div>
