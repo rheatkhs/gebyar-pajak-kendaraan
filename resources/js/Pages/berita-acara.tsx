@@ -21,13 +21,15 @@ interface BeritaAcaraProps {
     winners?: Winner[];
     eventDate?: string;
     eventTime?: string;
+    eventYear?: string;
     printedAt?: string;
 }
 
 export default function BeritaAcara({
     winners = [],
-    eventDate = new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }),
-    eventTime = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+    eventDate = 'Kamis, 3 Desember 2026',
+    eventTime = '09:00',
+    eventYear = '2026',
     printedAt = new Date().toLocaleString('id-ID')
 }: BeritaAcaraProps) {
     const handlePrint = () => {
@@ -103,7 +105,7 @@ export default function BeritaAcara({
                             BERITA ACARA PENGUNDIAN HADIAH
                         </h3>
                         <p className="text-xs font-mono text-muted-foreground">
-                            Nomor: 973 / BA-UNDIAN / PEKALONGAN / {new Date().getFullYear()}
+                            Nomor: 900.1.13.1 / {eventYear} / 12
                         </p>
                     </div>
 
@@ -111,7 +113,7 @@ export default function BeritaAcara({
                     <div className="text-xs sm:text-sm text-foreground/90 leading-relaxed text-justify space-y-2">
                         <p>
                             Pada hari ini, <strong>{eventDate}</strong> bertempat di Ruang Utama Pemerintah Kota Pekalongan,
-                            telah dilaksanakan Pengundian Hadiah <strong>Gebyar Pajak Kendaraan Bermotor</strong> Tahun Anggaran {new Date().getFullYear()} dengan disaksikan oleh pihak Notaris, Kepolisian, Dinas Sosial, dan Pejabat BPKAD Kota Pekalongan.
+                            telah dilaksanakan Pengundian Hadiah <strong>Gebyar Pajak Kendaraan Bermotor</strong> Tahun Anggaran {eventYear} dengan disaksikan oleh pihak Notaris, Kepolisian, Dinas Sosial, dan Pejabat BPKAD Kota Pekalongan.
                         </p>
                         <p>
                             Pengundian dilaksanakan secara terbuka, transparan, dan menggunakan sistem pengacakan digital yang telah diverifikasi dan diaudit.

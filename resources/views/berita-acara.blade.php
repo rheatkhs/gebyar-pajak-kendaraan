@@ -168,12 +168,12 @@
     <div class="title">
         <h4>BERITA ACARA</h4>
         <h3>PENGUNDIAN HADIAH GEBYAR PAJAK DAERAH</h3>
-        <h3>KOTA PEKALONGAN TAHUN {{ date('Y') }}</h3>
-        <span>Nomor: 900.1.13.1 / {{ date('Y') }} / {{ date('m') }}</span>
+        <h3>KOTA PEKALONGAN TAHUN {{ $eventYear ?? '2026' }}</h3>
+        <span>Nomor: 900.1.13.1 / {{ $eventYear ?? '2026' }} / {{ $eventMonth ?? '12' }}</span>
     </div>
 
     <div class="content">
-        <p>Pada hari ini <strong>{{ $eventDate }}</strong> bertempat di Kota Pekalongan, Pemerintah Kota Pekalongan melalui Badan Pendapatan Daerah Kota Pekalongan menyelenggarakan <strong>Gebyar Pajak Kendaraan Bermotor Kota Pekalongan Tahun {{ date('Y') }}</strong>.</p>
+        <p>Pada hari ini <strong>{{ $eventDate }}</strong> bertempat di Kota Pekalongan, Pemerintah Kota Pekalongan melalui Badan Pendapatan Daerah Kota Pekalongan menyelenggarakan <strong>Gebyar Pajak Kendaraan Bermotor Kota Pekalongan Tahun {{ $eventYear ?? '2026' }}</strong>.</p>
         <p>Acara dilaksanakan sebagai bentuk apresiasi kepada masyarakat dalam mendukung pembangunan daerah melalui pembayaran Pajak Kendaraan Bermotor. Pada acara tersebut, telah dilakukan pengundian hadiah secara terbuka dan transparan di hadapan Notaris dengan disaksikan oleh Petugas dari Dinsos P2KP dan Kepolisian yang dihadiri oleh Wali Kota Pekalongan, Ketua DPRD Kota Pekalongan, Pimpinan Bank Jateng Cabang Pekalongan, dan instansi terkait.</p>
         <p>Berdasarkan hasil pengundian yang telah disahkan secara legal oleh panitia dan disaksikan oleh dewan saksi resmi, berikut adalah daftar seluruh pemenang yang sah:</p>
     </div>
@@ -228,7 +228,7 @@
     <table class="signature-table">
         <tr>
             <td colspan="3" style="text-align: right; padding-bottom: 8px; font-size: 11pt;">
-                Pekalongan, {{ $eventDate }}
+                Pekalongan, {{ $eventDateShort ?? '3 Desember 2026' }}
             </td>
         </tr>
         <tr>

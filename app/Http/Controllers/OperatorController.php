@@ -382,11 +382,16 @@ class OperatorController extends Controller
         $winner->load(['prize', 'participant']);
 
         Carbon::setLocale('id');
-        $dateString = Carbon::now()->translatedFormat('l, d F Y');
+        $eventCarbon = Carbon::create(2026, 12, 3);
+        $dateString = $eventCarbon->translatedFormat('l, j F Y');
+        $eventDateShort = $eventCarbon->translatedFormat('j F Y');
 
         $pdf = Pdf::loadView('berita-acara-penyerahan-pdf', [
             'winner' => $winner,
             'dateString' => $dateString,
+            'eventDateShort' => $eventDateShort,
+            'eventYear' => '2026',
+            'eventMonth' => '12',
         ]);
 
         return $pdf->stream('BAST-Hadiah-'.$winner->tnkb.'.pdf');
@@ -403,11 +408,16 @@ class OperatorController extends Controller
             ->get();
 
         Carbon::setLocale('id');
-        $dateString = Carbon::now()->translatedFormat('l, d F Y');
+        $eventCarbon = Carbon::create(2026, 12, 3);
+        $dateString = $eventCarbon->translatedFormat('l, j F Y');
+        $eventDateShort = $eventCarbon->translatedFormat('j F Y');
 
         $pdf = Pdf::loadView('berita-acara-global-pdf', [
             'winners' => $winners,
             'dateString' => $dateString,
+            'eventDateShort' => $eventDateShort,
+            'eventYear' => '2026',
+            'eventMonth' => '12',
         ]);
 
         return $pdf->stream('Berita-Acara-Pengundian-Global.pdf');

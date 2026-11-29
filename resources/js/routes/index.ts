@@ -589,7 +589,7 @@ stage.form = stageForm
 
 /**
 * @see \App\Http\Controllers\BeritaAcaraController::beritaAcara
-* @see app/Http/Controllers/BeritaAcaraController.php:16
+* @see app/Http/Controllers/BeritaAcaraController.php:17
 * @route '/berita-acara'
 */
 export const beritaAcara = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -604,7 +604,7 @@ beritaAcara.definition = {
 
 /**
 * @see \App\Http\Controllers\BeritaAcaraController::beritaAcara
-* @see app/Http/Controllers/BeritaAcaraController.php:16
+* @see app/Http/Controllers/BeritaAcaraController.php:17
 * @route '/berita-acara'
 */
 beritaAcara.url = (options?: RouteQueryOptions) => {
@@ -613,7 +613,7 @@ beritaAcara.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\BeritaAcaraController::beritaAcara
-* @see app/Http/Controllers/BeritaAcaraController.php:16
+* @see app/Http/Controllers/BeritaAcaraController.php:17
 * @route '/berita-acara'
 */
 beritaAcara.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -623,7 +623,7 @@ beritaAcara.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\BeritaAcaraController::beritaAcara
-* @see app/Http/Controllers/BeritaAcaraController.php:16
+* @see app/Http/Controllers/BeritaAcaraController.php:17
 * @route '/berita-acara'
 */
 beritaAcara.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -633,7 +633,7 @@ beritaAcara.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\BeritaAcaraController::beritaAcara
-* @see app/Http/Controllers/BeritaAcaraController.php:16
+* @see app/Http/Controllers/BeritaAcaraController.php:17
 * @route '/berita-acara'
 */
 const beritaAcaraForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -643,7 +643,7 @@ const beritaAcaraForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'
 
 /**
 * @see \App\Http\Controllers\BeritaAcaraController::beritaAcara
-* @see app/Http/Controllers/BeritaAcaraController.php:16
+* @see app/Http/Controllers/BeritaAcaraController.php:17
 * @route '/berita-acara'
 */
 beritaAcaraForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -653,7 +653,7 @@ beritaAcaraForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> 
 
 /**
 * @see \App\Http\Controllers\BeritaAcaraController::beritaAcara
-* @see app/Http/Controllers/BeritaAcaraController.php:16
+* @see app/Http/Controllers/BeritaAcaraController.php:17
 * @route '/berita-acara'
 */
 beritaAcaraForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

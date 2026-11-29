@@ -668,7 +668,7 @@ printBast.form = printBastForm
 
 /**
 * @see \App\Http\Controllers\OperatorController::printGlobalBast
-* @see app/Http/Controllers/OperatorController.php:398
+* @see app/Http/Controllers/OperatorController.php:403
 * @route '/operator/winners-bast-global'
 */
 export const printGlobalBast = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -683,7 +683,7 @@ printGlobalBast.definition = {
 
 /**
 * @see \App\Http\Controllers\OperatorController::printGlobalBast
-* @see app/Http/Controllers/OperatorController.php:398
+* @see app/Http/Controllers/OperatorController.php:403
 * @route '/operator/winners-bast-global'
 */
 printGlobalBast.url = (options?: RouteQueryOptions) => {
@@ -692,7 +692,7 @@ printGlobalBast.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\OperatorController::printGlobalBast
-* @see app/Http/Controllers/OperatorController.php:398
+* @see app/Http/Controllers/OperatorController.php:403
 * @route '/operator/winners-bast-global'
 */
 printGlobalBast.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -702,7 +702,7 @@ printGlobalBast.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => (
 
 /**
 * @see \App\Http\Controllers\OperatorController::printGlobalBast
-* @see app/Http/Controllers/OperatorController.php:398
+* @see app/Http/Controllers/OperatorController.php:403
 * @route '/operator/winners-bast-global'
 */
 printGlobalBast.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -712,7 +712,7 @@ printGlobalBast.head = (options?: RouteQueryOptions): RouteDefinition<'head'> =>
 
 /**
 * @see \App\Http\Controllers\OperatorController::printGlobalBast
-* @see app/Http/Controllers/OperatorController.php:398
+* @see app/Http/Controllers/OperatorController.php:403
 * @route '/operator/winners-bast-global'
 */
 const printGlobalBastForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -722,7 +722,7 @@ const printGlobalBastForm = (options?: RouteQueryOptions): RouteFormDefinition<'
 
 /**
 * @see \App\Http\Controllers\OperatorController::printGlobalBast
-* @see app/Http/Controllers/OperatorController.php:398
+* @see app/Http/Controllers/OperatorController.php:403
 * @route '/operator/winners-bast-global'
 */
 printGlobalBastForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -732,7 +732,7 @@ printGlobalBastForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'ge
 
 /**
 * @see \App\Http\Controllers\OperatorController::printGlobalBast
-* @see app/Http/Controllers/OperatorController.php:398
+* @see app/Http/Controllers/OperatorController.php:403
 * @route '/operator/winners-bast-global'
 */
 printGlobalBastForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({

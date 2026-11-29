@@ -136,8 +136,8 @@
     <div class="title">
         <h4>BERITA ACARA</h4>
         <h3>PENERIMAAN HADIAH GEBYAR PAJAK KENDARAAN BERMOTOR</h3>
-        <h3>KOTA PEKALONGAN TAHUN {{ date('Y') }}</h3>
-        <span>Nomor: 900.1.13.1 / BAST-HADIAH / {{ date('Y') }} / {{ str_pad($winner->id, 4, '0', STR_PAD_LEFT) }}</span>
+        <h3>KOTA PEKALONGAN TAHUN {{ $eventYear ?? '2026' }}</h3>
+        <span>Nomor: 900.1.13.1 / BAST-HADIAH / {{ $eventYear ?? '2026' }} / {{ str_pad($winner->id, 4, '0', STR_PAD_LEFT) }}</span>
     </div>
 
     <div class="intro">
@@ -204,7 +204,7 @@
             @else
                 (Pemenang Utama)
             @endif
-        dan telah melakukan serah terima barang hadiah <strong>Gebyar Pajak Kendaraan Bermotor Kota Pekalongan Tahun {{ date('Y') }}</strong> dari PIHAK KESATU kepada PIHAK KEDUA berupa:</p>
+        dan telah melakukan serah terima barang hadiah <strong>Gebyar Pajak Kendaraan Bermotor Kota Pekalongan Tahun {{ $eventYear ?? '2026' }}</strong> dari PIHAK KESATU kepada PIHAK KEDUA berupa:</p>
     </div>
 
     <div class="prize-box">
@@ -225,7 +225,7 @@
     </div>
 
     <div class="closing">
-        <p>Demikianlah Berita Acara Penerimaan Hadiah Gebyar Pajak Kendaraan Bermotor Kota Pekalongan Tahun {{ date('Y') }} dibuat dalam rangkap secukupnya untuk dipergunakan sebagaimana mestinya dan ditandatangani kedua belah pihak pada tanggal tersebut di atas.</p>
+        <p>Demikianlah Berita Acara Penerimaan Hadiah Gebyar Pajak Kendaraan Bermotor Kota Pekalongan Tahun {{ $eventYear ?? '2026' }} dibuat dalam rangkap secukupnya untuk dipergunakan sebagaimana mestinya dan ditandatangani kedua belah pihak pada tanggal tersebut di atas.</p>
     </div>
 
     <table class="sign">
