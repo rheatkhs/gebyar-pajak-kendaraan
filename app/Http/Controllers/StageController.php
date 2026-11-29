@@ -53,11 +53,27 @@ class StageController extends Controller
     }
 
     /**
-     * Display Public Audience Winners List for Pajak Resto / Hotel / KKPD.
+     * Display Public Audience Winners List for Pajak Resto & Hotel.
+     */
+    public function restoHotelWinners(): Response
+    {
+        return Inertia::render('StageRestoHotelWinners');
+    }
+
+    /**
+     * Display Public Audience Winners List for KKPD.
+     */
+    public function kkpdWinners(): Response
+    {
+        return Inertia::render('StageKkpdWinners');
+    }
+
+    /**
+     * Legacy route fallback for Pajak Resto / Hotel / KKPD.
      */
     public function regionalWinners(): Response
     {
-        return Inertia::render('StageRegionalWinners');
+        return Inertia::render('StageRestoHotelWinners');
     }
 
     /**

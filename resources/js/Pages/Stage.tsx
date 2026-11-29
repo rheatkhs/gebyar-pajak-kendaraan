@@ -584,9 +584,6 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
                 } else if (isRolling) {
                     handleStageStopRoll();
                 }
-            } else if (!isRolling && (e.key === 'r' || e.key === 'R')) {
-                e.preventDefault();
-                router.visit('/stage/resto-hotel-kkpd');
             } else if (!showCelebration && !isRolling && lockedCandidate && !confirmedWinner && !confirmingStage) {
                 if (e.key === 's' || e.key === 'S') {
                     e.preventDefault();
