@@ -297,14 +297,10 @@ export default function StageRestoHotelWinners({ category, initialCategory = 'PA
                 </main>
 
                 {/* Sleek Grounded Footer */}
-                <footer className="shrink-0 bg-white border border-slate-200/90 rounded-xl px-4 sm:px-6 py-2.5 sm:py-3 shadow-xs flex items-center justify-between">
-                    <div className="flex items-center gap-2.5 text-xs sm:text-sm font-extrabold text-slate-800">
-                        <Trophy size={18} weight="fill" className="text-amber-500 shrink-0" />
-                        <span>Seluruh Pemenang Memperoleh Piagam & Plakat Penghargaan Apresiasi Pajak Daerah Kota Pekalongan</span>
-                    </div>
-                    <div className="text-xs font-mono font-bold text-slate-500 uppercase tracking-wider">
+                <footer className="shrink-0 text-center py-1">
+                    <span className="text-xs font-mono font-bold uppercase tracking-widest text-slate-400">
                         Pekalongan, 3 Desember 2026
-                    </div>
+                    </span>
                 </footer>
             </div>
         </div>
@@ -326,8 +322,8 @@ function WinnerCard({ item, tier }: { item: AppreciationWinner; tier: TaxTier })
                     : 'border-slate-200 bg-white shadow-2xs'
             }`}
         >
-            {/* Top row: Rank badge + Hadiah */}
-            <div className="flex items-center justify-between gap-2">
+            {/* Top row: Rank badge */}
+            <div className="flex items-center justify-between">
                 <span
                     className={`inline-flex items-center px-3 py-0.5 rounded-md text-xs sm:text-[13px] font-black uppercase tracking-wider font-mono shadow-2xs ${
                         isRank1
@@ -338,10 +334,6 @@ function WinnerCard({ item, tier }: { item: AppreciationWinner; tier: TaxTier })
                     }`}
                 >
                     {isRank1 ? 'JUARA 1' : isRank2 ? 'JUARA 2' : 'JUARA 3'}
-                </span>
-
-                <span className="text-[11px] sm:text-xs font-bold text-slate-500 uppercase tracking-tight">
-                    {item.hadiah}
                 </span>
             </div>
 
