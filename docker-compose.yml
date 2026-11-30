@@ -13,9 +13,9 @@ services:
     environment:
       TZ: Asia/Jakarta
       APP_TIMEZONE: Asia/Jakarta
-      APP_ENV: local
-      APP_DEBUG: true
-      DB_CONNECTION: sqlite
-      CACHE_STORE: file
-      SESSION_DRIVER: file
-      QUEUE_CONNECTION: sync
+      APP_ENV: ${APP_ENV:-local}
+      APP_DEBUG: ${APP_DEBUG:-true}
+      DB_CONNECTION: ${DB_CONNECTION:-sqlite}
+      CACHE_STORE: ${CACHE_STORE:-file}
+      SESSION_DRIVER: ${SESSION_DRIVER:-file}
+      QUEUE_CONNECTION: ${QUEUE_CONNECTION:-sync}
