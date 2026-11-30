@@ -58,6 +58,7 @@ class StageController extends Controller
     public function restoWinners(): Response
     {
         return Inertia::render('StageRestoHotelWinners', [
+            'category' => 'PAJAK RESTORAN',
             'initialCategory' => 'PAJAK RESTORAN',
         ]);
     }
@@ -68,6 +69,7 @@ class StageController extends Controller
     public function hotelWinners(): Response
     {
         return Inertia::render('StageRestoHotelWinners', [
+            'category' => 'PAJAK HOTEL',
             'initialCategory' => 'PAJAK HOTEL',
         ]);
     }
@@ -78,6 +80,7 @@ class StageController extends Controller
     public function restoHotelWinners(): Response
     {
         return Inertia::render('StageRestoHotelWinners', [
+            'category' => 'PAJAK RESTORAN',
             'initialCategory' => 'PAJAK RESTORAN',
         ]);
     }
