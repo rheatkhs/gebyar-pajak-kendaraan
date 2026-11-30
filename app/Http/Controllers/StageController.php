@@ -53,11 +53,33 @@ class StageController extends Controller
     }
 
     /**
+     * Display Public Audience Winners List for Pajak Restoran.
+     */
+    public function restoWinners(): Response
+    {
+        return Inertia::render('StageRestoHotelWinners', [
+            'initialCategory' => 'PAJAK RESTORAN',
+        ]);
+    }
+
+    /**
+     * Display Public Audience Winners List for Pajak Hotel.
+     */
+    public function hotelWinners(): Response
+    {
+        return Inertia::render('StageRestoHotelWinners', [
+            'initialCategory' => 'PAJAK HOTEL',
+        ]);
+    }
+
+    /**
      * Display Public Audience Winners List for Pajak Resto & Hotel.
      */
     public function restoHotelWinners(): Response
     {
-        return Inertia::render('StageRestoHotelWinners');
+        return Inertia::render('StageRestoHotelWinners', [
+            'initialCategory' => 'PAJAK RESTORAN',
+        ]);
     }
 
     /**

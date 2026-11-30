@@ -40,6 +40,8 @@ Route::get('/panduan', function () {
 
 Route::get('/stage', [StageController::class, 'index'])->name('stage');
 Route::get('/stage/winners', [StageController::class, 'winners'])->name('stage.winners');
+Route::get('/stage/resto', [StageController::class, 'restoWinners'])->name('stage.resto');
+Route::get('/stage/hotel', [StageController::class, 'hotelWinners'])->name('stage.hotel');
 Route::get('/stage/resto-hotel', [StageController::class, 'restoHotelWinners'])->name('stage.resto-hotel');
 Route::get('/stage/kkpd', [StageController::class, 'kkpdWinners'])->name('stage.kkpd');
 Route::get('/stage/resto-hotel-kkpd', [StageController::class, 'restoHotelWinners'])->name('stage.regional-winners');

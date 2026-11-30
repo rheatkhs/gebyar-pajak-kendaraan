@@ -68,7 +68,10 @@ export default function StageWinners({ confirmedWinners: initialWinners = [] }: 
                 setCurrentPage((prev) => Math.min(totalPages, prev + 1));
             } else if (event.key === 'r' || event.key === 'R') {
                 event.preventDefault();
-                window.location.href = '/stage/resto-hotel';
+                window.location.href = '/stage/resto';
+            } else if (event.key === 'h' || event.key === 'H') {
+                event.preventDefault();
+                window.location.href = '/stage/hotel';
             } else if (event.key === 'k' || event.key === 'K') {
                 event.preventDefault();
                 window.location.href = '/stage/kkpd';

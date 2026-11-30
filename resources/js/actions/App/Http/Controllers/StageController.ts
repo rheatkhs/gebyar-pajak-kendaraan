@@ -162,8 +162,170 @@ winnersForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => 
 winners.form = winnersForm
 
 /**
-* @see \App\Http\Controllers\StageController::restoHotelWinners
+* @see \App\Http\Controllers\StageController::restoWinners
 * @see app/Http/Controllers/StageController.php:58
+* @route '/stage/resto'
+*/
+export const restoWinners = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: restoWinners.url(options),
+    method: 'get',
+})
+
+restoWinners.definition = {
+    methods: ["get","head"],
+    url: '/stage/resto',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\StageController::restoWinners
+* @see app/Http/Controllers/StageController.php:58
+* @route '/stage/resto'
+*/
+restoWinners.url = (options?: RouteQueryOptions) => {
+    return restoWinners.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\StageController::restoWinners
+* @see app/Http/Controllers/StageController.php:58
+* @route '/stage/resto'
+*/
+restoWinners.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: restoWinners.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\StageController::restoWinners
+* @see app/Http/Controllers/StageController.php:58
+* @route '/stage/resto'
+*/
+restoWinners.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: restoWinners.url(options),
+    method: 'head',
+})
+
+/**
+* @see \App\Http\Controllers\StageController::restoWinners
+* @see app/Http/Controllers/StageController.php:58
+* @route '/stage/resto'
+*/
+const restoWinnersForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: restoWinners.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\StageController::restoWinners
+* @see app/Http/Controllers/StageController.php:58
+* @route '/stage/resto'
+*/
+restoWinnersForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: restoWinners.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\StageController::restoWinners
+* @see app/Http/Controllers/StageController.php:58
+* @route '/stage/resto'
+*/
+restoWinnersForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: restoWinners.url({
+        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+            _method: 'HEAD',
+            ...(options?.query ?? options?.mergeQuery ?? {}),
+        }
+    }),
+    method: 'get',
+})
+
+restoWinners.form = restoWinnersForm
+
+/**
+* @see \App\Http\Controllers\StageController::hotelWinners
+* @see app/Http/Controllers/StageController.php:68
+* @route '/stage/hotel'
+*/
+export const hotelWinners = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: hotelWinners.url(options),
+    method: 'get',
+})
+
+hotelWinners.definition = {
+    methods: ["get","head"],
+    url: '/stage/hotel',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\StageController::hotelWinners
+* @see app/Http/Controllers/StageController.php:68
+* @route '/stage/hotel'
+*/
+hotelWinners.url = (options?: RouteQueryOptions) => {
+    return hotelWinners.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\StageController::hotelWinners
+* @see app/Http/Controllers/StageController.php:68
+* @route '/stage/hotel'
+*/
+hotelWinners.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: hotelWinners.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\StageController::hotelWinners
+* @see app/Http/Controllers/StageController.php:68
+* @route '/stage/hotel'
+*/
+hotelWinners.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: hotelWinners.url(options),
+    method: 'head',
+})
+
+/**
+* @see \App\Http\Controllers\StageController::hotelWinners
+* @see app/Http/Controllers/StageController.php:68
+* @route '/stage/hotel'
+*/
+const hotelWinnersForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: hotelWinners.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\StageController::hotelWinners
+* @see app/Http/Controllers/StageController.php:68
+* @route '/stage/hotel'
+*/
+hotelWinnersForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: hotelWinners.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\StageController::hotelWinners
+* @see app/Http/Controllers/StageController.php:68
+* @route '/stage/hotel'
+*/
+hotelWinnersForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: hotelWinners.url({
+        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+            _method: 'HEAD',
+            ...(options?.query ?? options?.mergeQuery ?? {}),
+        }
+    }),
+    method: 'get',
+})
+
+hotelWinners.form = hotelWinnersForm
+
+/**
+* @see \App\Http\Controllers\StageController::restoHotelWinners
+* @see app/Http/Controllers/StageController.php:78
 * @route '/stage/resto-hotel'
 */
 const restoHotelWinnersf2bc4ea3aeee93bed9b764184bc58167 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -178,7 +340,7 @@ restoHotelWinnersf2bc4ea3aeee93bed9b764184bc58167.definition = {
 
 /**
 * @see \App\Http\Controllers\StageController::restoHotelWinners
-* @see app/Http/Controllers/StageController.php:58
+* @see app/Http/Controllers/StageController.php:78
 * @route '/stage/resto-hotel'
 */
 restoHotelWinnersf2bc4ea3aeee93bed9b764184bc58167.url = (options?: RouteQueryOptions) => {
@@ -187,7 +349,7 @@ restoHotelWinnersf2bc4ea3aeee93bed9b764184bc58167.url = (options?: RouteQueryOpt
 
 /**
 * @see \App\Http\Controllers\StageController::restoHotelWinners
-* @see app/Http/Controllers/StageController.php:58
+* @see app/Http/Controllers/StageController.php:78
 * @route '/stage/resto-hotel'
 */
 restoHotelWinnersf2bc4ea3aeee93bed9b764184bc58167.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -197,7 +359,7 @@ restoHotelWinnersf2bc4ea3aeee93bed9b764184bc58167.get = (options?: RouteQueryOpt
 
 /**
 * @see \App\Http\Controllers\StageController::restoHotelWinners
-* @see app/Http/Controllers/StageController.php:58
+* @see app/Http/Controllers/StageController.php:78
 * @route '/stage/resto-hotel'
 */
 restoHotelWinnersf2bc4ea3aeee93bed9b764184bc58167.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -207,7 +369,7 @@ restoHotelWinnersf2bc4ea3aeee93bed9b764184bc58167.head = (options?: RouteQueryOp
 
 /**
 * @see \App\Http\Controllers\StageController::restoHotelWinners
-* @see app/Http/Controllers/StageController.php:58
+* @see app/Http/Controllers/StageController.php:78
 * @route '/stage/resto-hotel'
 */
 const restoHotelWinnersf2bc4ea3aeee93bed9b764184bc58167Form = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -217,7 +379,7 @@ const restoHotelWinnersf2bc4ea3aeee93bed9b764184bc58167Form = (options?: RouteQu
 
 /**
 * @see \App\Http\Controllers\StageController::restoHotelWinners
-* @see app/Http/Controllers/StageController.php:58
+* @see app/Http/Controllers/StageController.php:78
 * @route '/stage/resto-hotel'
 */
 restoHotelWinnersf2bc4ea3aeee93bed9b764184bc58167Form.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -227,7 +389,7 @@ restoHotelWinnersf2bc4ea3aeee93bed9b764184bc58167Form.get = (options?: RouteQuer
 
 /**
 * @see \App\Http\Controllers\StageController::restoHotelWinners
-* @see app/Http/Controllers/StageController.php:58
+* @see app/Http/Controllers/StageController.php:78
 * @route '/stage/resto-hotel'
 */
 restoHotelWinnersf2bc4ea3aeee93bed9b764184bc58167Form.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -243,7 +405,7 @@ restoHotelWinnersf2bc4ea3aeee93bed9b764184bc58167Form.head = (options?: RouteQue
 restoHotelWinnersf2bc4ea3aeee93bed9b764184bc58167.form = restoHotelWinnersf2bc4ea3aeee93bed9b764184bc58167Form
 /**
 * @see \App\Http\Controllers\StageController::restoHotelWinners
-* @see app/Http/Controllers/StageController.php:58
+* @see app/Http/Controllers/StageController.php:78
 * @route '/stage/resto-hotel-kkpd'
 */
 const restoHotelWinners7399b57e7f375ab076964e72061dc99d = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -258,7 +420,7 @@ restoHotelWinners7399b57e7f375ab076964e72061dc99d.definition = {
 
 /**
 * @see \App\Http\Controllers\StageController::restoHotelWinners
-* @see app/Http/Controllers/StageController.php:58
+* @see app/Http/Controllers/StageController.php:78
 * @route '/stage/resto-hotel-kkpd'
 */
 restoHotelWinners7399b57e7f375ab076964e72061dc99d.url = (options?: RouteQueryOptions) => {
@@ -267,7 +429,7 @@ restoHotelWinners7399b57e7f375ab076964e72061dc99d.url = (options?: RouteQueryOpt
 
 /**
 * @see \App\Http\Controllers\StageController::restoHotelWinners
-* @see app/Http/Controllers/StageController.php:58
+* @see app/Http/Controllers/StageController.php:78
 * @route '/stage/resto-hotel-kkpd'
 */
 restoHotelWinners7399b57e7f375ab076964e72061dc99d.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -277,7 +439,7 @@ restoHotelWinners7399b57e7f375ab076964e72061dc99d.get = (options?: RouteQueryOpt
 
 /**
 * @see \App\Http\Controllers\StageController::restoHotelWinners
-* @see app/Http/Controllers/StageController.php:58
+* @see app/Http/Controllers/StageController.php:78
 * @route '/stage/resto-hotel-kkpd'
 */
 restoHotelWinners7399b57e7f375ab076964e72061dc99d.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -287,7 +449,7 @@ restoHotelWinners7399b57e7f375ab076964e72061dc99d.head = (options?: RouteQueryOp
 
 /**
 * @see \App\Http\Controllers\StageController::restoHotelWinners
-* @see app/Http/Controllers/StageController.php:58
+* @see app/Http/Controllers/StageController.php:78
 * @route '/stage/resto-hotel-kkpd'
 */
 const restoHotelWinners7399b57e7f375ab076964e72061dc99dForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -297,7 +459,7 @@ const restoHotelWinners7399b57e7f375ab076964e72061dc99dForm = (options?: RouteQu
 
 /**
 * @see \App\Http\Controllers\StageController::restoHotelWinners
-* @see app/Http/Controllers/StageController.php:58
+* @see app/Http/Controllers/StageController.php:78
 * @route '/stage/resto-hotel-kkpd'
 */
 restoHotelWinners7399b57e7f375ab076964e72061dc99dForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -307,7 +469,7 @@ restoHotelWinners7399b57e7f375ab076964e72061dc99dForm.get = (options?: RouteQuer
 
 /**
 * @see \App\Http\Controllers\StageController::restoHotelWinners
-* @see app/Http/Controllers/StageController.php:58
+* @see app/Http/Controllers/StageController.php:78
 * @route '/stage/resto-hotel-kkpd'
 */
 restoHotelWinners7399b57e7f375ab076964e72061dc99dForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -335,7 +497,7 @@ export const restoHotelWinners = {
 
 /**
 * @see \App\Http\Controllers\StageController::kkpdWinners
-* @see app/Http/Controllers/StageController.php:66
+* @see app/Http/Controllers/StageController.php:88
 * @route '/stage/kkpd'
 */
 export const kkpdWinners = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -350,7 +512,7 @@ kkpdWinners.definition = {
 
 /**
 * @see \App\Http\Controllers\StageController::kkpdWinners
-* @see app/Http/Controllers/StageController.php:66
+* @see app/Http/Controllers/StageController.php:88
 * @route '/stage/kkpd'
 */
 kkpdWinners.url = (options?: RouteQueryOptions) => {
@@ -359,7 +521,7 @@ kkpdWinners.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\StageController::kkpdWinners
-* @see app/Http/Controllers/StageController.php:66
+* @see app/Http/Controllers/StageController.php:88
 * @route '/stage/kkpd'
 */
 kkpdWinners.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -369,7 +531,7 @@ kkpdWinners.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::kkpdWinners
-* @see app/Http/Controllers/StageController.php:66
+* @see app/Http/Controllers/StageController.php:88
 * @route '/stage/kkpd'
 */
 kkpdWinners.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -379,7 +541,7 @@ kkpdWinners.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::kkpdWinners
-* @see app/Http/Controllers/StageController.php:66
+* @see app/Http/Controllers/StageController.php:88
 * @route '/stage/kkpd'
 */
 const kkpdWinnersForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -389,7 +551,7 @@ const kkpdWinnersForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'
 
 /**
 * @see \App\Http\Controllers\StageController::kkpdWinners
-* @see app/Http/Controllers/StageController.php:66
+* @see app/Http/Controllers/StageController.php:88
 * @route '/stage/kkpd'
 */
 kkpdWinnersForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -399,7 +561,7 @@ kkpdWinnersForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> 
 
 /**
 * @see \App\Http\Controllers\StageController::kkpdWinners
-* @see app/Http/Controllers/StageController.php:66
+* @see app/Http/Controllers/StageController.php:88
 * @route '/stage/kkpd'
 */
 kkpdWinnersForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -416,7 +578,7 @@ kkpdWinners.form = kkpdWinnersForm
 
 /**
 * @see \App\Http\Controllers\StageController::stream
-* @see app/Http/Controllers/StageController.php:82
+* @see app/Http/Controllers/StageController.php:104
 * @route '/stage/stream'
 */
 export const stream = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -431,7 +593,7 @@ stream.definition = {
 
 /**
 * @see \App\Http\Controllers\StageController::stream
-* @see app/Http/Controllers/StageController.php:82
+* @see app/Http/Controllers/StageController.php:104
 * @route '/stage/stream'
 */
 stream.url = (options?: RouteQueryOptions) => {
@@ -440,7 +602,7 @@ stream.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\StageController::stream
-* @see app/Http/Controllers/StageController.php:82
+* @see app/Http/Controllers/StageController.php:104
 * @route '/stage/stream'
 */
 stream.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -450,7 +612,7 @@ stream.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::stream
-* @see app/Http/Controllers/StageController.php:82
+* @see app/Http/Controllers/StageController.php:104
 * @route '/stage/stream'
 */
 stream.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -460,7 +622,7 @@ stream.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::stream
-* @see app/Http/Controllers/StageController.php:82
+* @see app/Http/Controllers/StageController.php:104
 * @route '/stage/stream'
 */
 const streamForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -470,7 +632,7 @@ const streamForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => 
 
 /**
 * @see \App\Http\Controllers\StageController::stream
-* @see app/Http/Controllers/StageController.php:82
+* @see app/Http/Controllers/StageController.php:104
 * @route '/stage/stream'
 */
 streamForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -480,7 +642,7 @@ streamForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::stream
-* @see app/Http/Controllers/StageController.php:82
+* @see app/Http/Controllers/StageController.php:104
 * @route '/stage/stream'
 */
 streamForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -497,7 +659,7 @@ stream.form = streamForm
 
 /**
 * @see \App\Http\Controllers\StageController::poll
-* @see app/Http/Controllers/StageController.php:145
+* @see app/Http/Controllers/StageController.php:167
 * @route '/stage/poll'
 */
 export const poll = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -512,7 +674,7 @@ poll.definition = {
 
 /**
 * @see \App\Http\Controllers\StageController::poll
-* @see app/Http/Controllers/StageController.php:145
+* @see app/Http/Controllers/StageController.php:167
 * @route '/stage/poll'
 */
 poll.url = (options?: RouteQueryOptions) => {
@@ -521,7 +683,7 @@ poll.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\StageController::poll
-* @see app/Http/Controllers/StageController.php:145
+* @see app/Http/Controllers/StageController.php:167
 * @route '/stage/poll'
 */
 poll.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -531,7 +693,7 @@ poll.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::poll
-* @see app/Http/Controllers/StageController.php:145
+* @see app/Http/Controllers/StageController.php:167
 * @route '/stage/poll'
 */
 poll.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -541,7 +703,7 @@ poll.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::poll
-* @see app/Http/Controllers/StageController.php:145
+* @see app/Http/Controllers/StageController.php:167
 * @route '/stage/poll'
 */
 const pollForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -551,7 +713,7 @@ const pollForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::poll
-* @see app/Http/Controllers/StageController.php:145
+* @see app/Http/Controllers/StageController.php:167
 * @route '/stage/poll'
 */
 pollForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -561,7 +723,7 @@ pollForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::poll
-* @see app/Http/Controllers/StageController.php:145
+* @see app/Http/Controllers/StageController.php:167
 * @route '/stage/poll'
 */
 pollForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -578,7 +740,7 @@ poll.form = pollForm
 
 /**
 * @see \App\Http\Controllers\StageController::sync
-* @see app/Http/Controllers/StageController.php:164
+* @see app/Http/Controllers/StageController.php:186
 * @route '/stage/sync'
 */
 export const sync = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -593,7 +755,7 @@ sync.definition = {
 
 /**
 * @see \App\Http\Controllers\StageController::sync
-* @see app/Http/Controllers/StageController.php:164
+* @see app/Http/Controllers/StageController.php:186
 * @route '/stage/sync'
 */
 sync.url = (options?: RouteQueryOptions) => {
@@ -602,7 +764,7 @@ sync.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\StageController::sync
-* @see app/Http/Controllers/StageController.php:164
+* @see app/Http/Controllers/StageController.php:186
 * @route '/stage/sync'
 */
 sync.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -612,7 +774,7 @@ sync.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::sync
-* @see app/Http/Controllers/StageController.php:164
+* @see app/Http/Controllers/StageController.php:186
 * @route '/stage/sync'
 */
 const syncForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -622,7 +784,7 @@ const syncForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => (
 
 /**
 * @see \App\Http\Controllers\StageController::sync
-* @see app/Http/Controllers/StageController.php:164
+* @see app/Http/Controllers/StageController.php:186
 * @route '/stage/sync'
 */
 syncForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -634,7 +796,7 @@ sync.form = syncForm
 
 /**
 * @see \App\Http\Controllers\StageController::draw
-* @see app/Http/Controllers/StageController.php:190
+* @see app/Http/Controllers/StageController.php:212
 * @route '/stage/draw'
 */
 export const draw = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -649,7 +811,7 @@ draw.definition = {
 
 /**
 * @see \App\Http\Controllers\StageController::draw
-* @see app/Http/Controllers/StageController.php:190
+* @see app/Http/Controllers/StageController.php:212
 * @route '/stage/draw'
 */
 draw.url = (options?: RouteQueryOptions) => {
@@ -658,7 +820,7 @@ draw.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\StageController::draw
-* @see app/Http/Controllers/StageController.php:190
+* @see app/Http/Controllers/StageController.php:212
 * @route '/stage/draw'
 */
 draw.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -668,7 +830,7 @@ draw.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::draw
-* @see app/Http/Controllers/StageController.php:190
+* @see app/Http/Controllers/StageController.php:212
 * @route '/stage/draw'
 */
 const drawForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -678,7 +840,7 @@ const drawForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => (
 
 /**
 * @see \App\Http\Controllers\StageController::draw
-* @see app/Http/Controllers/StageController.php:190
+* @see app/Http/Controllers/StageController.php:212
 * @route '/stage/draw'
 */
 drawForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -690,7 +852,7 @@ draw.form = drawForm
 
 /**
 * @see \App\Http\Controllers\StageController::confirm
-* @see app/Http/Controllers/StageController.php:214
+* @see app/Http/Controllers/StageController.php:236
 * @route '/stage/confirm'
 */
 export const confirm = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -705,7 +867,7 @@ confirm.definition = {
 
 /**
 * @see \App\Http\Controllers\StageController::confirm
-* @see app/Http/Controllers/StageController.php:214
+* @see app/Http/Controllers/StageController.php:236
 * @route '/stage/confirm'
 */
 confirm.url = (options?: RouteQueryOptions) => {
@@ -714,7 +876,7 @@ confirm.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\StageController::confirm
-* @see app/Http/Controllers/StageController.php:214
+* @see app/Http/Controllers/StageController.php:236
 * @route '/stage/confirm'
 */
 confirm.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -724,7 +886,7 @@ confirm.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\StageController::confirm
-* @see app/Http/Controllers/StageController.php:214
+* @see app/Http/Controllers/StageController.php:236
 * @route '/stage/confirm'
 */
 const confirmForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -734,7 +896,7 @@ const confirmForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> =
 
 /**
 * @see \App\Http\Controllers\StageController::confirm
-* @see app/Http/Controllers/StageController.php:214
+* @see app/Http/Controllers/StageController.php:236
 * @route '/stage/confirm'
 */
 confirmForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -744,6 +906,6 @@ confirmForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> =>
 
 confirm.form = confirmForm
 
-const StageController = { index, winners, restoHotelWinners, kkpdWinners, stream, poll, sync, draw, confirm }
+const StageController = { index, winners, restoWinners, hotelWinners, restoHotelWinners, kkpdWinners, stream, poll, sync, draw, confirm }
 
 export default StageController
