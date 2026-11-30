@@ -1,120 +1,227 @@
 import React, { useState, useEffect } from 'react';
 import { Head } from '@inertiajs/react';
-import { CaretLeft, CaretRight } from '@phosphor-icons/react';
+import { CaretLeft, CaretRight, Trophy, Storefront, Buildings } from '@phosphor-icons/react';
 
-const ITEMS_PER_PAGE = 5;
+const ITEMS_PER_PAGE = 6;
+
+type TaxCategory = 'PAJAK RESTORAN' | 'PAJAK HOTEL';
+type ContributionLevel = 'KONTRIBUSI TINGGI' | 'KONTRIBUSI MEDIUM' | 'KONTRIBUSI RENDAH';
 
 interface RestoHotelTaxWinner {
     id: number;
-    category: 'PAJAK RESTORAN' | 'PAJAK HOTEL';
+    category: TaxCategory;
     nama_pemenang: string;
+    kontribusi: ContributionLevel;
+    keterangan_kontribusi: string;
     alamat: string;
     hadiah: string;
-    time: string;
     date: string;
 }
 
-const SAMPLE_RESTO_HOTEL_WINNERS: RestoHotelTaxWinner[] = [
+const OFFICIAL_APPRECIATION_RECIPIENTS: RestoHotelTaxWinner[] = [
+    // --- WAJIB PAJAK RESTORAN ---
     {
         id: 1,
         category: 'PAJAK RESTORAN',
-        nama_pemenang: 'RM SOP BUNTUT & GARANG ASEM BU LILIS',
-        alamat: 'JL. DR. Cipto Mangunkusumo No. 48, Kel. Poncol, Kec. Pekalongan Timur, Kota Pekalongan',
-        hadiah: 'SEPEDA MOTOR',
-        time: '10:45:12 WIB',
-        date: '27 Nov 2026',
+        nama_pemenang: 'SOLARIA',
+        kontribusi: 'KONTRIBUSI TINGGI',
+        keterangan_kontribusi: '> 400 Juta',
+        alamat: 'Plaza Pekalongan Lantai 1, Jl. Nusantara No. 5, Kel. Keputran, Kec. Pekalongan Timur, Kota Pekalongan',
+        hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
+        date: '3 Des 2026',
     },
     {
         id: 2,
-        category: 'PAJAK HOTEL',
-        nama_pemenang: 'HOTEL SANTIKA PEKALONGAN',
-        alamat: 'JL. Gajah Mada Barat No. 7A, Kel. Kramatsari, Kec. Pekalongan Barat, Kota Pekalongan',
-        hadiah: 'SMART TV LED 50 INCH',
-        time: '10:42:38 WIB',
-        date: '27 Nov 2026',
+        category: 'PAJAK RESTORAN',
+        nama_pemenang: 'MCDONALS',
+        kontribusi: 'KONTRIBUSI TINGGI',
+        keterangan_kontribusi: '> 400 Juta',
+        alamat: 'Jl. Urip Sumoharjo No. 1, Kel. Podosugih, Kec. Pekalongan Barat, Kota Pekalongan',
+        hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
+        date: '3 Des 2026',
     },
     {
         id: 3,
         category: 'PAJAK RESTORAN',
-        nama_pemenang: 'NASI MEGONO & SATE HAYAM WURUK',
-        alamat: 'JL. Hayam Wuruk No. 112, Kel. Kauman, Kec. Pekalongan Timur, Kota Pekalongan',
-        hadiah: 'SEPEDA LISTRIK',
-        time: '10:38:44 WIB',
-        date: '27 Nov 2026',
+        nama_pemenang: 'WIZZMIE',
+        kontribusi: 'KONTRIBUSI TINGGI',
+        keterangan_kontribusi: '> 400 Juta',
+        alamat: 'Jl. Urip Sumoharjo No. 45, Kel. Podosugih, Kec. Pekalongan Barat, Kota Pekalongan',
+        hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
+        date: '3 Des 2026',
     },
     {
         id: 4,
-        category: 'PAJAK HOTEL',
-        nama_pemenang: 'HOTEL HORISON PEKALONGAN',
-        alamat: 'JL. Gajah Mada Barat No. 11A, Kel. Tirto, Kec. Pekalongan Barat, Kota Pekalongan',
-        hadiah: 'MESIN CUCI FRONT LOADING',
-        time: '10:35:19 WIB',
-        date: '27 Nov 2026',
+        category: 'PAJAK RESTORAN',
+        nama_pemenang: 'JCO DONUT & COFFEE',
+        kontribusi: 'KONTRIBUSI MEDIUM',
+        keterangan_kontribusi: '200 Juta s.d 400 Juta',
+        alamat: 'Plaza Pekalongan Ground Floor, Jl. Nusantara No. 5, Kel. Keputran, Kec. Pekalongan Timur, Kota Pekalongan',
+        hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
+        date: '3 Des 2026',
     },
     {
         id: 5,
         category: 'PAJAK RESTORAN',
-        nama_pemenang: 'KOPI & ROASTERY BATIK KAUMAN',
-        alamat: 'JL. Sultan Agung No. 65, Kel. Sugihwaras, Kec. Pekalongan Timur, Kota Pekalongan',
-        hadiah: 'KULKAS 2 PINTU',
-        time: '10:31:15 WIB',
-        date: '27 Nov 2026',
+        nama_pemenang: 'ROTI O STASIUN',
+        kontribusi: 'KONTRIBUSI MEDIUM',
+        keterangan_kontribusi: '200 Juta s.d 400 Juta',
+        alamat: 'Area Stasiun Besar Pekalongan, Jl. Gajah Mada No. 10, Kel. Bendan, Kec. Pekalongan Barat, Kota Pekalongan',
+        hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
+        date: '3 Des 2026',
     },
     {
         id: 6,
-        category: 'PAJAK HOTEL',
-        nama_pemenang: 'HOTEL DAFAM PEKALONGAN',
-        alamat: 'JL. Urip Sumoharjo No. 53, Kel. Podosugih, Kec. Pekalongan Barat, Kota Pekalongan',
-        hadiah: 'SMART TV LED 43 INCH',
-        time: '10:28:40 WIB',
-        date: '27 Nov 2026',
+        category: 'PAJAK RESTORAN',
+        nama_pemenang: 'RM SARI RAOS',
+        kontribusi: 'KONTRIBUSI MEDIUM',
+        keterangan_kontribusi: '200 Juta s.d 400 Juta',
+        alamat: 'Jl. KH. Mansyur No. 120, Kel. Bendan, Kec. Pekalongan Barat, Kota Pekalongan',
+        hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
+        date: '3 Des 2026',
     },
     {
         id: 7,
         category: 'PAJAK RESTORAN',
-        nama_pemenang: 'RM PINDANG TETEL & SOTO TAUTO BANG DUL',
-        alamat: 'JL. KH. Mansyur No. 89, Kel. Bendan Kergon, Kec. Pekalongan Barat, Kota Pekalongan',
-        hadiah: 'SEPEDA LISTRIK',
-        time: '10:25:08 WIB',
-        date: '27 Nov 2026',
+        nama_pemenang: 'RM. MASDUKI',
+        kontribusi: 'KONTRIBUSI RENDAH',
+        keterangan_kontribusi: '< 200 Juta',
+        alamat: 'Jl. Jend. Sudirman No. 165, Kel. Sugihwaras, Kec. Pekalongan Timur, Kota Pekalongan',
+        hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
+        date: '3 Des 2026',
     },
     {
         id: 8,
-        category: 'PAJAK HOTEL',
-        nama_pemenang: 'THE SIDJI HOTEL PEKALONGAN',
-        alamat: 'JL. Dr. Cipto No. 66, Kel. Poncol, Kec. Pekalongan Timur, Kota Pekalongan',
-        hadiah: 'KULKAS 2 PINTU',
-        time: '10:21:55 WIB',
-        date: '27 Nov 2026',
+        category: 'PAJAK RESTORAN',
+        nama_pemenang: 'TERAS BALI',
+        kontribusi: 'KONTRIBUSI RENDAH',
+        keterangan_kontribusi: '< 200 Juta',
+        alamat: 'Jl. Dr. Cipto Mangunkusumo No. 24, Kel. Keputran, Kec. Pekalongan Timur, Kota Pekalongan',
+        hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
+        date: '3 Des 2026',
     },
     {
         id: 9,
         category: 'PAJAK RESTORAN',
-        nama_pemenang: 'RUMAH MAKAN SELARAS PEKALONGAN',
-        alamat: 'JL. Sriwijaya No. 12, Kel. Podosugih, Kec. Pekalongan Barat, Kota Pekalongan',
-        hadiah: 'KOMPOR GAS',
-        time: '10:18:30 WIB',
-        date: '27 Nov 2026',
+        nama_pemenang: 'CFC PLAZA MATAHARI',
+        kontribusi: 'KONTRIBUSI RENDAH',
+        keterangan_kontribusi: '< 200 Juta',
+        alamat: 'Plaza Pekalongan Lantai 2, Jl. Nusantara No. 5, Kel. Keputran, Kec. Pekalongan Timur, Kota Pekalongan',
+        hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
+        date: '3 Des 2026',
     },
+
+    // --- WAJIB PAJAK HOTEL ---
     {
         id: 10,
         category: 'PAJAK HOTEL',
-        nama_pemenang: 'PARKSIDE MANDARIN HOTEL PEKALONGAN',
-        alamat: 'JL. Dr. Sutomo No. 79, Kel. Gamer, Kec. Pekalongan Timur, Kota Pekalongan',
-        hadiah: 'MAGIC COM',
-        time: '10:14:10 WIB',
-        date: '27 Nov 2026',
+        nama_pemenang: 'HOTEL ASTON',
+        kontribusi: 'KONTRIBUSI TINGGI',
+        keterangan_kontribusi: '> 500 Juta',
+        alamat: 'Jl. Hasanudin No. 10, Kel. Sugihwaras, Kec. Pekalongan Timur, Kota Pekalongan',
+        hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
+        date: '3 Des 2026',
+    },
+    {
+        id: 11,
+        category: 'PAJAK HOTEL',
+        nama_pemenang: 'HOTEL SANTIKA',
+        kontribusi: 'KONTRIBUSI TINGGI',
+        keterangan_kontribusi: '> 500 Juta',
+        alamat: 'Jl. Gajah Mada Barat No. 7A, Kel. Kramatsari, Kec. Pekalongan Barat, Kota Pekalongan',
+        hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
+        date: '3 Des 2026',
+    },
+    {
+        id: 12,
+        category: 'PAJAK HOTEL',
+        nama_pemenang: 'HOTEL HOWARD JHONSON',
+        kontribusi: 'KONTRIBUSI TINGGI',
+        keterangan_kontribusi: '> 500 Juta',
+        alamat: 'Jl. Dr. Cipto Mangunkusumo No. 66, Kel. Poncol, Kec. Pekalongan Timur, Kota Pekalongan',
+        hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
+        date: '3 Des 2026',
+    },
+    {
+        id: 13,
+        category: 'PAJAK HOTEL',
+        nama_pemenang: 'HOTEL KHAS',
+        kontribusi: 'KONTRIBUSI MEDIUM',
+        keterangan_kontribusi: '100 Juta s.d 500 Juta',
+        alamat: 'Jl. Dr. Cipto Mangunkusumo No. 73, Kel. Poncol, Kec. Pekalongan Timur, Kota Pekalongan',
+        hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
+        date: '3 Des 2026',
+    },
+    {
+        id: 14,
+        category: 'PAJAK HOTEL',
+        nama_pemenang: 'HOTEL NIRWANA',
+        kontribusi: 'KONTRIBUSI MEDIUM',
+        keterangan_kontribusi: '100 Juta s.d 500 Juta',
+        alamat: 'Jl. Dr. Wahidin No. 11, Kel. Poncol, Kec. Pekalongan Timur, Kota Pekalongan',
+        hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
+        date: '3 Des 2026',
+    },
+    {
+        id: 15,
+        category: 'PAJAK HOTEL',
+        nama_pemenang: 'HOTEL THE SIDJI',
+        kontribusi: 'KONTRIBUSI MEDIUM',
+        keterangan_kontribusi: '100 Juta s.d 500 Juta',
+        alamat: 'Jl. Dr. Cipto Mangunkusumo No. 66, Kel. Poncol, Kec. Pekalongan Timur, Kota Pekalongan',
+        hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
+        date: '3 Des 2026',
+    },
+    {
+        id: 16,
+        category: 'PAJAK HOTEL',
+        nama_pemenang: 'PENGINAPAN ALLEGRIA',
+        kontribusi: 'KONTRIBUSI RENDAH',
+        keterangan_kontribusi: '< 100 Juta',
+        alamat: 'Jl. Merpati No. 3, Kel. Kandang Panjang, Kec. Pekalongan Utara, Kota Pekalongan',
+        hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
+        date: '3 Des 2026',
+    },
+    {
+        id: 17,
+        category: 'PAJAK HOTEL',
+        nama_pemenang: 'HOTEL JAYADIPA',
+        kontribusi: 'KONTRIBUSI RENDAH',
+        keterangan_kontribusi: '< 100 Juta',
+        alamat: 'Jl. Barito No. 29, Kel. Panjang Wetan, Kec. Pekalongan Utara, Kota Pekalongan',
+        hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
+        date: '3 Des 2026',
+    },
+    {
+        id: 18,
+        category: 'PAJAK HOTEL',
+        nama_pemenang: 'HOTEL DAMAI',
+        kontribusi: 'KONTRIBUSI RENDAH',
+        keterangan_kontribusi: '< 100 Juta',
+        alamat: 'Jl. Hayam Wuruk No. 156, Kel. Bendan, Kec. Pekalongan Barat, Kota Pekalongan',
+        hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
+        date: '3 Des 2026',
     },
 ];
 
 export default function StageRestoHotelWinners() {
-    const [winners] = useState<RestoHotelTaxWinner[]>(SAMPLE_RESTO_HOTEL_WINNERS);
+    const [selectedTab, setSelectedTab] = useState<'ALL' | TaxCategory>('ALL');
     const [currentPage, setCurrentPage] = useState<number>(1);
 
-    const totalPages = Math.max(1, Math.ceil(winners.length / ITEMS_PER_PAGE));
+    const filteredWinners = OFFICIAL_APPRECIATION_RECIPIENTS.filter((item) => {
+        if (selectedTab === 'ALL') return true;
+        return item.category === selectedTab;
+    });
+
+    const totalPages = Math.max(1, Math.ceil(filteredWinners.length / ITEMS_PER_PAGE));
     const safeCurrentPage = Math.min(currentPage, totalPages);
     const startIndex = (safeCurrentPage - 1) * ITEMS_PER_PAGE;
-    const paginatedWinners = winners.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+    const paginatedWinners = filteredWinners.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+    const handleTabChange = (tab: 'ALL' | TaxCategory) => {
+        setSelectedTab(tab);
+        setCurrentPage(1);
+    };
 
     useEffect(() => {
         const handleKeyDown = (event: KeyboardEvent) => {
@@ -130,6 +237,15 @@ export default function StageRestoHotelWinners() {
             } else if (event.key === 'k' || event.key === 'K') {
                 event.preventDefault();
                 window.location.href = '/stage/kkpd';
+            } else if (event.key === '1') {
+                event.preventDefault();
+                handleTabChange('ALL');
+            } else if (event.key === '2') {
+                event.preventDefault();
+                handleTabChange('PAJAK RESTORAN');
+            } else if (event.key === '3') {
+                event.preventDefault();
+                handleTabChange('PAJAK HOTEL');
             }
         };
 
@@ -141,7 +257,7 @@ export default function StageRestoHotelWinners() {
 
     return (
         <div className="min-h-dvh w-full bg-slate-50 text-slate-950 flex flex-col px-6 py-8 sm:px-10 sm:py-10 md:px-14 md:py-12 select-none font-sans relative selection:bg-amber-400 selection:text-slate-950">
-            <Head title="Daftar Pemenang Pajak Restoran & Hotel - Kota Pekalongan" />
+            <Head title="Penerima Apresiasi Pajak Restoran & Hotel - Kota Pekalongan" />
 
             {/* Subtle Architectural Background Grid */}
             <div
@@ -152,18 +268,58 @@ export default function StageRestoHotelWinners() {
                 }}
             />
 
-            <div className="relative z-10 max-w-[1440px] mx-auto w-full flex-1 flex flex-col gap-8">
+            <div className="relative z-10 max-w-[1440px] mx-auto w-full flex-1 flex flex-col gap-6">
                 {/* Centered Official Event Header */}
                 <header className="text-center space-y-2 shrink-0">
                     <p className="text-xs sm:text-base md:text-lg font-extrabold tracking-wider uppercase text-slate-700">
                         Gebyar Pajak Daerah Kota Pekalongan Tahun 2026
                     </p>
                     <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-slate-950 uppercase tracking-tight leading-none">
-                        Daftar Pemenang Pajak Restoran & Hotel
+                        Penerima Apresiasi Pajak Restoran & Hotel
                     </h1>
                 </header>
 
-                {/* Official Winners Table (5 Items Per Page) */}
+                {/* Filter Tabs */}
+                <div className="flex items-center justify-center gap-2 shrink-0">
+                    <button
+                        type="button"
+                        onClick={() => handleTabChange('ALL')}
+                        className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm tracking-wide transition-all cursor-pointer shadow-2xs ${
+                            selectedTab === 'ALL'
+                                ? 'bg-slate-950 text-white shadow-md'
+                                : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
+                        }`}
+                    >
+                        <Trophy size={18} weight="bold" />
+                        <span>Semua ({OFFICIAL_APPRECIATION_RECIPIENTS.length})</span>
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => handleTabChange('PAJAK RESTORAN')}
+                        className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm tracking-wide transition-all cursor-pointer shadow-2xs ${
+                            selectedTab === 'PAJAK RESTORAN'
+                                ? 'bg-amber-500 text-slate-950 font-black shadow-md'
+                                : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
+                        }`}
+                    >
+                        <Storefront size={18} weight="bold" />
+                        <span>Pajak Restoran (9)</span>
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => handleTabChange('PAJAK HOTEL')}
+                        className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm tracking-wide transition-all cursor-pointer shadow-2xs ${
+                            selectedTab === 'PAJAK HOTEL'
+                                ? 'bg-cyan-600 text-white font-black shadow-md'
+                                : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
+                        }`}
+                    >
+                        <Buildings size={18} weight="bold" />
+                        <span>Pajak Hotel (9)</span>
+                    </button>
+                </div>
+
+                {/* Official Winners Table (6 Items Per Page) */}
                 <main className="flex-1 flex flex-col">
                     <div className="bg-white rounded-2xl border border-slate-200 shadow-[0_20px_48px_-12px_rgba(15,23,42,0.08)] overflow-hidden">
                         <div className="overflow-x-auto">
@@ -171,25 +327,23 @@ export default function StageRestoHotelWinners() {
                                 <thead>
                                     <tr className="border-b border-slate-800 bg-slate-950 text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider">
                                         <th className="py-4 sm:py-5 px-4 sm:px-6 w-16 text-center">No</th>
-                                        <th className="py-4 sm:py-5 px-4 sm:px-6 w-52 whitespace-nowrap">Kategori Pajak</th>
-                                        <th className="py-4 sm:py-5 px-4 sm:px-6 w-64 sm:w-80">Nama Pemenang / Wajib Pajak</th>
-                                        <th className="py-4 sm:py-5 px-4 sm:px-6 min-w-[300px]">Alamat</th>
-                                        <th className="py-4 sm:py-5 px-4 sm:px-6 w-56 whitespace-nowrap">Hadiah</th>
-                                        <th className="py-4 sm:py-5 px-4 sm:px-6 w-44 text-right whitespace-nowrap">Waktu Undian</th>
+                                        <th className="py-4 sm:py-5 px-4 sm:px-6 w-48 whitespace-nowrap">Kategori Pajak</th>
+                                        <th className="py-4 sm:py-5 px-4 sm:px-6 w-64 sm:w-72">Wajib Pajak</th>
+                                        <th className="py-4 sm:py-5 px-4 sm:px-6 w-64 whitespace-nowrap">Tingkat Kontribusi</th>
+                                        <th className="py-4 sm:py-5 px-4 sm:px-6 min-w-[280px]">Alamat</th>
+                                        <th className="py-4 sm:py-5 px-4 sm:px-6 w-56 whitespace-nowrap">Bentuk Apresiasi</th>
+                                        <th className="py-4 sm:py-5 px-4 sm:px-6 w-36 text-right whitespace-nowrap">Tanggal</th>
                                     </tr>
                                 </thead>
                                 <tbody className="divide-y divide-slate-200">
                                     {paginatedWinners.map((winner, index) => {
                                         const globalIndex = startIndex + index;
-                                        const isLatest = globalIndex === 0;
 
                                         return (
                                             <tr
                                                 key={winner.id}
                                                 className={`transition-colors duration-300 align-middle ${
-                                                    isLatest
-                                                        ? 'bg-amber-50/70'
-                                                        : index % 2 === 1
+                                                    index % 2 === 1
                                                         ? 'bg-slate-50/50'
                                                         : 'bg-white'
                                                 }`}
@@ -219,6 +373,26 @@ export default function StageRestoHotelWinners() {
                                                     </div>
                                                 </td>
 
+                                                {/* Contribution Level */}
+                                                <td className="py-4 sm:py-5 px-4 sm:px-6 whitespace-nowrap">
+                                                    <div className="flex flex-col gap-1">
+                                                        <span
+                                                            className={`inline-flex items-center px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-black uppercase tracking-wider w-fit border ${
+                                                                winner.kontribusi === 'KONTRIBUSI TINGGI'
+                                                                    ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
+                                                                    : winner.kontribusi === 'KONTRIBUSI MEDIUM'
+                                                                    ? 'bg-blue-50 text-blue-800 border-blue-300'
+                                                                    : 'bg-slate-100 text-slate-800 border-slate-300'
+                                                            }`}
+                                                        >
+                                                            {winner.kontribusi}
+                                                        </span>
+                                                        <span className="text-[11px] font-bold text-slate-600 font-mono">
+                                                            {winner.keterangan_kontribusi}
+                                                        </span>
+                                                    </div>
+                                                </td>
+
                                                 {/* Full Unclamped Address */}
                                                 <td className="py-4 sm:py-5 px-4 sm:px-6">
                                                     <div className="font-semibold text-slate-700 text-sm sm:text-base uppercase leading-relaxed whitespace-normal break-words">
@@ -226,19 +400,16 @@ export default function StageRestoHotelWinners() {
                                                     </div>
                                                 </td>
 
-                                                {/* Prize Name */}
+                                                {/* Prize / Appreciation Award */}
                                                 <td className="py-4 sm:py-5 px-4 sm:px-6 whitespace-nowrap">
-                                                    <span className="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-900 font-extrabold text-xs sm:text-sm uppercase tracking-wide">
+                                                    <span className="inline-flex items-center px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 font-extrabold text-xs sm:text-sm uppercase tracking-wide">
                                                         {winner.hadiah}
                                                     </span>
                                                 </td>
 
-                                                {/* Drawn Timestamp */}
+                                                {/* Date */}
                                                 <td className="py-4 sm:py-5 px-4 sm:px-6 text-right whitespace-nowrap">
                                                     <div className="font-mono font-bold text-sm sm:text-base text-slate-900 tabular-nums">
-                                                        {winner.time}
-                                                    </div>
-                                                    <div className="text-xs font-semibold text-slate-500 tabular-nums mt-0.5">
                                                         {winner.date}
                                                     </div>
                                                 </td>
@@ -254,9 +425,9 @@ export default function StageRestoHotelWinners() {
                             <div className="text-xs sm:text-sm font-bold text-slate-600 tabular-nums">
                                 Menampilkan <span className="font-black text-slate-950">{startIndex + 1}</span>–
                                 <span className="font-black text-slate-950">
-                                    {Math.min(startIndex + ITEMS_PER_PAGE, winners.length)}
+                                    {Math.min(startIndex + ITEMS_PER_PAGE, filteredWinners.length)}
                                 </span>{' '}
-                                dari <span className="font-black text-slate-950">{winners.length}</span> Pemenang
+                                dari <span className="font-black text-slate-950">{filteredWinners.length}</span> Penerima Apresiasi
                             </div>
 
                             <div className="inline-flex items-center gap-1.5">
