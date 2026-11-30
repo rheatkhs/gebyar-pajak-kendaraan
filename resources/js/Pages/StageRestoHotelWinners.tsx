@@ -5,14 +5,14 @@ import { CaretLeft, CaretRight, Trophy, Storefront, Buildings } from '@phosphor-
 const ITEMS_PER_PAGE = 6;
 
 type TaxCategory = 'PAJAK RESTORAN' | 'PAJAK HOTEL';
-type ContributionLevel = 'KONTRIBUSI TINGGI' | 'KONTRIBUSI MEDIUM' | 'KONTRIBUSI RENDAH';
+type AwardTier = 'PLATINUM' | 'GOLD' | 'SILVER';
 
 interface RestoHotelTaxWinner {
     id: number;
     category: TaxCategory;
     nama_pemenang: string;
-    kontribusi: ContributionLevel;
-    keterangan_kontribusi: string;
+    tier: AwardTier;
+    predikat: string;
     alamat: string;
     hadiah: string;
     date: string;
@@ -24,8 +24,8 @@ const OFFICIAL_APPRECIATION_RECIPIENTS: RestoHotelTaxWinner[] = [
         id: 1,
         category: 'PAJAK RESTORAN',
         nama_pemenang: 'SOLARIA',
-        kontribusi: 'KONTRIBUSI TINGGI',
-        keterangan_kontribusi: '> 400 Juta',
+        tier: 'PLATINUM',
+        predikat: 'Wajib Pajak Teladan Utama',
         alamat: 'Plaza Pekalongan Lantai 1, Jl. Nusantara No. 5, Kel. Keputran, Kec. Pekalongan Timur, Kota Pekalongan',
         hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
         date: '3 Des 2026',
@@ -33,9 +33,9 @@ const OFFICIAL_APPRECIATION_RECIPIENTS: RestoHotelTaxWinner[] = [
     {
         id: 2,
         category: 'PAJAK RESTORAN',
-        nama_pemenang: 'MCDONALS',
-        kontribusi: 'KONTRIBUSI TINGGI',
-        keterangan_kontribusi: '> 400 Juta',
+        nama_pemenang: 'MCDONALDS',
+        tier: 'PLATINUM',
+        predikat: 'Wajib Pajak Teladan Utama',
         alamat: 'Jl. Urip Sumoharjo No. 1, Kel. Podosugih, Kec. Pekalongan Barat, Kota Pekalongan',
         hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
         date: '3 Des 2026',
@@ -44,8 +44,8 @@ const OFFICIAL_APPRECIATION_RECIPIENTS: RestoHotelTaxWinner[] = [
         id: 3,
         category: 'PAJAK RESTORAN',
         nama_pemenang: 'WIZZMIE',
-        kontribusi: 'KONTRIBUSI TINGGI',
-        keterangan_kontribusi: '> 400 Juta',
+        tier: 'PLATINUM',
+        predikat: 'Wajib Pajak Teladan Utama',
         alamat: 'Jl. Urip Sumoharjo No. 45, Kel. Podosugih, Kec. Pekalongan Barat, Kota Pekalongan',
         hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
         date: '3 Des 2026',
@@ -54,8 +54,8 @@ const OFFICIAL_APPRECIATION_RECIPIENTS: RestoHotelTaxWinner[] = [
         id: 4,
         category: 'PAJAK RESTORAN',
         nama_pemenang: 'JCO DONUT & COFFEE',
-        kontribusi: 'KONTRIBUSI MEDIUM',
-        keterangan_kontribusi: '200 Juta s.d 400 Juta',
+        tier: 'GOLD',
+        predikat: 'Wajib Pajak Teladan Madya',
         alamat: 'Plaza Pekalongan Ground Floor, Jl. Nusantara No. 5, Kel. Keputran, Kec. Pekalongan Timur, Kota Pekalongan',
         hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
         date: '3 Des 2026',
@@ -64,8 +64,8 @@ const OFFICIAL_APPRECIATION_RECIPIENTS: RestoHotelTaxWinner[] = [
         id: 5,
         category: 'PAJAK RESTORAN',
         nama_pemenang: 'ROTI O STASIUN',
-        kontribusi: 'KONTRIBUSI MEDIUM',
-        keterangan_kontribusi: '200 Juta s.d 400 Juta',
+        tier: 'GOLD',
+        predikat: 'Wajib Pajak Teladan Madya',
         alamat: 'Area Stasiun Besar Pekalongan, Jl. Gajah Mada No. 10, Kel. Bendan, Kec. Pekalongan Barat, Kota Pekalongan',
         hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
         date: '3 Des 2026',
@@ -74,8 +74,8 @@ const OFFICIAL_APPRECIATION_RECIPIENTS: RestoHotelTaxWinner[] = [
         id: 6,
         category: 'PAJAK RESTORAN',
         nama_pemenang: 'RM SARI RAOS',
-        kontribusi: 'KONTRIBUSI MEDIUM',
-        keterangan_kontribusi: '200 Juta s.d 400 Juta',
+        tier: 'GOLD',
+        predikat: 'Wajib Pajak Teladan Madya',
         alamat: 'Jl. KH. Mansyur No. 120, Kel. Bendan, Kec. Pekalongan Barat, Kota Pekalongan',
         hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
         date: '3 Des 2026',
@@ -84,8 +84,8 @@ const OFFICIAL_APPRECIATION_RECIPIENTS: RestoHotelTaxWinner[] = [
         id: 7,
         category: 'PAJAK RESTORAN',
         nama_pemenang: 'RM. MASDUKI',
-        kontribusi: 'KONTRIBUSI RENDAH',
-        keterangan_kontribusi: '< 200 Juta',
+        tier: 'SILVER',
+        predikat: 'Wajib Pajak Teladan Pratama',
         alamat: 'Jl. Jend. Sudirman No. 165, Kel. Sugihwaras, Kec. Pekalongan Timur, Kota Pekalongan',
         hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
         date: '3 Des 2026',
@@ -94,8 +94,8 @@ const OFFICIAL_APPRECIATION_RECIPIENTS: RestoHotelTaxWinner[] = [
         id: 8,
         category: 'PAJAK RESTORAN',
         nama_pemenang: 'TERAS BALI',
-        kontribusi: 'KONTRIBUSI RENDAH',
-        keterangan_kontribusi: '< 200 Juta',
+        tier: 'SILVER',
+        predikat: 'Wajib Pajak Teladan Pratama',
         alamat: 'Jl. Dr. Cipto Mangunkusumo No. 24, Kel. Keputran, Kec. Pekalongan Timur, Kota Pekalongan',
         hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
         date: '3 Des 2026',
@@ -104,8 +104,8 @@ const OFFICIAL_APPRECIATION_RECIPIENTS: RestoHotelTaxWinner[] = [
         id: 9,
         category: 'PAJAK RESTORAN',
         nama_pemenang: 'CFC PLAZA MATAHARI',
-        kontribusi: 'KONTRIBUSI RENDAH',
-        keterangan_kontribusi: '< 200 Juta',
+        tier: 'SILVER',
+        predikat: 'Wajib Pajak Teladan Pratama',
         alamat: 'Plaza Pekalongan Lantai 2, Jl. Nusantara No. 5, Kel. Keputran, Kec. Pekalongan Timur, Kota Pekalongan',
         hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
         date: '3 Des 2026',
@@ -116,8 +116,8 @@ const OFFICIAL_APPRECIATION_RECIPIENTS: RestoHotelTaxWinner[] = [
         id: 10,
         category: 'PAJAK HOTEL',
         nama_pemenang: 'HOTEL ASTON',
-        kontribusi: 'KONTRIBUSI TINGGI',
-        keterangan_kontribusi: '> 500 Juta',
+        tier: 'PLATINUM',
+        predikat: 'Wajib Pajak Teladan Utama',
         alamat: 'Jl. Hasanudin No. 10, Kel. Sugihwaras, Kec. Pekalongan Timur, Kota Pekalongan',
         hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
         date: '3 Des 2026',
@@ -126,8 +126,8 @@ const OFFICIAL_APPRECIATION_RECIPIENTS: RestoHotelTaxWinner[] = [
         id: 11,
         category: 'PAJAK HOTEL',
         nama_pemenang: 'HOTEL SANTIKA',
-        kontribusi: 'KONTRIBUSI TINGGI',
-        keterangan_kontribusi: '> 500 Juta',
+        tier: 'PLATINUM',
+        predikat: 'Wajib Pajak Teladan Utama',
         alamat: 'Jl. Gajah Mada Barat No. 7A, Kel. Kramatsari, Kec. Pekalongan Barat, Kota Pekalongan',
         hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
         date: '3 Des 2026',
@@ -136,8 +136,8 @@ const OFFICIAL_APPRECIATION_RECIPIENTS: RestoHotelTaxWinner[] = [
         id: 12,
         category: 'PAJAK HOTEL',
         nama_pemenang: 'HOTEL HOWARD JHONSON',
-        kontribusi: 'KONTRIBUSI TINGGI',
-        keterangan_kontribusi: '> 500 Juta',
+        tier: 'PLATINUM',
+        predikat: 'Wajib Pajak Teladan Utama',
         alamat: 'Jl. Dr. Cipto Mangunkusumo No. 66, Kel. Poncol, Kec. Pekalongan Timur, Kota Pekalongan',
         hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
         date: '3 Des 2026',
@@ -146,8 +146,8 @@ const OFFICIAL_APPRECIATION_RECIPIENTS: RestoHotelTaxWinner[] = [
         id: 13,
         category: 'PAJAK HOTEL',
         nama_pemenang: 'HOTEL KHAS',
-        kontribusi: 'KONTRIBUSI MEDIUM',
-        keterangan_kontribusi: '100 Juta s.d 500 Juta',
+        tier: 'GOLD',
+        predikat: 'Wajib Pajak Teladan Madya',
         alamat: 'Jl. Dr. Cipto Mangunkusumo No. 73, Kel. Poncol, Kec. Pekalongan Timur, Kota Pekalongan',
         hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
         date: '3 Des 2026',
@@ -156,8 +156,8 @@ const OFFICIAL_APPRECIATION_RECIPIENTS: RestoHotelTaxWinner[] = [
         id: 14,
         category: 'PAJAK HOTEL',
         nama_pemenang: 'HOTEL NIRWANA',
-        kontribusi: 'KONTRIBUSI MEDIUM',
-        keterangan_kontribusi: '100 Juta s.d 500 Juta',
+        tier: 'GOLD',
+        predikat: 'Wajib Pajak Teladan Madya',
         alamat: 'Jl. Dr. Wahidin No. 11, Kel. Poncol, Kec. Pekalongan Timur, Kota Pekalongan',
         hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
         date: '3 Des 2026',
@@ -166,8 +166,8 @@ const OFFICIAL_APPRECIATION_RECIPIENTS: RestoHotelTaxWinner[] = [
         id: 15,
         category: 'PAJAK HOTEL',
         nama_pemenang: 'HOTEL THE SIDJI',
-        kontribusi: 'KONTRIBUSI MEDIUM',
-        keterangan_kontribusi: '100 Juta s.d 500 Juta',
+        tier: 'GOLD',
+        predikat: 'Wajib Pajak Teladan Madya',
         alamat: 'Jl. Dr. Cipto Mangunkusumo No. 66, Kel. Poncol, Kec. Pekalongan Timur, Kota Pekalongan',
         hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
         date: '3 Des 2026',
@@ -176,8 +176,8 @@ const OFFICIAL_APPRECIATION_RECIPIENTS: RestoHotelTaxWinner[] = [
         id: 16,
         category: 'PAJAK HOTEL',
         nama_pemenang: 'PENGINAPAN ALLEGRIA',
-        kontribusi: 'KONTRIBUSI RENDAH',
-        keterangan_kontribusi: '< 100 Juta',
+        tier: 'SILVER',
+        predikat: 'Wajib Pajak Teladan Pratama',
         alamat: 'Jl. Merpati No. 3, Kel. Kandang Panjang, Kec. Pekalongan Utara, Kota Pekalongan',
         hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
         date: '3 Des 2026',
@@ -186,8 +186,8 @@ const OFFICIAL_APPRECIATION_RECIPIENTS: RestoHotelTaxWinner[] = [
         id: 17,
         category: 'PAJAK HOTEL',
         nama_pemenang: 'HOTEL JAYADIPA',
-        kontribusi: 'KONTRIBUSI RENDAH',
-        keterangan_kontribusi: '< 100 Juta',
+        tier: 'SILVER',
+        predikat: 'Wajib Pajak Teladan Pratama',
         alamat: 'Jl. Barito No. 29, Kel. Panjang Wetan, Kec. Pekalongan Utara, Kota Pekalongan',
         hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
         date: '3 Des 2026',
@@ -196,8 +196,8 @@ const OFFICIAL_APPRECIATION_RECIPIENTS: RestoHotelTaxWinner[] = [
         id: 18,
         category: 'PAJAK HOTEL',
         nama_pemenang: 'HOTEL DAMAI',
-        kontribusi: 'KONTRIBUSI RENDAH',
-        keterangan_kontribusi: '< 100 Juta',
+        tier: 'SILVER',
+        predikat: 'Wajib Pajak Teladan Pratama',
         alamat: 'Jl. Hayam Wuruk No. 156, Kel. Bendan, Kec. Pekalongan Barat, Kota Pekalongan',
         hadiah: 'PIAGAM & PLAKAT PENGHARGAAN',
         date: '3 Des 2026',
@@ -329,7 +329,7 @@ export default function StageRestoHotelWinners() {
                                         <th className="py-4 sm:py-5 px-4 sm:px-6 w-16 text-center">No</th>
                                         <th className="py-4 sm:py-5 px-4 sm:px-6 w-48 whitespace-nowrap">Kategori Pajak</th>
                                         <th className="py-4 sm:py-5 px-4 sm:px-6 w-64 sm:w-72">Wajib Pajak</th>
-                                        <th className="py-4 sm:py-5 px-4 sm:px-6 w-64 whitespace-nowrap">Tingkat Kontribusi</th>
+                                        <th className="py-4 sm:py-5 px-4 sm:px-6 w-60 whitespace-nowrap">Kategori Penghargaan</th>
                                         <th className="py-4 sm:py-5 px-4 sm:px-6 min-w-[280px]">Alamat</th>
                                         <th className="py-4 sm:py-5 px-4 sm:px-6 w-56 whitespace-nowrap">Bentuk Apresiasi</th>
                                         <th className="py-4 sm:py-5 px-4 sm:px-6 w-36 text-right whitespace-nowrap">Tanggal</th>
@@ -373,22 +373,33 @@ export default function StageRestoHotelWinners() {
                                                     </div>
                                                 </td>
 
-                                                {/* Contribution Level */}
+                                                {/* Award Category (Platinum / Gold / Silver) */}
                                                 <td className="py-4 sm:py-5 px-4 sm:px-6 whitespace-nowrap">
                                                     <div className="flex flex-col gap-1">
                                                         <span
-                                                            className={`inline-flex items-center px-2.5 py-1 rounded-md text-[11px] sm:text-xs font-black uppercase tracking-wider w-fit border ${
-                                                                winner.kontribusi === 'KONTRIBUSI TINGGI'
-                                                                    ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
-                                                                    : winner.kontribusi === 'KONTRIBUSI MEDIUM'
-                                                                    ? 'bg-blue-50 text-blue-800 border-blue-300'
-                                                                    : 'bg-slate-100 text-slate-800 border-slate-300'
+                                                            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-black uppercase tracking-wider w-fit border shadow-2xs ${
+                                                                winner.tier === 'PLATINUM'
+                                                                    ? 'bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-indigo-200 border-indigo-400/60'
+                                                                    : winner.tier === 'GOLD'
+                                                                    ? 'bg-gradient-to-r from-amber-950 via-yellow-950 to-amber-950 text-amber-300 border-amber-400/70'
+                                                                    : 'bg-gradient-to-r from-slate-800 via-zinc-800 to-slate-800 text-slate-200 border-slate-300/60'
                                                             }`}
                                                         >
-                                                            {winner.kontribusi}
+                                                            <Trophy
+                                                                size={14}
+                                                                weight="fill"
+                                                                className={
+                                                                    winner.tier === 'PLATINUM'
+                                                                        ? 'text-indigo-300'
+                                                                        : winner.tier === 'GOLD'
+                                                                        ? 'text-amber-400'
+                                                                        : 'text-slate-300'
+                                                                }
+                                                            />
+                                                            <span>Kategori {winner.tier}</span>
                                                         </span>
-                                                        <span className="text-[11px] font-bold text-slate-600 font-mono">
-                                                            {winner.keterangan_kontribusi}
+                                                        <span className="text-[11px] font-bold text-slate-600">
+                                                            {winner.predikat}
                                                         </span>
                                                     </div>
                                                 </td>
