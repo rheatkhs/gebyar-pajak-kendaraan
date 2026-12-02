@@ -111,7 +111,7 @@
                 </td>
                 <td style="width: 70%; text-align: center; vertical-align: middle;">
                     <h3 style="margin: 0; font-size: 11pt; font-weight: bold; text-transform: uppercase;">Pemerintah Kota Pekalongan</h3>
-                    <h2 style="margin: 3px 0; font-size: 13pt; font-weight: bold; text-transform: uppercase;">Badan Pendapatan Daerah (Bapenda)</h2>
+                    <h2 style="margin: 3px 0; font-size: 11.5pt; font-weight: bold; text-transform: uppercase;">Badan Pendapatan Keuangan dan Aset Daerah (BPKAD)</h2>
                     <p style="margin: 1px 0; font-size: 8pt; color: #333;">Jl. Sriwijaya No. 44, Podosugih, Kec. Pekalongan Barat, Kota Pekalongan, Jawa Tengah 51111</p>
                     <p style="margin: 1px 0; font-size: 8.5pt; color: #111;">Bekerjasama dengan <strong>UPPD / SAMSAT KOTA PEKALONGAN</strong></p>
                 </td>
@@ -128,7 +128,7 @@
     </div>
 
     <div class="intro">
-        <p>Pada hari ini <strong>{{ $dateString }}</strong> bertempat di Kota Pekalongan, Pemerintah Kota Pekalongan melalui Badan Pendapatan Daerah Kota Pekalongan menyelenggarakan <strong>Gebyar Pajak Kendaraan Bermotor Kota Pekalongan Tahun {{ $eventYear ?? '2026' }}</strong>.</p>
+        <p>Pada hari ini <strong>{{ $dateString }}</strong> bertempat di Kota Pekalongan, Pemerintah Kota Pekalongan melalui Badan Pendapatan Keuangan dan Aset Daerah (BPKAD) Kota Pekalongan menyelenggarakan <strong>Gebyar Pajak Kendaraan Bermotor Kota Pekalongan Tahun {{ $eventYear ?? '2026' }}</strong>.</p>
         <p>Acara dilaksanakan sebagai bentuk apresiasi kepada masyarakat dalam mendukung pembangunan daerah melalui pembayaran Pajak Kendaraan Bermotor. Pada acara tersebut, telah dilakukan pengundian hadiah secara terbuka dan transparan di hadapan Notaris dengan disaksikan oleh Petugas dari Dinsos P2KP dan Kepolisian yang dihadiri oleh Wali Kota Pekalongan, Ketua DPRD Kota Pekalongan, Pimpinan Bank Jateng Cabang Pekalongan, dan instansi terkait.</p>
         <p>Berdasarkan hasil pengundian yang telah disahkan secara legal oleh panitia dan disaksikan oleh dewan saksi resmi, berikut adalah daftar seluruh pemenang yang sah:</p>
     </div>
@@ -137,7 +137,7 @@
         <thead>
             <tr>
                 <th style="width: 5%;">No</th>
-                <th style="width: 24%;">Kategori / Hadiah</th>
+                <th style="width: 24%;">Hadiah</th>
                 <th style="width: 18%;">Nomor Polisi (TNKB)</th>
                 <th style="width: 23%;">Nama Pemilik</th>
                 <th style="width: 30%;">Alamat Wajib Pajak</th>
@@ -161,7 +161,6 @@
                             @else
                                 <strong>[PEMENANG UTAMA]</strong>
                             @endif
-                            ({{ strtoupper($w->prize_category) }})
                         </span>
                     </td>
                     <td style="text-align: center; font-weight: bold; font-family: monospace;">{{ $w->tnkb }}</td>
@@ -189,7 +188,7 @@
             </tr>
             <tr>
                 <td colspan="3" style="text-align: center; padding-bottom: 16px;">
-                    Kepala Badan Pendapatan Daerah<br>
+                    Kepala Badan Pendapatan Keuangan dan Aset Daerah<br>
                     Kota Pekalongan
                     <div class="sign-space"></div>
                     <div class="name">Ir. ANITA HERU KUSUMORINI, M.Sc.</div>

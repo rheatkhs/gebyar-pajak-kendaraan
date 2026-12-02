@@ -413,6 +413,34 @@ class LotterySystemTest extends TestCase
         $globalResponse = $this->actingAs($admin)->get('/operator/winners-bast-global');
         $globalResponse->assertOk();
         $this->assertStringContainsString('application/pdf', $globalResponse->headers->get('content-type'));
+
+        $globalHtml = view('berita-acara-global-pdf', [
+            'winners' => Winner::with(['prize', 'participant'])->where('winners.is_confirmed', true)->orderedByPrizePriority()->get(),
+            'dateString' => 'Kamis, 3 Desember 2026',
+            'eventDateShort' => '3 Desember 2026',
+            'eventYear' => '2026',
+            'eventMonth' => '12',
+        ])->render();
+
+        $this->assertStringContainsString('Badan Pendapatan Keuangan dan Aset Daerah (BPKAD)', $globalHtml);
+        $this->assertStringContainsString('<th style="width: 24%;">Hadiah</th>', $globalHtml);
+        $this->assertStringContainsString('[PEMENANG UTAMA]', $globalHtml);
+        $this->assertStringNotContainsString('Bapenda', $globalHtml);
+        $this->assertStringNotContainsString('Kategori / Hadiah', $globalHtml);
+        $this->assertStringNotContainsString('(UTAMA)', $globalHtml);
+        $this->assertStringNotContainsString('(HIBURAN)', $globalHtml);
+
+        $singleHtml = view('berita-acara-penyerahan-pdf', [
+            'winner' => $winner->load(['prize', 'participant']),
+            'dateString' => 'Kamis, 3 Desember 2026',
+            'eventDateShort' => '3 Desember 2026',
+            'eventYear' => '2026',
+            'eventMonth' => '12',
+        ])->render();
+
+        $this->assertStringContainsString('Badan Pendapatan Keuangan dan Aset Daerah (BPKAD)', $singleHtml);
+        $this->assertStringContainsString('Kepala Badan Pendapatan Keuangan dan Aset Daerah Kota Pekalongan', $singleHtml);
+        $this->assertStringNotContainsString('Bapenda', $singleHtml);
     }
 
     public function test_global_bast_orders_winners_by_prize_priority_instead_of_draw_time(): void
