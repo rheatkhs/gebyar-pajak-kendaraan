@@ -124,9 +124,8 @@
                 </td>
                 <td style="width: 70%; text-align: center; vertical-align: middle;">
                     <h3 style="margin: 0; font-size: 11pt; font-weight: bold; text-transform: uppercase;">Pemerintah Kota Pekalongan</h3>
-                    <h2 style="margin: 3px 0; font-size: 11.5pt; font-weight: bold; text-transform: uppercase;">Badan Pendapatan Keuangan dan Aset Daerah (BPKAD)</h2>
+                    <h2 style="margin: 3px 0; font-size: 11.5pt; font-weight: bold; text-transform: uppercase;">Badan Pendapatan Keuangan dan Aset Daerah</h2>
                     <p style="margin: 1px 0; font-size: 8pt; color: #333;">Jl. Sriwijaya No. 44, Podosugih, Kec. Pekalongan Barat, Kota Pekalongan, Jawa Tengah 51111</p>
-                    <p style="margin: 1px 0; font-size: 8.5pt; color: #111;">Bekerjasama dengan <strong>UPPD / SAMSAT KOTA PEKALONGAN</strong></p>
                 </td>
                 <td style="width: 15%;"></td>
             </tr>

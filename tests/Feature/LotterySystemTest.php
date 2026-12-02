@@ -422,9 +422,11 @@ class LotterySystemTest extends TestCase
             'eventMonth' => '12',
         ])->render();
 
-        $this->assertStringContainsString('Badan Pendapatan Keuangan dan Aset Daerah (BPKAD)', $globalHtml);
+        $this->assertStringContainsString('Badan Pendapatan Keuangan dan Aset Daerah', $globalHtml);
         $this->assertStringContainsString('<th style="width: 24%;">Hadiah</th>', $globalHtml);
         $this->assertStringContainsString('[PEMENANG UTAMA]', $globalHtml);
+        $this->assertStringNotContainsString('(BPKAD)', $globalHtml);
+        $this->assertStringNotContainsString('UPPD / SAMSAT KOTA PEKALONGAN', $globalHtml);
         $this->assertStringNotContainsString('Bapenda', $globalHtml);
         $this->assertStringNotContainsString('Kategori / Hadiah', $globalHtml);
         $this->assertStringNotContainsString('(UTAMA)', $globalHtml);
@@ -438,8 +440,10 @@ class LotterySystemTest extends TestCase
             'eventMonth' => '12',
         ])->render();
 
-        $this->assertStringContainsString('Badan Pendapatan Keuangan dan Aset Daerah (BPKAD)', $singleHtml);
+        $this->assertStringContainsString('Badan Pendapatan Keuangan dan Aset Daerah', $singleHtml);
         $this->assertStringContainsString('Kepala Badan Pendapatan Keuangan dan Aset Daerah Kota Pekalongan', $singleHtml);
+        $this->assertStringNotContainsString('(BPKAD)', $singleHtml);
+        $this->assertStringNotContainsString('UPPD / SAMSAT KOTA PEKALONGAN', $singleHtml);
         $this->assertStringNotContainsString('Bapenda', $singleHtml);
     }
 
