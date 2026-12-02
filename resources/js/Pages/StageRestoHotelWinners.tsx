@@ -219,21 +219,18 @@ export default function StageRestoHotelWinners({ category, initialCategory = 'PA
                     <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-950 uppercase tracking-tight leading-tight">
                         {activeData.title}
                     </h1>
-                    <p className="text-xs sm:text-sm lg:text-base font-bold text-slate-600 uppercase tracking-wider mt-1.5">
-                        {activeData.description}
-                    </p>
                 </header>
 
-                {/* 3 Columns Grid (Wajib Pajak Utama, Madya, Pratama) */}
+                {/* 3 Columns Grid (Kontribusi Tinggi, Medium, Reguler) */}
                 <main className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 flex-1 min-h-0 my-1">
-                    {/* KOLOM 1: WAJIB PAJAK UTAMA */}
+                    {/* KOLOM 1: KONTRIBUSI TINGGI */}
                     <section className="flex flex-col h-full rounded-2xl border-2 border-amber-400/80 bg-gradient-to-b from-amber-50/50 via-white to-white shadow-[0_12px_36px_-10px_rgba(245,158,11,0.12)] p-3.5 sm:p-4 lg:p-5 justify-between min-h-0">
                         {/* Header Kolom */}
                         <div className="bg-[#0B0F17] text-amber-300 rounded-xl px-4 py-2.5 border-2 border-amber-400 shadow-sm flex items-center justify-between shrink-0 mb-3">
                             <div className="flex items-center gap-2">
                                 <Trophy size={22} weight="fill" className="text-amber-400" />
                                 <span className="font-black text-sm sm:text-base lg:text-lg tracking-wider uppercase font-mono">
-                                    WAJIB PAJAK UTAMA
+                                    KONTRIBUSI TINGGI
                                 </span>
                             </div>
                             <span className="text-xs font-bold px-2.5 py-0.5 rounded bg-amber-400/20 text-amber-300 border border-amber-400/40 uppercase">
@@ -249,14 +246,14 @@ export default function StageRestoHotelWinners({ category, initialCategory = 'PA
                         </div>
                     </section>
 
-                    {/* KOLOM 2: WAJIB PAJAK MADYA */}
+                    {/* KOLOM 2: KONTRIBUSI MEDIUM */}
                     <section className="flex flex-col h-full rounded-2xl border-2 border-sky-400/80 bg-gradient-to-b from-sky-50/50 via-white to-white shadow-[0_12px_36px_-10px_rgba(14,165,233,0.12)] p-3.5 sm:p-4 lg:p-5 justify-between min-h-0">
                         {/* Header Kolom */}
                         <div className="bg-[#0B0F17] text-sky-300 rounded-xl px-4 py-2.5 border-2 border-sky-400 shadow-sm flex items-center justify-between shrink-0 mb-3">
                             <div className="flex items-center gap-2">
                                 <Medal size={22} weight="fill" className="text-sky-400" />
                                 <span className="font-black text-sm sm:text-base lg:text-lg tracking-wider uppercase font-mono">
-                                    WAJIB PAJAK MADYA
+                                    KONTRIBUSI MEDIUM
                                 </span>
                             </div>
                             <span className="text-xs font-bold px-2.5 py-0.5 rounded bg-sky-400/20 text-sky-300 border border-sky-400/40 uppercase">
@@ -272,14 +269,14 @@ export default function StageRestoHotelWinners({ category, initialCategory = 'PA
                         </div>
                     </section>
 
-                    {/* KOLOM 3: WAJIB PAJAK PRATAMA */}
+                    {/* KOLOM 3: KONTRIBUSI REGULER */}
                     <section className="flex flex-col h-full rounded-2xl border-2 border-slate-400/80 bg-gradient-to-b from-slate-100/60 via-white to-white shadow-[0_12px_36px_-10px_rgba(100,116,139,0.12)] p-3.5 sm:p-4 lg:p-5 justify-between min-h-0">
                         {/* Header Kolom */}
                         <div className="bg-[#0B0F17] text-slate-200 rounded-xl px-4 py-2.5 border-2 border-slate-400 shadow-sm flex items-center justify-between shrink-0 mb-3">
                             <div className="flex items-center gap-2">
                                 <Medal size={22} weight="fill" className="text-slate-300" />
                                 <span className="font-black text-sm sm:text-base lg:text-lg tracking-wider uppercase font-mono">
-                                    WAJIB PAJAK PRATAMA
+                                    KONTRIBUSI REGULER
                                 </span>
                             </div>
                             <span className="text-xs font-bold px-2.5 py-0.5 rounded bg-slate-700/50 text-slate-200 border border-slate-500 uppercase">
