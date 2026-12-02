@@ -403,8 +403,8 @@ class OperatorController extends Controller
     public function printGlobalBast(Request $request)
     {
         $winners = Winner::with(['prize', 'participant'])
-            ->where('is_confirmed', true)
-            ->orderBy('drawn_at', 'asc')
+            ->where('winners.is_confirmed', true)
+            ->orderedByPrizePriority()
             ->get();
 
         Carbon::setLocale('id');

@@ -8,10 +8,12 @@ use App\Models\Participant;
 use App\Models\Prize;
 use App\Models\User;
 use App\Models\Winner;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Database\Seeders\PrizeSeeder;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Mockery;
 use Tests\TestCase;
 
 class LotterySystemTest extends TestCase
@@ -411,6 +413,78 @@ class LotterySystemTest extends TestCase
         $globalResponse = $this->actingAs($admin)->get('/operator/winners-bast-global');
         $globalResponse->assertOk();
         $this->assertStringContainsString('application/pdf', $globalResponse->headers->get('content-type'));
+    }
+
+    public function test_global_bast_orders_winners_by_prize_priority_instead_of_draw_time(): void
+    {
+        $admin = User::factory()->create();
+        $motor = Prize::where('name', 'Sepeda Motor')->firstOrFail();
+        $kompor = Prize::where('name', 'Kompor Gas')->firstOrFail();
+        $kipas = Prize::where('name', 'Kipas Angin')->firstOrFail();
+
+        $entries = [
+            // Drawn first chronologically, lowest priority prize (order_num 8)
+            ['tnkb' => 'G 8001 AA', 'prize' => $kipas, 'unit_number' => 1, 'winner_type' => 'utama', 'drawn_at' => now()->subMinutes(50)],
+            // Drawn second, Kompor Gas unit 2 before unit 1 (order_num 6)
+            ['tnkb' => 'G 6002 AA', 'prize' => $kompor, 'unit_number' => 2, 'winner_type' => 'utama', 'drawn_at' => now()->subMinutes(40)],
+            ['tnkb' => 'G 6001 AA', 'prize' => $kompor, 'unit_number' => 1, 'winner_type' => 'utama', 'drawn_at' => now()->subMinutes(30)],
+            // Drawn last chronologically, highest priority prize (order_num 1), with cadangan drawn out of order
+            ['tnkb' => 'G 1003 AA', 'prize' => $motor, 'unit_number' => 1, 'winner_type' => 'cadangan_2', 'drawn_at' => now()->subMinutes(20)],
+            ['tnkb' => 'G 1001 AA', 'prize' => $motor, 'unit_number' => 1, 'winner_type' => 'utama', 'drawn_at' => now()->subMinutes(10)],
+            ['tnkb' => 'G 1002 AA', 'prize' => $motor, 'unit_number' => 1, 'winner_type' => 'cadangan_1', 'drawn_at' => now()->subMinutes(5)],
+        ];
+
+        foreach ($entries as $index => $entry) {
+            $participant = Participant::create([
+                'tnkb' => $entry['tnkb'],
+                'nama_pemilik' => "Pemilik {$index}",
+                'alamat' => 'Kota Pekalongan',
+                'nik' => "337501000000001{$index}",
+                'is_winner' => true,
+            ]);
+
+            Winner::create([
+                'participant_id' => $participant->id,
+                'prize_id' => $entry['prize']->id,
+                'prize_name' => $entry['prize']->name,
+                'prize_category' => $entry['prize']->category,
+                'unit_number' => $entry['unit_number'],
+                'winner_type' => $entry['winner_type'],
+                'tnkb' => $participant->tnkb,
+                'nama_pemilik' => $participant->nama_pemilik,
+                'alamat' => $participant->alamat,
+                'drawn_at' => $entry['drawn_at'],
+                'is_confirmed' => true,
+            ]);
+        }
+
+        $capturedWinners = null;
+        $mockPdf = Mockery::mock(\Barryvdh\DomPDF\PDF::class);
+        $mockPdf->shouldReceive('stream')
+            ->once()
+            ->with('Berita-Acara-Pengundian-Global.pdf')
+            ->andReturn(response('PDF_OK', 200, ['Content-Type' => 'application/pdf']));
+
+        Pdf::shouldReceive('loadView')
+            ->once()
+            ->withArgs(function (string $view, array $data) use (&$capturedWinners) {
+                if ($view !== 'berita-acara-global-pdf') {
+                    return false;
+                }
+
+                $capturedWinners = $data['winners'];
+
+                return true;
+            })
+            ->andReturn($mockPdf);
+
+        $this->actingAs($admin)->get('/operator/winners-bast-global')->assertOk();
+
+        $this->assertNotNull($capturedWinners);
+        $this->assertSame(
+            ['G 1001 AA', 'G 1002 AA', 'G 1003 AA', 'G 6001 AA', 'G 6002 AA', 'G 8001 AA'],
+            $capturedWinners->pluck('tnkb')->all()
+        );
     }
 
     public function test_artisan_import_participants_command(): void

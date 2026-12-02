@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -50,5 +51,19 @@ class Winner extends Model
     public function participant(): BelongsTo
     {
         return $this->belongsTo(Participant::class);
+    }
+
+    /**
+     * Order winners by prize hierarchy (order_num), unit number, winner type, and draw time.
+     */
+    public function scopeOrderedByPrizePriority(Builder $query): Builder
+    {
+        return $query
+            ->leftJoin('prizes', 'winners.prize_id', '=', 'prizes.id')
+            ->orderByRaw('COALESCE(prizes.order_num, 999999) ASC')
+            ->orderBy('winners.unit_number', 'asc')
+            ->orderByRaw("CASE winners.winner_type WHEN 'utama' THEN 1 WHEN 'cadangan_1' THEN 2 WHEN 'cadangan_2' THEN 3 ELSE 4 END ASC")
+            ->orderBy('winners.drawn_at', 'asc')
+            ->select('winners.*');
     }
 }
