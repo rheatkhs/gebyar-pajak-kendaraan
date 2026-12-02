@@ -86,15 +86,15 @@ export default function Operator({
     // Dewan Saksi states
     const [witnessDinsos, setWitnessDinsos] = useState<{ checked: boolean; name: string }>({
         checked: true,
-        name: 'Dinas Sosial Kota Pekalongan',
+        name: 'Sriyana, S.Sos., M.Si.',
     });
     const [witnessNotaris, setWitnessNotaris] = useState<{ checked: boolean; name: string }>({
         checked: true,
-        name: 'Notaris PPAT',
+        name: 'Edy Suparno, S.H., M.Kn.',
     });
     const [witnessPolisi, setWitnessPolisi] = useState<{ checked: boolean; name: string }>({
         checked: true,
-        name: 'Polres Pekalongan Kota',
+        name: 'Kompol Miyardi, S.H.',
     });
     const [witnessPanitia, setWitnessPanitia] = useState<{ checked: boolean; name: string }>({
         checked: true,

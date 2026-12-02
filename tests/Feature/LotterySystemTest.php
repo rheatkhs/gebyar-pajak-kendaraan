@@ -370,9 +370,9 @@ class LotterySystemTest extends TestCase
         $htmlResponse->assertOk()
             ->assertSee('Badan Pendapatan Daerah (Bapenda)')
             ->assertSee('Ir. ANITA HERU KUSUMORINI, M.Sc.')
-            ->assertSee('EDY SUPARNO, SH., M.Kn.')
-            ->assertSee('AHMAD HUSNI, S.Kom., M.Eng.')
-            ->assertSee('AKP. SLAMET MUSTAMTO, S.H., M.H.')
+            ->assertSee('EDY SUPARNO, S.H., M.Kn.')
+            ->assertSee('SRIYANA, S.Sos., M.Si.')
+            ->assertSee('KOMPOL MIYARDI, S.H.')
             ->assertSee('G 1111 AA');
 
         $pdfResponse = $this->get('/berita-acara/pdf');

@@ -205,17 +205,17 @@
                 <td style="width: 33.3%;">
                     Notaris
                     <div class="sign-space"></div>
-                    <div class="name">EDY SUPARNO, SH., M.Kn.</div>
+                    <div class="name">EDY SUPARNO, S.H., M.Kn.</div>
                 </td>
                 <td style="width: 33.3%;">
                     Saksi I (Dinsos P2KP)
                     <div class="sign-space"></div>
-                    <div class="name">AHMAD HUSNI, S.Kom., M.Eng.</div>
+                    <div class="name">SRIYANA, S.Sos., M.Si.</div>
                 </td>
                 <td style="width: 33.3%;">
                     Saksi II (Kepolisian)
                     <div class="sign-space"></div>
-                    <div class="name">AKP. SLAMET MUSTAMTO, S.H., M.H.</div>
+                    <div class="name">KOMPOL MIYARDI, S.H.</div>
                 </td>
             </tr>
         </table>

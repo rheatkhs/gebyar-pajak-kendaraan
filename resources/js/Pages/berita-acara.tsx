@@ -186,7 +186,7 @@ export default function BeritaAcara({
                                 <span className="text-xs font-semibold text-muted-foreground">Saksi Notaris</span>
                                 <div>
                                     <div className="border-b border-foreground/60 w-32 mx-auto" />
-                                    <span className="text-[11px] text-muted-foreground mt-1 block">Notaris PPAT</span>
+                                    <span className="text-[11px] text-muted-foreground mt-1 block">Edy Suparno, S.H., M.Kn.</span>
                                 </div>
                             </div>
 
@@ -194,7 +194,7 @@ export default function BeritaAcara({
                                 <span className="text-xs font-semibold text-muted-foreground">Saksi Kepolisian</span>
                                 <div>
                                     <div className="border-b border-foreground/60 w-32 mx-auto" />
-                                    <span className="text-[11px] text-muted-foreground mt-1 block">Polres Pekalongan Kota</span>
+                                    <span className="text-[11px] text-muted-foreground mt-1 block">Kompol Miyardi, S.H.</span>
                                 </div>
                             </div>
 
@@ -202,7 +202,7 @@ export default function BeritaAcara({
                                 <span className="text-xs font-semibold text-muted-foreground">Saksi Dinas Sosial</span>
                                 <div>
                                     <div className="border-b border-foreground/60 w-32 mx-auto" />
-                                    <span className="text-[11px] text-muted-foreground mt-1 block">Dinsos Kota Pekalongan</span>
+                                    <span className="text-[11px] text-muted-foreground mt-1 block">Sriyana, S.Sos., M.Si.</span>
                                 </div>
                             </div>
 

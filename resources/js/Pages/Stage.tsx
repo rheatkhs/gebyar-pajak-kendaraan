@@ -277,13 +277,13 @@ export default function Stage({ prizes: initialPrizes = [], confirmedWinners: in
         setConfirmingStage(true);
         try {
             const defaultWitnesses = [
-                { agency: 'Dinas Sosial', name: 'Dinas Sosial Kota Pekalongan' },
-                { agency: 'Notaris', name: 'Notaris PPAT' },
-                { agency: 'Kepolisian', name: 'Polres Pekalongan Kota' },
+                { agency: 'Dinas Sosial', name: 'Sriyana, S.Sos., M.Si.' },
+                { agency: 'Notaris', name: 'Edy Suparno, S.H., M.Kn.' },
+                { agency: 'Kepolisian', name: 'Kompol Miyardi, S.H.' },
                 { agency: 'Panitia', name: 'Panitia Samsat / BPKAD' },
             ];
             const formattedNotes =
-                'Disahkan Dewan Saksi: Dinas Sosial (Dinas Sosial Kota Pekalongan), Notaris (Notaris PPAT), Kepolisian (Polres Pekalongan Kota), Panitia (Panitia Samsat / BPKAD).';
+                'Disahkan Dewan Saksi: Dinas Sosial (Sriyana, S.Sos., M.Si.), Notaris (Edy Suparno, S.H., M.Kn.), Kepolisian (Kompol Miyardi, S.H.), Panitia (Panitia Samsat / BPKAD).';
 
             const resp = await axios.post<{ success: boolean; winner: Winner; message: string }>('/stage/confirm', {
                 prize_id: activePrize.id,
