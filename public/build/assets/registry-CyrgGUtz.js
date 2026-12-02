@@ -1,0 +1,1 @@
+var e=`__laravilt_react_components__`;function t(){let t=typeof window<`u`?window:globalThis;return t[e]||(t[e]={}),t[e]}function n(e,n){t()[e]=n}function r(e){Object.entries(e).forEach(([e,t])=>n(e,t))}function i(e){if(!e)return null;let n=t();return n[e]??n[`laravilt-${e.replace(/_/g,`-`)}`]??null}export{i as n,r as t};

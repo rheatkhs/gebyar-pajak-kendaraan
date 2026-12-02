@@ -1,0 +1,1 @@
+import{i as e}from"./jsx-runtime-Cx0BB4qO.js";import{t}from"./react-DcbZhysA.js";import{t as n}from"./compiler-runtime-BCqtjzeS.js";n();var r=e(t(),1);function i(e){let t=(0,r.useRef)(e);return t.current=e,t}export{i as t};
