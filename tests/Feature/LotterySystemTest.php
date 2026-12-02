@@ -371,7 +371,7 @@ class LotterySystemTest extends TestCase
         $htmlResponse = $this->get('/berita-acara');
         $htmlResponse->assertOk()
             ->assertSee('Badan Pendapatan Daerah (Bapenda)')
-            ->assertSee('Ir. ANITA HERU KUSUMORINI, M.Sc.')
+            ->assertSee('CAYEKTI WIDIGDO, A.P., M.Si.')
             ->assertSee('EDY SUPARNO, S.H., M.Kn.')
             ->assertSee('SRIYANA, S.Sos., M.Si.')
             ->assertSee('KOMPOL MIYARDI, S.H.')
@@ -423,6 +423,8 @@ class LotterySystemTest extends TestCase
         ])->render();
 
         $this->assertStringContainsString('Badan Pendapatan Keuangan dan Aset Daerah', $globalHtml);
+        $this->assertStringContainsString('CAYEKTI WIDIGDO, A.P., M.Si.', $globalHtml);
+        $this->assertStringContainsString('NIP. 19750729 199412 1 001', $globalHtml);
         $this->assertStringContainsString('<th style="width: 24%;">Hadiah</th>', $globalHtml);
         $this->assertStringContainsString('[PEMENANG UTAMA]', $globalHtml);
         $this->assertStringNotContainsString('(BPKAD)', $globalHtml);
@@ -442,6 +444,8 @@ class LotterySystemTest extends TestCase
 
         $this->assertStringContainsString('Badan Pendapatan Keuangan dan Aset Daerah', $singleHtml);
         $this->assertStringContainsString('Kepala Badan Pendapatan Keuangan dan Aset Daerah Kota Pekalongan', $singleHtml);
+        $this->assertStringContainsString('CAYEKTI WIDIGDO, A.P., M.Si.', $singleHtml);
+        $this->assertStringContainsString('19750729 199412 1 001', $singleHtml);
         $this->assertStringNotContainsString('(BPKAD)', $singleHtml);
         $this->assertStringNotContainsString('UPPD / SAMSAT KOTA PEKALONGAN', $singleHtml);
         $this->assertStringNotContainsString('Bapenda', $singleHtml);

@@ -190,8 +190,8 @@
                     Kepala Badan Pendapatan Keuangan dan Aset Daerah<br>
                     Kota Pekalongan
                     <div class="sign-space"></div>
-                    <div class="name">Ir. ANITA HERU KUSUMORINI, M.Sc.</div>
-                    <div>NIP. 19650717 199203 2 014</div>
+                    <div class="name">CAYEKTI WIDIGDO, A.P., M.Si.</div>
+                    <div>NIP. 19750729 199412 1 001</div>
                 </td>
             </tr>
             <tr>

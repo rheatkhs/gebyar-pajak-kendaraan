@@ -147,7 +147,7 @@
         <tr>
             <td class="field-label">Nama</td>
             <td class="field-colon">:</td>
-            <td class="field-val"><strong>Ir. ANITA HERU KUSUMORINI, M.Sc.</strong></td>
+            <td class="field-val"><strong>CAYEKTI WIDIGDO, A.P., M.Si.</strong></td>
         </tr>
         <tr>
             <td class="field-label">Jabatan</td>
@@ -157,7 +157,7 @@
         <tr>
             <td class="field-label">NIP</td>
             <td class="field-colon">:</td>
-            <td class="field-val">19650717 199203 2 014</td>
+            <td class="field-val">19750729 199412 1 001</td>
         </tr>
         <tr>
             <td colspan="3" style="padding-top: 4px; font-style: italic;">
@@ -239,8 +239,8 @@
                 Yang Menyerahkan:<br>
                 <strong>PIHAK PERTAMA</strong>
                 <div class="sign-space"></div>
-                <div class="name">Ir. ANITA HERU KUSUMORINI, M.Sc.</div>
-                <div>NIP. 19650717 199203 2 014</div>
+                <div class="name">CAYEKTI WIDIGDO, A.P., M.Si.</div>
+                <div>NIP. 19750729 199412 1 001</div>
             </td>
         </tr>
         <tr>
